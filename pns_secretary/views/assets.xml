@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_backend" name="pns_secretary assets" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" type="text/css" href="/pns_secretary/static/src/css/copy_char.css"/>
+            <link rel="stylesheet" type="text/css" href="/pns_secretary/static/src/css/file_drop.css"/>
+            <script type="text/javascript" src="/pns_secretary/static/src/js/copy_char_widget_v14.js"/>
+            <script type="text/javascript" src="/pns_secretary/static/src/js/secretary_script_tree_v14.js"/>
+            <script type="text/javascript" src="/pns_secretary/static/src/js/pdf_progress_v14.js"/>
+            <script type="text/javascript" src="/pns_secretary/static/src/js/file_drop_v14.js"/>
+        </xpath>
+    </template>
+</odoo>

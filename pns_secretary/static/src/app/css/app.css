@@ -1,0 +1,2136 @@
+:root {
+    --bg: #1a1a2e;
+    --panel: #22223b;
+    --ink: #f4f1de;
+    --muted: #9a8c98;
+    --brand: #875A7B;
+    --accent: #c4a35a;
+    --talk: #c1121f;
+    /* Talk, the FAB, Accept, and the play glyph. */
+    --go: #27ae60;
+    /* A thin stroke of that green reads duller than the filled play
+       triangle. One step lighter, same hue, for the app toolbar. */
+    --go-bar: #2ecc71;
+    --talk-idle: var(--go);
+    --wait: #00A09D;
+    --wait-dark: #007f7d;
+    --icon-on: var(--go);
+    --icon-off: #9aa0ae;
+    --ai: #7ec8e3;
+    /* Action icons. The drawer writes the user's number over this. */
+    --act: 29px;
+    --talk-beat: 0.75s;
+}
+* { box-sizing: border-box; }
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+body { display: flex; flex-direction: column; min-height: 0; }
+#storefront {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 16px;
+}
+#app-shell {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.dock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: 8px;
+    height: 68px;
+    padding: 10px 12px;
+    background: var(--panel);
+}
+.dock .replay,
+.dock-talk {
+    flex: 1 1 50%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    padding: 10px 12px;
+    background: var(--panel);
+}
+/* Same gap between every control. Width stays the size of the control,
+   or Aut / Ses would eat the space and sit on top of the icons. */
+.top > .ghost {
+    flex: 0 0 auto;
+}
+.top > .ghost:not(.menu-chip) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+.top > .menu-chip {
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    align-self: center;
+}
+/* The one the thumb goes for without looking: wider than the rest. */
+#btn-menu {
+    padding: 4px 7px;
+}
+#btn-menu .bars {
+    display: block;
+    /* Square: three bars as wide as they are tall together. */
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+}
+#btn-flavour {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+}
+#btn-flavour[hidden] { display: none; }
+.ai-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--go-bar);
+    border-radius: 50%;
+    color: var(--go-bar);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1;
+}
+/* Off reads like the muted speaker, because it is the same gesture. */
+.flavour.is-off .ai-badge {
+    border-color: var(--icon-off);
+    color: var(--icon-off);
+}
+.ai-badge .mute-slash,
+.speak-face .mute-slash {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    overflow: visible;
+    pointer-events: none;
+}
+.flavour.is-off .ai-badge .mute-slash,
+#btn-speak.is-off .speak-face .mute-slash {
+    display: block;
+}
+.ai-badge .mute-slash line,
+.speak-face .mute-slash line {
+    stroke: #c0392b;
+    stroke-width: 3.25;
+}
+.speak-face {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+}
+/* Nobody else's to switch: shown, so the mode is never a secret. */
+.flavour.is-fixed { cursor: default; }
+.ghost, .install, #btn-accept-key, #btn-cancel-key {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+.replay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 2px 4px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid rgba(154, 140, 152, 0.35);
+}
+.replay button {
+    color: var(--icon-on);
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    border-radius: 999px;
+}
+.replay.is-off button,
+.replay button:disabled { color: var(--icon-off); opacity: 1; }
+.replay button.is-on { color: var(--icon-on); }
+.refresh, #btn-speak {
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    color: var(--go-bar);
+}
+/* Same action as the drawer line. Green replay: the link is up and this
+   copy is current. Orange replay: a package is waiting. Yellow cloud: no link. */
+#btn-hard-reset { position: relative; color: #2ecc71; }
+#btn-hard-reset.is-due { color: #e67e22; }
+#btn-hard-reset.is-offline { color: #f1c40f; }
+#btn-hard-reset .link-face { position: relative; display: flex; }
+#btn-hard-reset .cloud-ok { display: none; }
+#btn-hard-reset .upd-replay,
+#btn-hard-reset .cloud-alert { display: block; }
+#btn-hard-reset .cloud-alert { display: none; }
+#btn-hard-reset.is-offline .upd-replay { display: none; }
+#btn-hard-reset.is-offline .cloud-alert { display: block; }
+#btn-speak.is-off { color: var(--icon-off); }
+#btn-speak .speak-on,
+#btn-speak .speak-off { display: block; overflow: visible; }
+#btn-speak.is-off .speak-on { display: none; }
+#btn-speak:not(.is-off) .speak-off { display: none; }
+.install, #btn-accept-key {
+    background: var(--brand);
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+.install {
+    font-weight: 700;
+    white-space: nowrap;
+}
+.install-card, .pin-card {
+    margin: 0 0 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--panel);
+    border: 2px solid var(--accent);
+}
+.install-card .install-title {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+.link-pin-row {
+    margin: 8px 0 0;
+    text-align: center;
+}
+/* One touch takes the whole PIN, ready for the phone's own Copy. */
+.link-pin-row strong {
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    -webkit-user-select: all;
+    user-select: all;
+}
+.install-card .install,
+#btn-accept-key {
+    display: block;
+    width: 100%;
+    padding: 14px 12px;
+    margin: 12px 0 10px;
+    font-size: 1.05rem;
+    text-align: center;
+}
+.pin-card input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: var(--bg);
+    color: var(--ink);
+    margin: 8px 0;
+}
+main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 16px 10px;
+}
+.thread {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    /* A card that leaves the thread (or a wide row inside it) leaves the
+       finger glued. Anchoring then cancels the drag until the log is built
+       again, which is what picking a session does. */
+    overflow-anchor: none;
+}
+.log {
+    list-style: none;
+    margin: 0;
+    /* Room at the end for the floating button, so the last reply is not
+       read from under it. The width is the screen: a wide table must not
+       push the prompts off the right edge. */
+    padding: 0 0 64px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+.log li {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    white-space: pre-wrap;
+    /* Flex items refuse to shrink past their content. A long value on a
+       card then makes the thread wider than the screen, and a vertical
+       drag on Android stops landing. */
+    min-width: 0;
+    max-width: 100%;
+}
+.log li.user {
+    align-self: flex-end;
+    max-width: 85%;
+    background: linear-gradient(135deg, var(--wait), var(--wait-dark));
+    color: #fff;
+    border: 0;
+    border-radius: 16px 16px 4px 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+}
+.log li.user .said { white-space: pre-wrap; min-width: 0; }
+/* Small drawing, finger-sized target: the negative margin keeps the bubble
+   from growing around it. */
+.bubble-edit {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    margin: -10px -8px -10px 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+}
+.bubble-edit svg { width: 15px; height: 15px; fill: currentColor; }
+.bubble-edit:active { color: #fff; }
+.log li.assistant .face-fields { white-space: normal; margin: 0; }
+.log li.assistant h3.draft-head,
+.log li.assistant summary.draft-head,
+.log li.assistant .face-title {
+    margin: 0 0 10px;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.2;
+}
+.log li.assistant .face-title { text-transform: capitalize; }
+.log li.assistant summary.draft-head { cursor: pointer; }
+summary.draft-head .wait-dots {
+    gap: 3px;
+    margin-left: 0.35em;
+}
+summary.draft-head .wait-dots > span {
+    width: 5px;
+    height: 5px;
+}
+.card-num {
+    margin-right: 0.35em;
+    color: var(--muted);
+    font-weight: 650;
+}
+.batch-table { width: max-content; min-width: 100%; }
+.batch-shot {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    vertical-align: middle;
+}
+.batch-thumb {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+.batch-tool {
+    vertical-align: middle;
+    text-align: center;
+    width: calc(var(--act) + 12px);
+    padding: 0;
+}
+.batch-reshoot,
+.batch-mic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: calc(var(--act) + 8px);
+    min-height: calc(var(--act) + 8px);
+    padding: 4px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+}
+.batch-reshoot svg,
+.batch-mic svg {
+    display: block;
+    width: var(--act);
+    height: var(--act);
+    fill: none;
+    stroke: currentColor;
+}
+.batch-reshoot svg {
+    fill: currentColor;
+    stroke: none;
+}
+.batch-line.is-posted .batch-reshoot,
+.batch-line.is-posted .batch-mic {
+    color: var(--muted);
+}
+.batch-reshoot.is-lock {
+    color: var(--muted);
+    cursor: pointer;
+}
+.batch-line.is-posted .batch-pick input {
+    pointer-events: none;
+}
+.batch-table.no-grip .batch-grip { display: none; }
+.batch-table.no-pick .batch-pick { display: none; }
+.batch-act.is-on { color: var(--accent); }
+.batch-bar .batch-act.is-on {
+    animation: odoo-wait 1.6s ease-in-out infinite;
+}
+.batch-head-tools { flex-wrap: nowrap; align-items: stretch; }
+.batch-head-tools .batch-marks { display: flex; flex: 3 1 0; gap: 6px; min-width: 0; }
+.batch-head-tools .batch-marks.is-off { visibility: hidden; }
+.batch-head-tools .batch-marks button { flex: 1 1 0; min-width: 0; }
+.batch-head-tools .batch-odoo { flex: 1 1 0; width: auto; margin-inline-start: 0; }
+.batch-table td.batch-grip {
+    text-align: center;
+    vertical-align: middle;
+    width: calc(var(--act) + 12px);
+}
+.batch-drag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--act) + 8px);
+    height: calc(var(--act) + 8px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    cursor: grab;
+    touch-action: none;
+}
+.batch-drag[hidden] { display: none; }
+.batch-drag.is-locked {
+    color: var(--muted);
+    cursor: default;
+    touch-action: auto;
+}
+.batch-drag svg {
+    width: var(--act);
+    height: var(--act);
+    fill: currentColor;
+}
+.batch-line.is-dragging { opacity: 0.55; }
+.batch-line.is-drop td { box-shadow: inset 0 0 0 2px var(--accent); }
+/* A linked pair is one block. Amber while it is still open. */
+.batch-line.is-pair:not(.is-posted) td,
+.batch-line.is-pair-tail:not(.is-posted) td {
+    background: rgba(196, 163, 90, 0.1);
+}
+.batch-line.is-pair:not(.is-posted) td {
+    box-shadow: inset 0 2px 0 #c4a35a;
+}
+.batch-line.is-pair:not(.is-posted) td:first-child {
+    box-shadow: inset 2px 0 0 #c4a35a, inset 0 2px 0 #c4a35a;
+}
+.batch-line.is-pair:not(.is-posted) td:last-child {
+    box-shadow: inset -2px 0 0 #c4a35a, inset 0 2px 0 #c4a35a;
+}
+.batch-line.is-pair-tail:not(.is-posted) td {
+    box-shadow: inset 0 -2px 0 #c4a35a;
+}
+.batch-line.is-pair-tail:not(.is-posted) td:first-child {
+    box-shadow: inset 2px 0 0 #c4a35a, inset 0 -2px 0 #c4a35a;
+}
+.batch-line.is-pair-tail:not(.is-posted) td:last-child {
+    box-shadow: inset -2px 0 0 #c4a35a, inset 0 -2px 0 #c4a35a;
+}
+.batch-photo {
+    white-space: nowrap;
+    vertical-align: middle;
+    overflow: hidden;
+    padding: 4px;
+}
+.batch-bill-lock {
+    display: none;
+    width: var(--act);
+    height: var(--act);
+    color: var(--muted);
+    vertical-align: middle;
+}
+.batch-line.is-posted:not([data-kind="pago"]) .batch-bill-lock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+}
+.batch-bill-lock svg {
+    display: block;
+    width: var(--act);
+    height: var(--act);
+    fill: currentColor;
+}
+.batch-line.is-posted td {
+    box-shadow: inset 0 2px 0 var(--muted), inset 0 -2px 0 var(--muted);
+}
+.batch-line.is-posted td:first-child {
+    box-shadow: inset 2px 0 0 var(--muted), inset 0 2px 0 var(--muted), inset 0 -2px 0 var(--muted);
+}
+.batch-line.is-posted td:last-child {
+    box-shadow: inset -2px 0 0 var(--muted), inset 0 2px 0 var(--muted), inset 0 -2px 0 var(--muted);
+}
+/* A billed pair is one block: no line between the ticket and its payment. */
+.batch-line.is-pair.is-posted td {
+    box-shadow: inset 0 2px 0 var(--muted);
+}
+.batch-line.is-pair.is-posted td:first-child {
+    box-shadow: inset 2px 0 0 var(--muted), inset 0 2px 0 var(--muted);
+}
+.batch-line.is-pair.is-posted td:last-child {
+    box-shadow: inset -2px 0 0 var(--muted), inset 0 2px 0 var(--muted);
+}
+.batch-line.is-pair-tail.is-posted td {
+    box-shadow: inset 0 -2px 0 var(--muted);
+}
+.batch-line.is-pair-tail.is-posted td:first-child {
+    box-shadow: inset 2px 0 0 var(--muted), inset 0 -2px 0 var(--muted);
+}
+.batch-line.is-pair-tail.is-posted td:last-child {
+    box-shadow: inset -2px 0 0 var(--muted), inset 0 -2px 0 var(--muted);
+}
+.place-link {
+    display: block;
+    color: var(--accent);
+    white-space: nowrap;
+}
+.draft-head .place-title {
+    display: inline;
+    margin-left: 0.35em;
+    word-break: normal;
+}
+.batch-line { cursor: pointer; }
+.batch-kind,
+.batch-place,
+.batch-nota {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+/* A plugged kind's cell that needs a choice blinks until one is picked. */
+td[data-key] {
+    position: relative;
+    white-space: pre-line;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+td[data-key].is-ask {
+    color: var(--accent);
+    text-decoration: underline dotted;
+    animation: batch-ask-blink 1.2s ease-in-out infinite;
+}
+td[data-key].is-ask.is-asking { animation: none; }
+@keyframes batch-ask-blink {
+    50% { opacity: 0.35; }
+}
+.batch-ask-menu {
+    position: absolute;
+    z-index: 30;
+    top: 100%;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 10em;
+    padding: 4px;
+    border: 1px solid var(--line, #ccc);
+    border-radius: 6px;
+    background: var(--bg, #fff);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: none;
+}
+.batch-ask-menu button {
+    padding: 8px 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.batch-cap-face dt { font-weight: 600; margin-top: 6px; }
+.batch-cap-face dd { margin: 0 0 4px; white-space: pre-line; }
+.batch-acts { white-space: nowrap; }
+.batch-act {
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+}
+.batch-act:disabled { opacity: 0.35; cursor: default; }
+.batch-act svg {
+    display: block;
+    width: var(--act);
+    height: var(--act);
+}
+.batch-act-share svg { fill: currentColor; }
+.batch-mic:disabled { opacity: 0.35; cursor: default; }
+.batch-mic.is-on { color: var(--talk); }
+.batch-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+}
+.batch-bar .batch-act {
+    padding: 4px;
+}
+.batch-bar-main { display: flex; align-items: center; gap: 4px; }
+button,
+.batch-odoo,
+.batch-drag,
+.batch-reshoot,
+.batch-mic,
+.batch-pick {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+.batch-odoo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline-start: 8px;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+.batch-odoo img { width: 22px; height: 22px; display: block; }
+.batch-odoo-sent {
+    display: none;
+    color: var(--accent);
+    font-weight: 700;
+    line-height: 1;
+}
+.batch-odoo.is-sent {
+    border-color: var(--accent);
+    color: var(--accent);
+    animation: none;
+}
+.batch-odoo.is-busy {
+    animation: none;
+    opacity: 0.45;
+    pointer-events: none;
+}
+.batch-odoo.is-pending {
+    animation: odoo-wait 1.6s ease-in-out infinite;
+}
+@keyframes odoo-wait {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+.batch-odoo.is-sent .batch-odoo-sent { display: inline; }
+.batch-detail { margin-top: 10px; }
+.batch-photo-lg {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-height: 52vh;
+    margin: 0 0 8px;
+    overflow: hidden;
+    touch-action: pan-y;
+    background: #111;
+}
+.batch-photo-lg.is-zoomed,
+.batch-photo-lg.is-pinching { touch-action: none; }
+.batch-photo-lg img {
+    display: block;
+    width: 100%;
+    max-height: 52vh;
+    object-fit: contain;
+    border-radius: 6px;
+    transform-origin: center center;
+}
+.batch-photo-lg.is-zoomed .batch-turn { visibility: hidden; }
+.batch-turn.is-ccw {
+    right: auto;
+    left: 12px;
+}
+.batch-turn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    cursor: pointer;
+}
+.batch-turn svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+}
+.log li.assistant .face-section { margin: 0 0 10px; }
+.log li.assistant .face-section:last-child { margin-bottom: 0; }
+.log li.assistant .face-head {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.log li.assistant .face-row {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 2px;
+    font-size: 14px;
+}
+.log li.assistant .face-key {
+    flex: 0 0 4.8em;
+    color: rgba(244, 241, 222, 0.55);
+}
+.log li.assistant .face-val { white-space: pre-wrap; }
+.log li.assistant .face-line {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 2px;
+    font-size: 14px;
+}
+.log li.assistant .face-qty {
+    flex: 0 0 2em;
+    text-align: right;
+    color: rgba(244, 241, 222, 0.55);
+}
+.log li.assistant .face-item { flex: 1 1 auto; }
+.log li.assistant .face-money {
+    flex: 0 0 auto;
+    font-variant-numeric: tabular-nums;
+}
+.log li.assistant {
+    align-self: flex-start;
+    max-width: 92%;
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid rgba(244, 241, 222, 0.12);
+    border-radius: 16px 16px 16px 4px;
+    /* The engine writes prose in lines, and now that a bold word or a record
+       makes the bubble HTML, those lines still have to survive. */
+    white-space: pre-wrap;
+}
+/* A table stays inside the screen. The drag on it goes both ways;
+   the rest of the thread only moves up and down. */
+.log li.assistant:has(table) {
+    max-width: 100%;
+    width: auto;
+    align-self: stretch;
+}
+.log li.assistant:has(> table) {
+    max-height: 70vh;
+    overflow: auto;
+    /* Sideways stays in the table. Up or down, once the first or last
+       row is in view, the same drag carries on through the thread. */
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+}
+.log li.assistant table,
+.log li.assistant .list-fold,
+.log li.assistant .table-wrap,
+.log li.assistant .table-responsive,
+.log li.assistant .o_ai_table_block { white-space: normal; }
+.log .list-fold {
+    margin: 0.6em 0;
+}
+.log .list-fold summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 0;
+}
+.log .list-fold[open] table {
+    margin-top: 6px;
+}
+/* The card of what was just written: a list, not a wall of dashes. */
+.log li.assistant ul {
+    white-space: normal;
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+.log li.assistant ul ul {
+    margin: 2px 0 0;
+}
+.log li.assistant li {
+    margin: 0 0 2px;
+    padding: 0;
+}
+.log .list-fold,
+.log .table-wrap,
+.log .table-responsive,
+.log .o_ai_table_block {
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    margin: 0.6em 0;
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+}
+.log img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+}
+.log td img,
+.log th img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+}
+.log table {
+    border-collapse: collapse;
+    width: max-content;
+    min-width: 100%;
+    font-size: 12px;
+}
+.log th,
+.log td {
+    padding: 6px 8px;
+    border: 1px solid rgba(244, 241, 222, 0.14);
+    text-align: start;
+    vertical-align: top;
+}
+.log th {
+    background: #2a2a44;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ai);
+}
+.log td.o_ai_num,
+.log th.o_ai_num,
+.log td.text-end,
+.log th.text-end {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+.log caption {
+    caption-side: top;
+    text-align: start;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 0 0 6px;
+}
+.log tbody tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.03);
+}
+/* The row you opened, so you can find it again. One at a time. */
+.log tbody tr.is-spot td,
+.log table.batch-table tr.batch-line.is-spot td {
+    background: rgba(196, 163, 90, 0.28);
+    color: var(--ink);
+}
+/* The slot the walkie leaves when it needs a day from the phone. */
+.ask-date {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 6px 0;
+}
+.ask-date-label {
+    color: var(--muted);
+}
+.ask-date-field {
+    padding: 8px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    /* Below 16px Android zooms the page in the moment the field is tapped. */
+    font-size: 16px;
+    min-height: 44px;
+}
+.ask-date-field:disabled {
+    border-color: var(--muted);
+    opacity: 0.5;
+}
+.log .made {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 0;
+}
+.log .made .open-odoo {
+    color: var(--accent);
+    font-size: 13px;
+}
+.trace-line {
+    margin: 8px 0 0;
+}
+.trace .open-odoo {
+    display: block;
+    margin-top: 6px;
+    color: var(--accent);
+    font-size: 14px;
+}
+.log table a.open-odoo {
+    color: var(--accent);
+    text-decoration: underline;
+}
+.edit-pencil,
+.share-bit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--act);
+    height: var(--act);
+    margin-inline-start: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--accent);
+    vertical-align: middle;
+}
+.edit-pencil svg,
+.share-bit svg,
+.list-refine svg {
+    width: var(--act);
+    height: var(--act);
+    fill: currentColor;
+}
+.share-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    border: 0;
+    padding: 0;
+    background: transparent;
+}
+.share-menu {
+    position: fixed;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid rgba(244, 241, 222, 0.12);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.share-menu-item {
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: 14px;
+    text-align: start;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+.icon-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    min-height: var(--act);
+    white-space: normal;
+}
+.log li.assistant img {
+    cursor: pointer;
+}
+.list-kept {
+    max-width: 100%;
+    align-self: stretch;
+}
+.list-body {
+    overflow-x: auto;
+    max-width: 100%;
+}
+.list-query-tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    gap: 0;
+    margin: 0 0 6px;
+}
+.edit-pencil:disabled,
+.list-refine:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+.list-query {
+    white-space: normal;
+    margin: 0 0 10px;
+}
+.list-refine {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: var(--act);
+    height: var(--act);
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--accent);
+}
+.trace-line .edit-pencil,
+.trace-line .share-bit {
+    float: inline-end;
+}
+.trace-when {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+}
+.log li.is-wait {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+}
+.wait-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.wait-label {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+.wait-cancel {
+    background: none;
+    border: 0;
+    color: var(--muted);
+    padding: 4px 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.wait-cancel:active { color: var(--ink); }
+.wait-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    vertical-align: middle;
+}
+.wait-dots > span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--wait);
+    opacity: 0.35;
+    animation: wait-dots 1.2s infinite ease-in-out;
+}
+.wait-dots > span:nth-child(2) { animation-delay: 0.18s; }
+.wait-dots > span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes wait-dots {
+    0%, 80%, 100% { opacity: 0.3; transform: translateY(0) scale(0.85); }
+    40% { opacity: 1; transform: translateY(-4px) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wait-dots > span {
+        animation: wait-dots-fade 1.2s infinite ease-in-out;
+    }
+    @keyframes wait-dots-fade {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 1; }
+    }
+}
+.live { color: var(--accent); min-height: 1.4em; font-weight: 600; }
+.live .wait-dots { min-height: 20px; }
+.live-hold {
+    margin: 2px 0 0;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.batch-pick-hint {
+    margin: 8px 0 0;
+    padding: 0;
+    color: var(--accent);
+    background: transparent;
+    text-align: start;
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.35;
+}
+.float-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+.float-layer[hidden] { display: none !important; }
+.float-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+.float-card {
+    position: relative;
+    z-index: 1;
+    width: min(92vw, 400px);
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 16px 16px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.float-card h2 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+.float-card p { margin: 0 0 12px; color: var(--ink); }
+.float-card ul { margin: 0 0 10px; padding-left: 18px; }
+.float-card li { margin-bottom: 4px; }
+.float-card .row { display: flex; gap: 10px; }
+.float-card .row-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 14px;
+}
+.float-card .row-choices button {
+    flex: none;
+    width: 100%;
+    text-align: start;
+    background: #2a2a44;
+    color: var(--ink);
+    border: 1px solid transparent;
+}
+.float-card .row-choices button.is-on {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.float-card button {
+    flex: 1;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.float-card .yes { background: var(--go); color: #fff; }
+.float-card .no { background: #3a3a55; color: var(--ink); }
+.float-card button[disabled] { opacity: 0.55; }
+.float-card .state { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
+.voice-hud {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 6;
+    padding: 10px 16px 8px;
+    background: rgba(26, 26, 46, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(196, 163, 90, 0.28);
+    pointer-events: none;
+}
+#btn-clear { color: var(--ink); }
+/* A chip is the size of its word: these two carry three letters, so the bar
+   keeps the room for the name of the app. */
+.menu-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid var(--go-bar);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--go-bar);
+    width: max-content;
+    height: auto;
+}
+.menu-chip-label,
+.session-name {
+    white-space: nowrap;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+.inbox-empty {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+.session-list,
+.pick-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+.float-card .session-list {
+    margin-top: 18px;
+}
+.session-item,
+.pick-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--bg);
+}
+.session-item.is-on {
+    border: 1px solid var(--accent);
+}
+.session-item button.open,
+.pick-item button {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+}
+.session-item button.drop {
+    flex: 0 0 auto;
+    min-width: 44px;
+    background: transparent;
+    color: var(--muted);
+}
+/* Plain, off to one side and nothing like the green «New session» above
+   it: what it takes cannot be got back, so it does not invite a thumb.
+   Named through the card, or the `flex: 1` every button in here gets
+   stretches it into a band as tall as the list it sits under. */
+.float-card .session-wipe {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0 4px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+}
+.inbox-count {
+    flex: 0 0 auto;
+    min-width: 1.15em;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: #c1121f;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+}
+.inbox-count[hidden] { display: none !important; }
+.float-layer[data-mode="sessions"] .float-card,
+.float-layer[data-mode="pick"] .float-card,
+.float-layer[data-mode="inbox"] .float-card {
+    width: min(96vw, 440px);
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+/* Typing happens under a keyboard, so the card sits at the top of what is
+   left of the screen instead of in the middle of what is covered. */
+.float-layer[data-mode="edit"] {
+    /* Stretched, not centred: the sentence being fixed takes every line the
+       keyboard leaves free, instead of a small box inside an empty screen. */
+    align-items: stretch;
+    padding-top: 16px;
+}
+.float-layer[data-mode="edit"] .float-card {
+    width: min(94vw, 460px);
+    max-height: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.edit-box {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1 1 auto;
+}
+.edit-text {
+    width: 100%;
+    /* The floor when there is no room to grow into. */
+    min-height: 192px;
+    flex: 1 1 auto;
+    margin: 0 0 12px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(244, 241, 222, 0.22);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    /* Anything smaller and Android zooms the page in on focus. */
+    font-size: 16px;
+    line-height: 1.4;
+    resize: vertical;
+}
+.inbox-box {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: 100%;
+    flex: 1 1 auto;
+}
+.inbox-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 10px;
+}
+.inbox-toolbar button {
+    flex: 1 1 auto;
+    padding: 8px 6px;
+    border: 1px solid rgba(154, 140, 152, 0.4);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.inbox-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+.inbox-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 10px;
+    padding: 12px 12px 10px;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent);
+    background: var(--bg);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+.inbox-item input {
+    margin: 4px 0 0;
+    flex-shrink: 0;
+}
+.inbox-item .inbox-open {
+    cursor: pointer;
+}
+.inbox-item h3 {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+.inbox-item ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.inbox-item li {
+    margin: 0 0 4px;
+    color: var(--ink);
+    font-size: 0.85rem;
+    line-height: 1.35;
+}
+.inbox-actions {
+    display: flex;
+    gap: 8px;
+}
+/* Not accredited: what would write in Odoo carries a padlock and, tapped,
+   shows the code instead of writing. */
+.is-locked::before {
+    content: "\1F512";
+    font-size: 0.85em;
+    line-height: 1;
+}
+.inbox-actions .yes.is-locked,
+.batch-odoo.is-locked {
+    opacity: 0.6;
+    animation: none;
+}
+.grant-code {
+    margin: 12px 0;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-align: center;
+    user-select: all;
+    -webkit-user-select: all;
+}
+#wave { display: block; margin: 0 auto; width: 100%; max-width: 320px; }
+.dock {
+    -webkit-user-select: none;
+    user-select: none;
+}
+.talk {
+    /* Both labels sit in the same cell, so the width is the longer of the
+       two in whatever language this is, and the mode does not resize it. */
+    display: inline-grid;
+    align-items: center;
+    justify-items: center;
+    flex: 0 0 auto;
+    width: max-content;
+    height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--talk-idle);
+    color: #fff;
+    /* Solid, unlike its neighbours. It is not one option among several: it
+       is what the app is for, and it is where the thumb goes without
+       looking. Faded it read as half disabled. */
+    opacity: 1;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.talk span {
+    grid-area: 1 / 1;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+/* Hidden, not gone: it is still holding the pill open. */
+.talk .talk-nope,
+.talk.is-off .talk-say {
+    visibility: hidden;
+}
+.talk.is-off .talk-nope {
+    visibility: visible;
+}
+.talk.is-on {
+    background: var(--talk);
+    box-shadow: 0 0 0 4px rgba(193, 18, 31, 0.35);
+    /* Recording is the one moment it is the whole app. */
+    opacity: 1;
+}
+.talk.is-busy {
+    opacity: 0.3;
+}
+/* Without AI there is nobody at the other end of the microphone. It stays
+   in place, off: hiding it would read as a broken app instead of a mode. */
+.talk.is-off {
+    background: var(--icon-off);
+    opacity: 0.35;
+    cursor: default;
+}
+/* Anchored to the dock, not to the bottom of the screen: the marks bar
+   pushes the dock up and this goes with it, with no numbers to keep in
+   step. The column grows upwards, over the thread. */
+.fab {
+    position: absolute;
+    right: 12px;
+    bottom: 100%;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    padding-bottom: 12px;
+    /* The empty room in the column belongs to the thread behind it. */
+    pointer-events: none;
+}
+/* Beats the `display: flex` above: nothing to create, nothing on screen. */
+.fab[hidden] {
+    display: none;
+}
+.fab-main,
+.fab-item {
+    pointer-events: auto;
+}
+.fab-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 50%;
+    /* The talk pill's own clothes: both start something, so both look the
+       same and only the shape says which is which. */
+    background: var(--go);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    /* Resting over the thread, so it does not black out a line of text. */
+    opacity: 0.5;
+}
+.fab-main[aria-expanded="true"] {
+    opacity: 1;
+}
+.fab-main:disabled {
+    background: var(--icon-off);
+    opacity: 0.35;
+    cursor: default;
+}
+/* ── Back, under the round button ─────────────────────────────────────
+   Only where there is a step back, and over every layer (the picture
+   viewer included): it is how a dialog closes on a phone without one. */
+.nav-back {
+    position: absolute;
+    right: 16px;
+    bottom: calc(100% + 12px);
+    z-index: 20001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    opacity: 0.85;
+}
+.nav-back[hidden] {
+    display: none;
+}
+/* The round button steps up to leave the back its place. */
+body.has-back .fab {
+    padding-bottom: 66px;
+}
+/* ── The menu, in two levels ──────────────────────────────────────────
+   Pills are siblings on a full-screen layer. Fan or list is a setting;
+   the solver writes --x/--y/--a, this only paints them. */
+.fab-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 13;
+    pointer-events: none;
+    /* Hidden this way and not with `hidden`: the options can slide in, and
+       a closed menu is still out of the tab order. */
+    visibility: hidden;
+}
+.fab.is-open .fab-menu {
+    visibility: visible;
+}
+.fab-item {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--w);
+    height: var(--h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: calc(var(--h) / 2);
+    background: var(--go);
+    color: #fff;
+    font: 600 16px "Segoe UI", system-ui, sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    transform-origin: 50% 50%;
+    transform: translate3d(var(--x), var(--y), 0) rotate(var(--a)) scale(var(--s, 1));
+    opacity: var(--o, 1);
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 25ms),
+                opacity 160ms linear calc(var(--i) * 25ms);
+    will-change: transform, opacity;
+    pointer-events: auto;
+}
+.fab-item[data-open="false"] {
+    --s: 0.3;
+    --o: 0;
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .fab-item {
+        transition: opacity 120ms linear;
+    }
+}
+.fab-plus {
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 700;
+}
+.fab-plus svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+.draft-actions .yes {
+    background: var(--go);
+    color: #fff;
+}
+/* The record being dictated, in the thread and not over it: the talk pill
+   has to stay reachable while it is on screen. */
+.draft-card .draft-head {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 1rem;
+}
+/* The card that has the talk. A stack of a list and an edit would
+   otherwise leave you guessing which one the button is speaking to.
+   The stripe is the mark. The pulsing dot sits NE so it does not
+   fight the title. */
+.log li.has-talk {
+    position: relative;
+    border-left: 3px solid var(--talk);
+    animation: talk-edge var(--talk-beat) ease-in-out infinite;
+}
+@keyframes talk-edge {
+    0%, 100% { border-left-color: rgba(193, 18, 31, 0.35); }
+    50% { border-left-color: var(--talk); }
+}
+.talk-token {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--talk);
+    pointer-events: none;
+    box-shadow: 0 0 0 0 rgba(193, 18, 31, 0.55);
+}
+.log li.has-talk .talk-token {
+    animation: talk-live var(--talk-beat) ease-in-out infinite;
+}
+@keyframes talk-live {
+    0%, 100% {
+        transform: scale(1);
+        background: rgba(193, 18, 31, 0.4);
+        box-shadow: 0 0 0 0 rgba(193, 18, 31, 0.35);
+    }
+    50% {
+        transform: scale(1.25);
+        background: var(--talk);
+        box-shadow: 0 0 0 6px rgba(193, 18, 31, 0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .log li.has-talk { animation: none; border-left-color: var(--talk); }
+    .talk-token { animation: none; }
+}
+/* What it is doing, said out loud. A card that does not move while it
+   works reads as a dead one, and the guess is that nothing was heard. */
+.draft-working {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 0;
+    color: var(--accent);
+    white-space: normal;
+}
+.draft-spin {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(244, 241, 222, 0.25);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    flex: none;
+    animation: draft-turn 0.8s linear infinite;
+}
+@keyframes draft-turn {
+    to { transform: rotate(360deg); }
+}
+.draft-fields {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+}
+.draft-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+    row-gap: 2px;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(244, 241, 222, 0.1);
+}
+.draft-head-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+.draft-name {
+    flex: 0 1 auto;
+    color: var(--ai);
+}
+.draft-head-line .field-list {
+    margin-inline-start: 0;
+}
+.draft-tail {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+    justify-content: flex-start;
+}
+body.is-card-compact .draft-tail,
+html.is-card-compact .draft-tail {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+}
+/* The one thing everybody already reads as «this one is not optional». */
+.draft-field.is-owed .draft-name::after {
+    content: "*";
+    margin-inline-start: 2px;
+    color: var(--accent);
+    font-weight: 700;
+}
+.draft-value {
+    color: var(--ink);
+    text-align: start;
+    font-weight: 600;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+body.is-card-compact .draft-value,
+html.is-card-compact .draft-value {
+    text-align: end;
+}
+.field-clear {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    margin-inline-start: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--accent);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+.field-list {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    margin-inline-start: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+}
+.field-list svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+/* What is still owed reads as owed, without a word saying so. */
+.draft-field.is-need .draft-value::after {
+    content: "—";
+    color: var(--accent);
+}
+/* Empty on a record that exists is not a gap: nothing is owed there. */
+.draft-field.is-free {
+    opacity: 0.72;
+}
+.draft-field.is-locked .draft-name {
+    color: var(--ai);
+}
+.draft-choice {
+    margin: 10px 0 0;
+    white-space: normal;
+}
+.draft-choice-head {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: 0.85rem;
+}
+.draft-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 40vh;
+    overflow-y: auto;
+}
+.draft-rows button {
+    display: block;
+    width: 100%;
+    margin: 0 0 6px;
+    padding: 10px 12px;
+    border: 1px solid rgba(244, 241, 222, 0.14);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.draft-rows button.is-picked {
+    border-color: var(--accent);
+    background: rgba(196, 163, 90, 0.18);
+}
+.draft-note {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+.draft-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 12px 0 0;
+}
+.draft-actions button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.drawer-edge {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    z-index: 15;
+}
+.drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(88vw, 320px);
+    background: var(--panel);
+    padding: 14px 14px 12px;
+    z-index: 20;
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.4);
+    transform: translateX(-105%);
+    pointer-events: none;
+    transition: transform 0.22s ease;
+    overflow-y: auto;
+}
+.drawer.is-open {
+    transform: translateX(0);
+    pointer-events: auto;
+}
+.drawer.is-dragging {
+    transition: none;
+    pointer-events: auto;
+}
+.drawer-brand {
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(244, 241, 222, 0.12);
+}
+.drawer-brand-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+.drawer-brand img {
+    border-radius: 10px;
+    background: #fff;
+    flex-shrink: 0;
+}
+.drawer-brand h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    white-space: pre-line;
+    overflow: visible;
+    line-height: 1.25;
+    word-break: break-word;
+}
+.drawer-host { word-break: break-all; }
+.drawer-who {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    color: var(--ink);
+    word-break: break-word;
+}
+.drawer-who-label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: rgba(244, 241, 222, 0.72);
+}
+.drawer h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.drawer label { display: block; margin-bottom: 6px; color: var(--muted); }
+.drawer input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: var(--bg);
+    color: var(--ink);
+    margin-bottom: 10px;
+}
+#btn-change-pin,
+#btn-change-url,
+#btn-app-update {
+    display: inline-block;
+    width: auto;
+    margin: 0 0 10px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid #444;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#btn-change-url {
+    margin-left: 6px;
+}
+.drawer-sounds,
+.drawer-layout {
+    margin: 10px 0 8px;
+}
+.drawer-layout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.drawer-layout label {
+    flex: 1 1 auto;
+    margin: 0;
+    color: rgba(244, 241, 222, 0.72);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.drawer-layout label[for="icon-px"] {
+    flex: 0 1 auto;
+}
+.drawer-layout input[type="range"] {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 72px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+.drawer-layout .icon-px-value {
+    flex: 0 0 2.6em;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+}
+.drawer-layout select {
+    flex: 0 1 48%;
+    min-width: 0;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.85rem;
+}
+.drawer-sounds h3 {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(244, 241, 222, 0.72);
+}
+.drawer-sounds .sound-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    color: var(--ink);
+}
+
+.drawer-sounds .sound-row[hidden] {
+    display: none;
+}
+.drawer-sounds .sound-pick {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    margin: 0;
+    color: var(--ink);
+}
+.sound-try {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #444;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+}
+.sound-try:active { background: #3a3a55; }
+.drawer-sounds input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    flex-shrink: 0;
+}
+.drawer-actions {
+    display: flex;
+    gap: 8px;
+    margin: 4px 0 10px;
+}
+.drawer-actions button {
+    flex: 1;
+    padding: 12px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+#btn-accept-drawer {
+    background: var(--go);
+    color: #fff;
+    border: 0;
+}
+#btn-cancel-key {
+    border: 1px solid #444;
+}
+.pin-layer {
+    z-index: 28;
+}
+.pin-layer .pin-card {
+    margin: 0;
+}
+.pin-layer .row {
+    margin: 12px 0 10px;
+}
+.pin-layer .row #btn-accept-key,
+.pin-layer .row #btn-cancel-pin {
+    display: block;
+    width: auto;
+    margin: 0;
+}
+.pin-layer .pin-card.is-busy #btn-accept-key {
+    opacity: 0.55;
+}
+.pin-layer #key-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.hint { color: var(--muted); font-size: 0.8rem; }
+.backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+}
+.backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+[hidden] { display: none !important; }
