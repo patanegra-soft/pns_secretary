@@ -2,6 +2,10 @@
 
 Qué cambia para quien usa este módulo, una sección por versión publicada, la más reciente primero. El encabezado es la etiqueta de git. Traducción de `CHANGELOG.md`; si difieren, manda el inglés.
 
+## owl1-1.0.807_owl2-1.0.807_owl3-1.0.807 (2026-12-14)
+
+- Instalar Secretary en una base nueva vuelve a funcionar: la instalación se paraba al preparar los guiones (en todas las versiones de Odoo).
+
 ## owl1-1.0.806_owl2-1.0.806_owl3-1.0.806 (2026-12-14)
 
 - Odoo 15 instala la versión de Odoo 14 del módulo con su propio manifiesto (los assets en el manifiesto), y así sus pantallas funcionan allí.
