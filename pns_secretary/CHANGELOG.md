@@ -2,6 +2,10 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-1.0.807_owl2-1.0.807_owl3-1.0.807 (2026-12-14)
+
+- Installing Secretary on a new database works again: the install stopped while setting up the scripts (every Odoo version).
+
 ## owl1-1.0.806_owl2-1.0.806_owl3-1.0.806 (2026-12-14)
 
 - Odoo 15 installs the Odoo 14 version of the module with its own manifest (assets in the manifest), so its screens work there.
