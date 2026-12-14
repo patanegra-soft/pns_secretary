@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pns_secretary.PdfProgress" owl="1">
+        <div class="o_field_secretary_pdf_progress w-100">
+            <div t-if="data.state === 'running'" class="alert alert-info mb-2" role="status">
+                <div class="mb-2">
+                    <i class="fa fa-circle-o-notch fa-spin me-2" aria-hidden="true"/>
+                    <strong t-esc="readingText"/>
+                </div>
+                <div class="progress mb-2">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated"
+                         role="progressbar" t-att-style="width"/>
+                </div>
+                <small t-esc="closeText"/>
+            </div>
+            <div t-elif="data.state === 'done'" class="alert alert-success mb-2" role="status">
+                <div>
+                    <i class="fa fa-check-circle me-2" aria-hidden="true"/>
+                    <strong t-esc="finishedText"/>
+                </div>
+                <ul t-if="lines.length" class="mb-0 mt-2">
+                    <li t-foreach="lines" t-as="line" t-key="line_index" t-esc="line"/>
+                </ul>
+            </div>
+        </div>
+    </t>
+</templates>

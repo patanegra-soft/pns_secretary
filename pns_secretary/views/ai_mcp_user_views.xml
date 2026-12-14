@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mcp_user_tree_secretary_pin" model="ir.ui.view">
+        <field name="name">ai.mcp.user.tree.secretary.pin</field>
+        <field name="model">ai.mcp.user</field>
+        <field name="inherit_id" ref="pns_ai_mcp.view_mcp_user_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='key_pin']" position="after">
+                <field name="secretary_pin_link" optional="show" class="o_mcp_copy_cell" groups="pns_ai_mcp.group_ai_admin"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mcp_user_form_secretary_pin" model="ir.ui.view">
+        <field name="name">ai.mcp.user.form.secretary.pin</field>
+        <field name="model">ai.mcp.user</field>
+        <field name="inherit_id" ref="pns_ai_mcp.view_mcp_user_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='key_pin']" position="after">
+                <field name="secretary_pin_link" widget="CopyClipboardChar" groups="pns_ai_mcp.group_ai_admin"
+                       attrs="{'invisible': [('secretary_pin_link', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

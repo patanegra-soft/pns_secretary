@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="tdm-reservation" content="0"/>
+<title>Secretary</title>
+</head>
+<body>
+<style>
+.pns-apps * { box-sizing: border-box !important }
+.pns-apps-card p:last-child { margin-bottom: 0 !important }
+.pns-apps-grid li:last-child { margin-bottom: 0 !important }
+.pns-apps tr:nth-child(even) td { background: #eef3f9 !important }
+@media (min-width: 700px) {
+  .pns-apps-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 28px !important }
+
+  }
+</style>
+<div class="pns-apps" style="--apps-brand: #875A7B; --apps-accent: #C4A35A; --apps-ink: #2B2A29; --apps-muted: #5c6570; --apps-line: #d7deea; --apps-paper: #f4f7fb; max-width: 820px; margin: 0 auto; padding: 28px 20px 40px; color: var(--apps-ink); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.55">
+  <header class="pns-apps-hero" style="text-align: center; padding: 8px 0 28px; border-bottom: 4px solid var(--apps-accent)">
+    <img src="icon.png" alt="Secretary" style="width: 112px; height: 112px; border-radius: 26px; border: 3px solid var(--apps-brand); background-color: #fff; display: block; margin: 0 auto 16px" />
+    <h1 style="margin: 0 0 8px; color: var(--apps-brand); font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em">Secretary</h1>
+    <p style="margin: 0 auto; max-width: 36em; color: var(--apps-muted); font-size: 1.05rem">A voice walkie for Odoo on the phone: hold to talk, the AI answers and acts on your data.</p>
+  </header>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">Where to configure</h2>
+    <p style="margin: 0 0 10px">
+      <strong>AI Engine &rarr; Agents &rarr; Secretary</strong>: the AI providers and contexts
+      of the walkie, its app name and icon (empty icon = module icon), and the chat identity, which is
+      who the walkie says it is. Saving the name or the icon bumps the app version.
+    </p>
+  </section>
+
+  <section class="pns-apps-card alt" style="margin-top: 22px; padding: 20px 22px 18px; border: 1px solid var(--apps-line); border-radius: 14px; background: var(--apps-paper)">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">What it is</h2>
+    <p style="margin: 0 0 10px">
+      An installable web app (PWA) served by Odoo at <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">/secretary</code>. The phone sends what you
+      said and shows the reply; Odoo runs the turn with the Patanegra AI Engine, as the signed-in user
+      and with that user's rights. It is not an MCP client and does not need the Chatboo chat.
+    </p>
+  </section>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">What it does</h2>
+    <div class="pns-apps-grid" style="display: block">
+      <ul style="margin: 0; padding-left: 1.15em">
+        <li style="margin: 0 0 10px"><strong>Hold to talk</strong> &mdash; the clip is transcribed, the answer is read out loud and shown as text, tables and record links.</li>
+        <li style="margin: 0 0 10px"><strong>Threads</strong> &mdash; each conversation is kept per user; tap a record in an answer to ask about those rows only.</li>
+        <li style="margin: 0 0 10px"><strong>Confirm on the phone</strong> &mdash; a write is a plan with the values it will put in; nothing changes until someone accepts it, and the card then shows what was written. Accepting from the phone needs the phone to be accredited by an AI administrator (<strong>AI Engine &rarr; Security &rarr; Approving devices</strong>); the API key alone only asks and prepares.</li>
+      </ul>
+      <ul style="margin: 0; padding-left: 1.15em">
+        <li style="margin: 0 0 10px"><strong>Quick create and list</strong> &mdash; the round button asks the fields a script says, one by one, then creates or lists records.</li>
+        <li style="margin: 0 0 10px"><strong>Photos</strong> &mdash; take a batch of pictures and hand them to a module that reads them (for example, supplier receipts).</li>
+        <li style="margin: 0 0 10px"><strong>Notice</strong> &mdash; a long answer arrives as a phone notification when it is ready.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">What it does not do</h2>
+    <ul>
+      <li>Bring scripts of its own: the round button shows the scripts another module seeds or a person writes in Odoo.</li>
+      <li>Read a receipt or post a bill: that is the module of each kind of photo, in its own menu.</li>
+      <li>Skip Odoo's rights: the walkie can only see and change what the user can.</li>
+    </ul>
+  </section>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">How to install</h2>
+    <ol class="pns-apps-steps" style="margin: 0; padding-left: 1.2em">
+      <li style="margin: 0 0 8px">Install <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">pns_secretary</code>. It brings <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">pns_base</code> and <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">pns_ai_mcp</code> if they are not there yet.</li>
+      <li style="margin: 0 0 8px">Give the user an MCP API key and an AI provider on the Secretary agent.</li>
+      <li style="margin: 0 0 8px">Open <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">/secretary</code> on the phone, paste the key (or open the PIN link of AI Users) and use the browser&rsquo;s <strong>Install app</strong>.</li>
+      <li style="margin: 0 0 8px">Accredit the phone in <strong>AI Engine &rarr; Security &rarr; Approving devices</strong> if it is going to accept changes.</li>
+    </ol>
+  </section>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">Odoo versions</h2>
+    <p class="pns-apps-series" style="margin: 0 0 10px">
+      <span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">14.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">15.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">16.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">17.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">18.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">19.0</span><span style="display: inline-block; margin: 0 6px 6px 0; padding: 3px 10px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; background: var(--apps-brand); color: #fff">20.0</span>
+    </p>
+    <p style="margin: 0 0 10px">
+      Each one tested, with its flat branch.
+      Odoo 13 and older are not supported: Patanegra Soft Suite starts where
+      its AI can run (OWL for the chat, Python 3.7 for the engine).
+    </p>
+  </section>
+
+  <section class="pns-apps-card" style="margin-top: 22px; padding: 20px 22px 18px; background-color: #fff; border: 1px solid var(--apps-line); border-radius: 14px">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">Source code</h2>
+    <p style="margin: 0 0 10px">On GitHub: <a href="https://github.com/patanegra-soft/pns_secretary">patanegra-soft/pns_secretary</a>.</p>
+    <ul>
+      <li><code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">main</code> is one tree for every series: shared code in <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">common/</code> and one stack per OWL generation (<code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">owl1</code> for Odoo 14 and 15, <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">owl2</code> for 16 to 19, <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">owl3</code> for 20). Clone it to maintain several Odoo versions from one place.</li>
+      <li><code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">./install_flat.sh 19.0 &lt;dir&gt;</code> builds the flat module of a series. The branches <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">14.0</code> to <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">20.0</code> are that result, ready for the addons path.</li>
+      <li>Tests without a database (<code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">unit_tests/</code>, pytest) live in <code style="font-family: Consolas, 'Courier New', monospace; font-size: 0.88em; background-color: #e8eef6; padding: 1px 5px; border-radius: 4px">main</code>.</li>
+    </ul>
+    <p style="margin: 0 0 10px">Bugs: an issue, with the bug form. Ideas and questions: Discussions.</p>
+  </section>
+
+  <section class="pns-apps-card alt" style="margin-top: 22px; padding: 20px 22px 18px; border: 1px solid var(--apps-line); border-radius: 14px; background: var(--apps-paper)">
+    <h2 style="margin: 0 0 12px; color: var(--apps-brand); font-size: 1.15rem">License</h2>
+    <p class="pns-apps-foot" style="margin-top: 18px; color: var(--apps-muted); font-size: 0.92rem; margin: 0 0 10px">Part of Patanegra Soft Suite.</p>
+    <p class="pns-apps-foot" style="margin-top: 18px; color: var(--apps-muted); font-size: 0.92rem; margin: 0 0 10px">
+      <a href="https://patanegra.com" style="color: var(--apps-brand)">PATANEGRA Soft</a>&trade;
+      &mdash; Apache License 2.0 (OSI approved). See <a href="LICENSE" style="color: var(--apps-brand)">LICENSE</a>
+      and <a href="NOTICE" style="color: var(--apps-brand)">NOTICE</a>.
+      PATANEGRA Soft and PATANEGRA Soft Suite are trademarks of
+      PATANEGRA Soft SL. The Apache license does not grant trademark rights.
+    </p>
+  </section>
+</div>
+</body>
+</html>
