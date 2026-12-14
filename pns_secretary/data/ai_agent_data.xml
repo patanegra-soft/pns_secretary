@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ai_agent_secretary" model="ai.agent">
+        <field name="name">Secretary</field>
+        <field name="code">pns_secretary</field>
+        <field name="sequence">3</field>
+        <field name="agent_type">inference</field>
+        <field name="origin">module</field>
+        <field name="module_name">pns_secretary</field>
+        <field name="default_context_codes">@pns_ai_mcp
+@pns_secretary
+@pns_business_area</field>
+        <field name="required_context_codes">self_secretary</field>
+        <field name="description">Voice PWA host (walkie). Same inference door as Chatboo
+(AgentEngine, relaxaicode + Safe Plan tools). Not an MCP JSON-RPC client.
+Identity and icon are configured on the Secretary Settings row.</field>
+        <field name="is_agent_conversational" eval="True"/>
+    </record>
+
+</odoo>
