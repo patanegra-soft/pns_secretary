@@ -1688,9 +1688,17 @@ class SecretaryScriptTemplateLine(models.Model):
         Doing it from the template's ``init`` writes ``is_key`` before this
         table has the column, the upgrade rolls the data back, and the
         eight old scripts stay.
+
+        On a fresh install the kinds' table may not exist yet, and there
+        is nothing old to fold.
         """
         super().init()
-        self.env['secretary.script.template'].fold_kind_scripts()
+        self.env.cr.execute(
+            "SELECT 1 FROM information_schema.tables WHERE table_name = %s",
+            (self.env['secretary.draft.kind']._table,),
+        )
+        if self.env.cr.fetchone():
+            self.env['secretary.script.template'].fold_kind_scripts()
         """The lines a hook built give way to the ones the module ships.
 
         The scripts used to be assembled by asking every model, so their
