@@ -1,0 +1,3476 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pns_secretary
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-18 21:10+0000\n"
+"PO-Revision-Date: 2026-09-18 21:10+0000\n"
+"Last-Translator: PNS\n"
+"Language-Team: Spanish\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/res_config_settings.py:0
+#: model:ai.agent,name:pns_secretary.ai_agent_secretary
+#: model:ir.module.module,shortdesc:base.module_pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_link
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "Secretary"
+msgstr "Secretary"
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_session
+msgid "Secretary Session"
+msgstr "Sesión de Secretaria"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "PWA brand"
+msgstr "Marca de la PWA"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_choices_max
+msgid "Name search"
+msgstr "Búsqueda por nombre"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_options_max
+msgid "Closed list"
+msgstr "Lista cerrada"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_list_max
+msgid "Table rows"
+msgstr "Filas de la tabla"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_fold_at
+msgid "Fold from"
+msgstr "Plegar desde"
+
+#. module: pns_secretary
+msgid "Seconds before a spoken warning"
+msgstr "Segundos antes de un aviso hablado"
+
+#. module: pns_secretary
+msgid "Uppercase open text"
+msgstr "Mayúsculas en el texto libre"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "Voice notes, names, script answers and other free text are stored in capitals. A date is shown in the format of the active language. Off keeps the case that was said or typed."
+msgstr "Las notas de voz, los nombres, las respuestas de los guiones y el resto del texto libre se guardan en mayúsculas. Una fecha se muestra con el formato del idioma activo. Apagado, se guarda tal como se dijo o se escribió."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_talk_beat_seconds
+msgid "Talk beat (seconds)"
+msgstr "Latido del habla (segundos)"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_res_config_settings__secretary_talk_beat_seconds
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "How long one pulse of the talk witness lasts. The stripe and the corner dot share it. Decimals are allowed. Empty uses 0.75."
+msgstr "Duración de un pulso del testigo de habla. La raya y el punto lo comparten. Se admiten decimales. Vacío usa 0.75."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "The card shows the notice at once. The voice waits this long, and stays quiet if you keep dictating. Zero says it at once. The same wait covers what is still missing and a card ready to modify or validate."
+msgstr "La ficha lo enseña al momento. La voz espera estos segundos y se calla si sigues dictando. Cero es decirlo ya. La misma espera vale para lo que falta y para la ficha lista para modificar o validar."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_choices_unlimited
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_fold_unlimited
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_list_unlimited
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_options_unlimited
+msgid "No limit"
+msgstr "Sin límite"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "How many rows"
+msgstr "Cuántas filas"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "How much of a list the phone shows. No limit means the whole set. A new install uses 20, 40, 100 and 30."
+msgstr "Cuánto de una lista enseña el teléfono. Sin límite es el conjunto entero. Una instalación nueva usa 20, 40, 100 y 30."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "A search by name. \"Pepe\" can match hundreds of customers. Past this number the phone asks for another word."
+msgstr "Una búsqueda por nombre. «Pepe» puede coincidir con cientos de clientes. A partir de ese número el teléfono pide otra palabra."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "A field's own list: areas, sources, stages. Under this number they are all on screen. Past it, they are looked up by name."
+msgstr "La lista propia del campo: áreas, orígenes, etapas. Por debajo de ese número se ven todas. Por encima se buscan por el nombre."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "Rows in a list table. Past this the phone says there are more, instead of hiding them."
+msgstr "Filas de una tabla de listado. A partir de ahí el teléfono dice que hay más, en lugar de ocultarlas."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "From how many rows a table or a select folds. It stays open; tap the count to close it. No limit means it never folds."
+msgstr "Desde cuántas filas se pliega una tabla o un select. Sigue abierto; se cierra tocando el recuento. Sin límite no se pliega nunca."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_identity
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "Chat identity"
+msgstr "Identidad del chat"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_res_config_settings__secretary_identity
+msgid "Name the model answers with when asked who it is. Not the PWA name on the phone. Empty = module name (Secretary)."
+msgstr "Nombre con el que responde el modelo si le preguntan quién es. No es el nombre de la PWA en el teléfono. Vacío = nombre del módulo (Secretary)."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "Who the walkie says it is. Not the PWA name on the phone."
+msgstr "Cómo se presenta el walkie. No es el nombre de la PWA en el teléfono."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Options"
+msgstr "Opciones"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Email"
+msgstr "Correo"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Menu layout"
+msgstr "Despliegue del menú"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Compact card"
+msgstr "Ficha compacta"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Action icons"
+msgstr "Iconos de acción"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Start talking sound"
+msgstr "Sonido al empezar a hablar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Stop talking sound"
+msgstr "Sonido al terminar de hablar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Results sound"
+msgstr "Sonido de resultados"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Notification sound"
+msgstr "Sonido de notificación"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Created: %s %s"
+msgstr "Alta hecha: %s %s"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Updated: %s %s"
+msgstr "Cambio hecho: %s %s"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "Agent Protocol"
+msgstr "Protocolo de Agente"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_pwa_name
+msgid "PWA name"
+msgstr "Nombre de la PWA"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_res_config_settings__secretary_pwa_name
+msgid "Name shown in the app drawer. Press Enter for a second line. The home-screen label is one line (the phone wraps it if it wants). Default: PNS Secretary. After saving, phones may need a reinstall before the home-screen label and icon change (especially iOS)."
+msgstr "Nombre que se muestra en el cajón de la app. Pulse Intro para una segunda línea. En el escritorio del teléfono es una sola línea (el teléfono la parte si quiere). Por defecto: PNS Secretary. Tras guardar, el teléfono puede necesitar reinstalar antes de que cambien la etiqueta y el icono del escritorio (sobre todo iOS)."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_pwa_icon
+msgid "PWA icon"
+msgstr "Icono de la PWA"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_res_config_settings__secretary_pwa_icon
+msgid "PNG or JPEG for the installer (192 and 512). SVG is not a PWA icon: the phone needs a raster file. Empty = module icon. Saving bumps the PWA asset version so the Service Worker drops the old cache. Reinstall if the home-screen icon stays old."
+msgstr "PNG o JPEG del instalador (192 y 512). El SVG no vale: el teléfono necesita un mapa de bits. Vacío = icono del módulo. Al guardar sube la versión de recursos PWA para que el Service Worker suelte la caché vieja. Reinstale si el icono del escritorio no cambia."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_pwa_asset_version
+msgid "PWA asset version"
+msgstr "Versión de recursos PWA"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_res_config_settings__secretary_pwa_asset_version
+msgid "Increments when name or icon is saved. Used on manifest and icon URLs."
+msgstr "Sube al guardar el nombre o el icono. Se usa en las URL del manifiesto y de los iconos."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_session__name
+msgid "Session name"
+msgstr "Nombre de sesión"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_session__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_session__messages
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_session__messages
+msgid "JSON list of {role, content, timestamp}."
+msgstr "Lista JSON de {role, content, timestamp}."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_session__last_used_date
+msgid "Last used"
+msgstr "Último uso"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_session__last_query_code
+msgid "Last successful data query"
+msgstr "Última consulta de datos correcta"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_session__last_query_code
+msgid "Python of the last successful data query in this walkie thread. Re-injected on the next turn so follow-ups reuse it. Not shown to the user."
+msgstr "Python de la última consulta de datos correcta en este hilo del walkie. Se reinyecta en el siguiente turno para reutilizarla. No se muestra al usuario."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_session__last_query_data
+msgid "Last dataset (cache)"
+msgstr "Último conjunto de datos (caché)"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_session__last_query_data
+msgid "JSON rows of the last successful data query in this walkie thread. Re-injected as previous_result on the next turn. Expires by age. Not shown to the user."
+msgstr "Filas JSON de la última consulta de datos correcta en este hilo del walkie. Se reinyectan como previous_result en el siguiente turno. Caducan por antigüedad. No se muestran al usuario."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_session__last_query_data_date
+msgid "Dataset cache time"
+msgstr "Hora de la caché"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_session__last_query_data_date
+msgid "When last_query_data was cached. Used to expire the cache."
+msgstr "Cuándo se cacheó last_query_data. Sirve para caducar la caché."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_session__last_domain_codes
+msgid "Last domain packs"
+msgstr "Últimos packs de dominio"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_session__last_domain_codes
+msgid "JSON of domain pack codes from the last walkie turn. The next turn unions them with this sentence. Not shown."
+msgstr "JSON de códigos de packs de dominio del último turno del walkie. El siguiente turno los une con esta frase. No se muestra."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_session.py:0
+msgid "Walkie %s"
+msgstr "Sesión %s"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/controllers/secretary.py:0
+msgid "No reply."
+msgstr "Sin respuesta."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/controllers/secretary.py:0
+msgid "The walkie could not answer just now."
+msgstr "El walkie no ha podido responder ahora."
+
+#. module: pns_secretary
+#: model:ir.rule,name:pns_secretary.secretary_session_rule_own
+msgid "Secretary session: own records"
+msgstr "Sesión de Secretaria: registros propios"
+
+#. module: pns_secretary
+#: model:ir.rule,name:pns_secretary.secretary_session_rule_system
+msgid "Secretary session: system"
+msgstr "Sesión de Secretaria: sistema"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_pin_wizard__mcp_user_id
+msgid "MCP User"
+msgstr "Usuario MCP"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_pin_wizard__is_clear
+msgid "Is deletion"
+msgstr "Es eliminación"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_app_base
+msgid "Odoo address"
+msgstr "Dirección de Odoo"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_res_config_settings__secretary_app_base
+msgid "Paste this into the app on the phone, on its first screen. The whole address, https:// included."
+msgstr "Péguela en la app del teléfono, en su primera pantalla. La dirección entera, con https:// incluido."
+
+#. module: pns_secretary
+msgid "PWA URL"
+msgstr "URL de la PWA"
+
+#. module: pns_secretary
+msgid "The same walkie in a browser, to try it out. Copy it and send it to the phone. Do not open it in Odoo."
+msgstr "El mismo walkie en un navegador, para probarlo. Cópiela y mándela al teléfono. No la abra en Odoo."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_app_shipped
+msgid "Android app on this server"
+msgstr "App de Android en este servidor"
+
+#. module: pns_secretary
+msgid "App download"
+msgstr "Descarga de la app"
+
+#. module: pns_secretary
+msgid "Copy this link and send it to the phone. It downloads the Android app and nothing else."
+msgstr "Copie este enlace y mándelo al teléfono. Descarga la app de Android y nada más."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "MCP users"
+msgstr "Usuarios MCP"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_mcp_user_form_secretary_pin
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_pin_wizard_form
+msgid "Generate PIN"
+msgstr "Generar PIN"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_mcp_user_form_secretary_pin
+msgid "Regenerate PIN"
+msgstr "Regenerar PIN"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_mcp_user_form_secretary_pin
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_pin_wizard_form
+msgid "Delete PIN"
+msgstr "Borrar PIN"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_mcp_user_form_secretary_pin
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_pin_wizard_form
+msgid "Secretary PIN"
+msgstr "PIN de Secretaria"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_ai_mcp_user__secretary_pin
+msgid "4-8 digits. Type it and save, or use Generate. Distinct from the MCP API key."
+msgstr "4-8 dígitos. Escríbalo y guarde, o use Generar. Distinto de la clave API MCP."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_mcp_user_form_secretary_pin
+msgid "4-8 digits"
+msgstr "4-8 dígitos"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_mcp_user_form_secretary_pin
+msgid "Door for the Secretary PWA on the phone. Distinct from the MCP API key (Cursor / desktop). Type the PIN and save, or use Generate. An empty field keeps the current PIN."
+msgstr "Puerta de la PWA Secretaria en el teléfono. Distinta de la clave API MCP (Cursor / escritorio). Escriba el PIN y guarde, o use Generar. Un campo vacío mantiene el PIN actual."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "The phone uses the MCP API key of that user. Icon must be PNG or JPEG, not SVG. Saving name or icon bumps the PWA asset version."
+msgstr "El teléfono usa la clave API MCP de ese usuario. El icono debe ser PNG o JPEG, no SVG. Guardar nombre o icono sube la versión de recursos."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "With the app (recommended)"
+msgstr "Con la app (recomendado)"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "Send the first link to the phone and install it. Then paste the second one on the app's first screen."
+msgstr "Mande el primer enlace al teléfono e instálelo. Después pegue el segundo en la primera pantalla de la app."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "In a browser (to try it out)"
+msgstr "En un navegador (para probar)"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "The same walkie, without the app. A reply that lands with the phone in a pocket says nothing there, and the phone does not read it out loud."
+msgstr "El mismo walkie, sin la app. Una respuesta que llega con el teléfono en el bolsillo no avisa, y el teléfono no la lee en voz alta."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_pin_wizard_form
+msgid "Copy it now. Only a hash is stored. It will not be shown again."
+msgstr "Cópielo ahora. Solo se guarda un hash. No se volverá a mostrar."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_pin_wizard_form
+msgid "The Secretary PIN for this user will be deleted. The phone will need a new PIN or the MCP API key."
+msgstr "Se borrará el PIN de Secretaria de este usuario. El teléfono necesitará un PIN nuevo o la clave API MCP."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_pin_wizard_form
+msgid "This user already has a PIN. Generating a new one invalidates the old PIN immediately."
+msgstr "Este usuario ya tiene un PIN. Generar uno nuevo invalida el anterior al momento."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_pin_wizard_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_picker_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Back"
+msgstr "Atrás"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Install the app and open it. If it asks for the key, paste this PIN."
+msgstr "Instala la app y ábrela. Si te pide la clave, pega este PIN."
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_scan_batch__state__done
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_scan_batch_line__state__done
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_turn_job__state__done
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_pin_wizard_form
+msgid "Done"
+msgstr "Hecho"
+
+#. module: pns_secretary
+msgid "Copy to clipboard"
+msgstr "Copiar al portapapeles"
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/copy_char_widget.js:0
+msgid "Could not copy"
+msgstr "No se pudo copiar"
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/copy_char_widget.js:0
+msgid "Copied"
+msgstr "Copiado"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/mcp_user_pin.py:0
+msgid "Could not generate a unique PIN. Try again."
+msgstr "No se pudo generar un PIN único. Inténtelo de nuevo."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/mcp_user_pin.py:0
+msgid "The Secretary PIN must be 4 to 8 digits."
+msgstr "El PIN de Secretaria debe tener de 4 a 8 dígitos."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/mcp_user_pin.py:0
+msgid "This Secretary PIN is already used by another user."
+msgstr "Este PIN de Secretaria ya lo usa otro usuario."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/mcp_user_pin.py:0
+msgid "Generate Secretary PIN"
+msgstr "Generar PIN de Secretaria"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/mcp_user_pin.py:0
+msgid "Delete Secretary PIN"
+msgstr "Borrar PIN de Secretaria"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/mcp_user_pin.py:0
+msgid "Information"
+msgstr "Información"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/mcp_user_pin.py:0
+msgid "This user has no Secretary PIN."
+msgstr "Este usuario no tiene PIN de Secretaria."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_pin_wizard.py:0
+msgid "PIN generated"
+msgstr "PIN generado"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_pin_wizard.py:0
+msgid "You must confirm the action to proceed"
+msgstr "Debe confirmar la acción para continuar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_pin_wizard.py:0
+msgid "Invalid MCP User"
+msgstr "Usuario MCP no válido"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_pin_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "Success"
+msgstr "Correcto"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_pin_wizard.py:0
+msgid "Secretary PIN deleted."
+msgstr "PIN de Secretaria borrado."
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__ai_mcp_user__secretary_pin_state__not_set
+msgid "Not set"
+msgstr "Sin asignar"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__ai_mcp_user__secretary_pin_state__set
+msgid "Set"
+msgstr "Asignado"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_pin_wizard__confirmed
+msgid "I understand and confirm this action"
+msgstr "Entiendo y confirmo esta acción"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_pin_wizard__generated_pin
+msgid "PIN"
+msgstr "Código PIN"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_pin_wizard__generated_pin
+msgid "Shown once. Copy it now; only a hash is stored."
+msgstr "Se muestra una vez. Cópielo ahora; solo se guarda el hash."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/res_config_settings.py:0
+msgid "The PWA icon must be a PNG or JPEG, not an SVG."
+msgstr "El icono de la PWA debe ser PNG o JPEG, no un SVG."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Menu"
+msgstr "Menú"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Update app"
+msgstr "Actualizar app"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Update the app?"
+msgstr "¿Actualizar la aplicación?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Clear chat"
+msgstr "Limpiar chat"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Clear this chat?"
+msgstr "¿Limpiar este chat?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Install app"
+msgstr "Instalar app"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Install or reinstall"
+msgstr "Instalar o reinstalar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Settings"
+msgstr "Ajustes"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "API key or temporary PIN"
+msgstr "Clave API o pin temporal"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "API key or PIN"
+msgstr "Clave API o pin"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Accept"
+msgstr "Aceptar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Press to talk"
+msgstr "Pulsa para hablar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Not available"
+msgstr "No disponible"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+#: model:ir.model.fields.selection,name:pns_secretary.selection__res_users__secretary_flavour__ai
+msgid "With AI"
+msgstr "Con IA"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+#: model:ir.model.fields.selection,name:pns_secretary.selection__res_users__secretary_flavour__plain
+msgid "Without AI"
+msgstr "Sin IA"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_users__secretary_flavour
+msgid "Walkie mode"
+msgstr "Modo del walkie"
+
+#. module: pns_secretary
+#. Short chip in the top bar: "Authorizations". Keep it to three letters.
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Aut"
+msgstr "Aut"
+
+#. module: pns_secretary
+#. Short chip in the top bar: "Sessions". Keep it to three letters.
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Ses"
+msgstr "Ses"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Speak replies"
+msgstr "Hablar las respuestas"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Do not speak replies"
+msgstr "No hablar las respuestas"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Play"
+msgstr "Reproducir"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Pause"
+msgstr "Pausa"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Stop"
+msgstr "Parar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Saved on this device."
+msgstr "Guardado en este dispositivo."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Cleared."
+msgstr "Borrado."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Paste an API key or a temporary PIN first."
+msgstr "Pega primero una clave API o un pin temporal."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This API key or PIN is not valid."
+msgstr "Esta clave API o este pin no es válido."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This conversation is not on the server. Ask again."
+msgstr "Esta conversación no está en el servidor. Pregunta otra vez."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This browser cannot record audio."
+msgstr "Este navegador no puede grabar audio."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/controllers/secretary.py:0
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This provider cannot transcribe audio."
+msgstr "Este proveedor no puede transcribir audio."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Transcribing…"
+msgstr "Transcribiendo…"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Yes"
+msgstr "Sí"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "No"
+msgstr "No"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Confirming…"
+msgstr "Confirmando…"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Done."
+msgstr "Hecho."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Cancelled."
+msgstr "Cancelado."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Network error"
+msgstr "Error de red"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Still thinking. It will come back."
+msgstr "Sigue pensando. Volverá."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_scan_batch_line__state__error
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_turn_job__state__error
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "Error"
+msgstr "Error"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Listening…"
+msgstr "Escuchando…"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "No speech heard."
+msgstr "No se ha oído nada."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Microphone access is required."
+msgstr "Hace falta acceso al micrófono."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Speech error."
+msgstr "Error de voz."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Thinking…"
+msgstr "Pensando…"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Generation cancelled."
+msgstr "Generación cancelada."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Cancel generation?"
+msgstr "¿Cancelar la generación?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "The response in progress will be stopped. Any text received so far may be kept in the chat."
+msgstr "Se detendrá la respuesta en curso. El texto recibido hasta ahora puede conservarse en el chat."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Yes, cancel"
+msgstr "Sí, cancelar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Keep waiting"
+msgstr "Seguir esperando"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Pending authorizations"
+msgstr "Autorizaciones pendientes"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "No pending authorizations."
+msgstr "No hay autorizaciones pendientes."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "All"
+msgstr "Todas"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "None"
+msgstr "Ninguna"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Invert"
+msgstr "Invertir"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Accepted: %s"
+msgstr "Aceptadas: %s"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Cancelled: %s"
+msgstr "Canceladas: %s"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Reject the marked plans?"
+msgstr "¿Rechazar los planes marcados?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This can throw away several minutes of notes already turned into plans."
+msgstr "Esto puede tirar varios minutos de recados ya convertidos en planes."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Yes, reject"
+msgstr "Sí, rechazar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Keep them"
+msgstr "Dejarlos"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Mark at least one."
+msgstr "Marca al menos uno."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Sessions"
+msgstr "Sesiones"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "New session"
+msgstr "Nueva sesión"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Delete this session?"
+msgstr "¿Borrar esta sesión?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Yes, delete"
+msgstr "Sí, borrar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Keep it"
+msgstr "Dejarla"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Delete all"
+msgstr "Borrar todas"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Delete every session? There are %s."
+msgstr "¿Borrar todas las sesiones? Hay %s."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Choose one"
+msgstr "Elige una"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Choose: %s"
+msgstr "Elige: %s"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Edit what I said"
+msgstr "Editar lo que dije"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Edit and send"
+msgstr "Editar y enviar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Send"
+msgstr "Enviar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Ask again with these"
+msgstr "Preguntar con lo marcado"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Clear the marks"
+msgstr "Quitar lo marcado"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Open in Odoo"
+msgstr "Abrir en Odoo"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Leave this and open that one?"
+msgstr "¿Dejas esta y abres esa?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Cancel this card?"
+msgstr "¿Cancelas esta ficha?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Clear"
+msgstr "Limpiar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_turn_job.py:0
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Reply ready."
+msgstr "Respuesta lista."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Install %s"
+msgstr "Instalar %s"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Installed. Open it from the home screen."
+msgstr "Instalada. Ábrela desde el escritorio."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This browser cannot install from the button."
+msgstr "Este navegador no puede instalar desde el botón."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Installation failed. Reload this page and try again."
+msgstr "La instalación ha fallado. Recarga esta página e inténtalo de nuevo."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This also asks for the microphone and location."
+msgstr "Esto también pide el micrófono y la ubicación."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Paste an API key or a temporary PIN."
+msgstr "Pega una clave API o un pin temporal."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Allow microphone"
+msgstr "Permitir micrófono"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Change key"
+msgstr "Cambiar clave"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Change URL"
+msgstr "Cambiar URL"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Microphone is ready."
+msgstr "El micrófono está listo."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Nothing found by that name."
+msgstr "No hay nada con ese nombre."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "There are more. Say another word to narrow it down."
+msgstr "Hay más. Di otra palabra para acotar."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "There are more than %s records. Refine the search."
+msgstr "Hay más de %s registros. Refinar la búsqueda."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "%s rows"
+msgstr "%s filas"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Refine this search"
+msgstr "Afinar esta búsqueda"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Share"
+msgstr "Compartir"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Markdown"
+msgstr "Markdown"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Text"
+msgstr "Texto"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "JSON"
+msgstr "JSON"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "HTML"
+msgstr "HTML"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "PDF"
+msgstr "PDF"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Tidy"
+msgstr "Ordenar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Or say it out loud."
+msgstr "O dilo hablando."
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_draft_kind
+msgid "Secretary quick create"
+msgstr "Alta rápida de Secretary"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "New %s"
+msgstr "Nuevo %s"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Edit %s"
+msgstr "Editar %s"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Placing what you said…"
+msgstr "Colocando lo que has dicho…"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "That is everything. Creating it…"
+msgstr "Ya está todo. Creándolo…"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "It could not be created. Try again."
+msgstr "No se ha podido crear. Inténtalo otra vez."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Nothing changed."
+msgstr "Sin cambios"
+
+#. module: pns_secretary
+msgid "Pick list"
+msgstr "Lista"
+
+#. module: pns_secretary
+msgid "The loupe on this line opens the values it can take."
+msgstr "La lupa de esta línea abre los valores que puede tomar."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Show the list"
+msgstr "Ver la lista"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_draft_kind__labels_json
+msgid "Field names"
+msgstr "Nombres de los campos"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "I could not place that. Say it another way."
+msgstr "No he sabido colocar eso. Dilo de otra forma."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Still to say: %s"
+msgstr "Falta por decir: %s"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Some fields are still needed to finish."
+msgstr "Faltan algunos campos para completar."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "That is it. Saving…"
+msgstr "Ya está. Guardando…"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Which one? Say who it is for."
+msgstr "¿Cuál? Di de quién es."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Looking for it…"
+msgstr "Buscándolo…"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Nothing came up. Say it another way."
+msgstr "No ha salido nada. Dilo de otra forma."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Card complete: modify or validate."
+msgstr "Ficha completa: modificar o validar."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Ready. The list is waiting."
+msgstr "Listo. El listado está esperando."
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_script_template
+msgid "Secretary script template"
+msgstr "Guion de la secretaria"
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_script_template_line
+msgid "Secretary script field"
+msgstr "Campo del guion"
+
+#. module: pns_secretary
+#. odoo-python
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__kind_id
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__key
+msgid "Key"
+msgstr "Clave"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__job
+msgid "Action"
+msgstr "Acción"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_script_template__job__add
+msgid "Create one"
+msgstr "Crear uno"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_script_template__job__edit
+msgid "Change one"
+msgstr "Cambiar uno"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_script_template__job__list
+msgid "List them"
+msgstr "Listarlos"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_script_template__job__list_select
+msgid "Filter them"
+msgstr "Filtrarlos"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_script_template__job__list_table
+msgid "Show them"
+msgstr "Mostrarlos"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__heading
+msgid "Heading"
+msgstr "Encabezado"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__done_line
+msgid "Closing line"
+msgstr "Frase de cierre"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__button
+msgid "Button"
+msgstr "Botón"
+
+#. module: pns_secretary
+#. odoo-python
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__who_field
+msgid "Who"
+msgstr "Quién"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__who_label
+msgid "Who, spoken as"
+msgstr "Cómo se dice quién"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__who_aka
+msgid "Other words for who"
+msgstr "Otras palabras para quién"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__when_field
+msgid "Day"
+msgstr "Día"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__from_label
+msgid "From, spoken as"
+msgstr "Cómo se dice desde"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__to_label
+msgid "To, spoken as"
+msgstr "Cómo se dice hasta"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__from_aka
+msgid "Other words for from"
+msgstr "Otras palabras para desde"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__to_aka
+msgid "Other words for to"
+msgstr "Otras palabras para hasta"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__everyone_aka
+msgid "Words that mean everyone"
+msgstr "Palabras que significan todos"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__line_ids
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_template_form
+msgid "Fields"
+msgstr "Campos"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__seeded
+msgid "Seeded"
+msgstr "De semilla"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__seed_print
+msgid "Seed fingerprint"
+msgstr "Huella de la semilla"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__field_name
+msgid "Field"
+msgstr "Campo"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__label
+msgid "Called"
+msgstr "Se llama"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__aka
+msgid "Other words"
+msgstr "Otras palabras"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__required
+msgid "Required"
+msgstr "Obligatorio"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__role
+msgid "Role"
+msgstr "Rol"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_script_template_line__role__ask
+msgid "Asked"
+msgstr "Se pregunta"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_script_template_line__role__column
+msgid "Shown on the list"
+msgstr "Sale en el listado"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__domain
+msgid "Which rows"
+msgstr "Qué filas"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__reads
+msgid "Read in"
+msgstr "Se lee en"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__is_link
+msgid "Is the record"
+msgstr "Es el registro"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_tools.py:0
+#: model:ir.actions.act_window,name:pns_secretary.action_secretary_script_template
+msgid "Secretary scripts"
+msgstr "Guiones de la secretaria"
+
+#. module: pns_secretary
+#: model:ir.ui.menu,name:pns_secretary.menu_secretary_app_scripts
+msgid "App Scripts"
+msgstr "Guiones App"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "Scripts"
+msgstr "Guiones"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_template_form
+msgid "What the list filters"
+msgstr "Lo que filtra el listado"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_template_form
+msgid "The order is the order it gets asked in. What a field is called here is also what gets said in front of the value, so one word beats four. Other words go separated by |."
+msgstr "El orden es el orden en que se pregunta. Como el campo se nombra delante del valor al dictarlo, una palabra va mejor que cuatro. Las otras palabras van separadas por |."
+
+#. module: pns_secretary
+#: model_terms:ir.actions.act_window,help:pns_secretary.action_secretary_script_template
+msgid "Nothing to dictate yet"
+msgstr "Todavía no hay nada que dictar"
+
+#. module: pns_secretary
+#: model_terms:ir.actions.act_window,help:pns_secretary.action_secretary_script_template
+msgid "A script appears here once a module says what the walkie can start."
+msgstr "Aquí aparece un guion en cuanto un módulo dice qué puede arrancar el walkie."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_template.py:0
+msgid "A filter needs the start day and the end day."
+msgstr "Un filtro necesita el día de inicio y el día de fin."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_template.py:0
+msgid "This model will not write a record without %s, and the script never asks for it."
+msgstr "Este modelo no escribe un registro sin %s, y el guion no lo pide nunca."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_template.py:0
+msgid "That template key is already taken."
+msgstr "Esa clave de guion ya está cogida."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_template.py:0
+msgid "That kind already has a template for this job."
+msgstr "Ese tipo ya tiene un guion para este trabajo."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_template.py:0
+msgid "«%s» is not a domain. Write it as Odoo does, [(\"field\", \"=\", value)], or as JSON."
+msgstr "«%s» no es un dominio. Escríbalo como lo escribe Odoo, [(\"campo\", \"=\", valor)], o en JSON."
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_script_picker
+msgid "Take fields from a view onto a script"
+msgstr "Coger campos de una vista para el guion"
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_script_picker_line
+msgid "A field on offer from a view"
+msgstr "Un campo que ofrece una vista"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_template.py:0
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_picker_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_template_form
+msgid "Take fields from a view"
+msgstr "Coger campos de una vista"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_picker__template_id
+msgid "Script"
+msgstr "Guion"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_picker__view_id
+msgid "View"
+msgstr "Vista"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_picker_line__take
+msgid "Take it"
+msgstr "Cogerlo"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_picker_line__field_type
+msgid "Type"
+msgstr "Tipo de dato"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_picker_form
+msgid "Add them"
+msgstr "Añadirlos"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_picker_form
+msgid "Choose a view of this model. Its fields are offered here, in the order the view lists them, leaving out the ones the script already asks for."
+msgstr "Elija una vista de este modelo. Aquí salen sus campos, en el orden en que la vista los pone, quitando los que el guion ya pide."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_picker_form
+msgid "They are copied onto the script and go at the end of it, where the order can be changed by dragging. The view is only a place to pick from: edited later, it does not change the script."
+msgstr "Se copian en el guion y van al final, donde puede cambiar el orden arrastrando. La vista solo es de donde se eligen: si la tocan después, el guion no cambia."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_picker.py:0
+msgid "Tick at least one field to add."
+msgstr "Marque al menos un campo para añadirlo."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_draft_kind__model_name
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_picker__model_name
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__model_name
+msgid "Model"
+msgstr "Modelo"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_draft_kind__model_name
+msgid "The technical name of the record this creates."
+msgstr "El nombre técnico del registro que crea."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_draft_kind__key
+msgid "What the phone sends back when the option is tapped."
+msgstr "Lo que devuelve el teléfono cuando se pulsa la opción."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_draft_kind__values_json
+msgid "Fixed values"
+msgstr "Valores fijos"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_draft_kind__values_json
+msgid "JSON the record is born with: what tells this kind from its neighbour when both land in the same model."
+msgstr "JSON con lo que el registro trae de nacimiento: lo que distingue este tipo del de al lado cuando los dos caen en el mismo modelo."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_draft_kind__open_json
+msgid "Open records"
+msgstr "Registros abiertos"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_draft_kind__open_json
+msgid "JSON domain for the ones still worth talking about. Looked through first; the rest only when it finds nothing."
+msgstr "Dominio JSON de los que todavía merece la pena hablar. Se miran primero; el resto solo si no encuentra nada."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template__key
+msgid "Its name for the seed. The kind it belongs to is the link beside it, never this text split on a dash."
+msgstr "Su nombre para la semilla. El tipo al que pertenece es el enlace de al lado, nunca este texto partido por un guion."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template__heading
+msgid "What the card says on top. On a list it is also what is read out loud when it opens."
+msgstr "Lo que pone arriba de la ficha. En un listado es además lo que se lee en voz alta al abrirlo."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template__button
+msgid "The word on the floating button. Lists only: creating and changing are named after the kind."
+msgstr "La palabra del botón flotante. Solo para listados: crear y modificar se llaman como el tipo."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template__who_field
+msgid "Lists only: the column a person is filtered by."
+msgstr "Solo para listados: la columna por la que se filtra a una persona."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template__when_field
+msgid "Lists only: the column the two dates bound."
+msgstr "Solo para listados: la columna que acotan las dos fechas."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template__everyone_aka
+msgid "Lists only: said, the filter stops naming anybody. Everyone is the absence of a who, not a list of every name."
+msgstr "Solo para listados: dicha, el filtro deja de nombrar a nadie. Todos es la ausencia de un quién, no la lista de todos los nombres."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template__seeded
+msgid "Started off by the module that owns the record. From then on this script is what counts: the module can offer to redo it, never redo it on its own."
+msgstr "Lo arrancó el módulo dueño del registro. A partir de ahí manda este guion: el módulo puede ofrecerse a rehacerlo, nunca rehacerlo por su cuenta."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template__seed_print
+msgid "What the owner published when this script was started off."
+msgstr "Lo que publicaba el dueño cuando se arrancó este guion."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__seed_print_now
+msgid "Published now"
+msgstr "Lo que publica ahora"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template__seed_print_now
+msgid "What the owner publishes today, when it is no longer the same. Written down and nothing else: redoing the script is asked for, never done on the way past."
+msgstr "Lo que publica hoy el dueño, cuando ya no es lo mismo. Solo queda anotado: rehacer el guion se pide, no se hace de pasada."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__seed_is_stale
+msgid "The module says something else"
+msgstr "El módulo dice otra cosa"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template_line__field_name
+msgid "The technical column on the record."
+msgstr "La columna técnica del registro."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template_line__label
+msgid "What it is called on the script. The name is also what gets said in front of the value, so one word beats four. Empty = whatever the model calls it."
+msgstr "Cómo se llama en el guion. El nombre es además lo que se dice delante del valor, así que una palabra va mejor que cuatro. Vacío = como lo llame el modelo."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template_line__aka
+msgid "The other words it goes by out loud, separated by |. A field known by one word only is a field that never gets filled in."
+msgstr "Las otras palabras con que se le llama al hablar, separadas por |. Un campo que solo se conoce por una palabra es un campo que no se rellena nunca."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template_line__required
+msgid "The card is not done until this has been said. Off, it is offered and never owed: filled in when it comes up."
+msgstr "La ficha no está terminada hasta que se diga. Desmarcado, se ofrece y no se debe nunca: se rellena si sale."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template_line__domain
+msgid "Which rows of the other model are on this list. A table can hold both the business areas and the sales teams Odoo ships with, and the second lot are not an answer to this."
+msgstr "Qué filas del otro modelo salen en esta lista. Una tabla puede tener a la vez las áreas de negocio y los equipos de ventas que trae Odoo, y los segundos no son una respuesta a esto."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template_line__reads
+msgid "The column people actually read, when the name is not it. Eleven rows all saying «Sales» are no list at all."
+msgstr "La columna que la gente lee de verdad, cuando no es el nombre. Once filas que ponen todas «Sales» no son una lista."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template_line__is_link
+msgid "List columns only: this cell is what opens the record and what a tap marks."
+msgstr "Solo para columnas de listado: esta celda es la que abre el registro y la que marca un toque."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_picker__view_id
+msgid "A view of this model. Its fields are offered below, in the order the view lists them."
+msgstr "Una vista de este modelo. Abajo salen sus campos, en el orden en que la vista los pone."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_picker_line__label
+msgid "What it will be called on the script. The model's own name to start with, and one word beats four."
+msgstr "Cómo se va a llamar en el guion. De partida, como lo llama el modelo; y una palabra va mejor que cuatro."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_picker_line__required
+msgid "The card is not done until this has been said. Ticked on its own when the model refuses to write the record without it."
+msgstr "La ficha no está terminada hasta que se diga. Viene marcado solo cuando el modelo no escribe el registro sin él."
+
+#. module: pns_secretary
+#: model:ir.actions.act_window,name:pns_secretary.action_secretary_script_tools
+#: model:ir.model,name:pns_secretary.model_secretary_script_tools_wizard
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_form
+msgid "Scripts Tools"
+msgstr "Herramientas de los guiones"
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_script_restore_wizard
+msgid "Import Secretary scripts from a file"
+msgstr "Importar guiones de la secretaria desde un fichero"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_restore_wizard__replace_existing
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_tools_wizard__replace_existing
+msgid "Overwrite matching scripts"
+msgstr "Pisar los guiones que coincidan"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_tools_wizard__replace_existing
+msgid "When restoring from the module or importing a file: overwrite a script whose key is already here. Unticked, only the missing ones are added and what is here is left alone. Neither job deletes a script."
+msgstr "Al restaurar desde el módulo o al importar un fichero: pisa el guion cuya clave ya esté aquí. Sin marcar, solo añade los que falten y deja en paz lo que hay. Ninguno de los dos borra un guion."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_restore_wizard__json_file
+msgid "File (.json or .zip)"
+msgstr "Fichero (.json o .zip)"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_restore_wizard__filename
+msgid "File name"
+msgstr "Nombre del fichero"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_tools.py:0
+msgid "Secretary scripts export"
+msgstr "Exportación de los guiones de la secretaria"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_tools.py:0
+msgid "%s scripts written to the file."
+msgstr "%s guiones escritos en el fichero."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_tools.py:0
+msgid "Upload a file first."
+msgstr "Suba antes un fichero."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_tools.py:0
+msgid "Error reading the file: %s"
+msgstr "Error al leer el fichero: %s"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_tools.py:0
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_form
+msgid "Import Secretary scripts"
+msgstr "Importar guiones de la secretaria"
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/secretary_script_action_buttons.js:0
+#: code:addons/pns_secretary/static/src/js/secretary_script_tree_v14.js:0
+msgid "Tools"
+msgstr "Herramientas"
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/secretary_script_tree_v14.js:0
+msgid "Script Tools"
+msgstr "Herramientas de guiones"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_template.py:0
+msgid "%(key)s: nothing here creates «%(kind)s»."
+msgstr "%(key)s: aquí no hay nada que cree «%(kind)s»."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_template.py:0
+msgid "%(key)s: no job."
+msgstr "%(key)s: no trae acción."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_template_form
+msgid "Take the module's again"
+msgstr "Volver a coger el del módulo"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_template_form
+msgid "This script goes back to what its module publishes. Anything changed here is lost. Continue?"
+msgstr "Este guion vuelve a lo que publica su módulo. Lo que haya cambiado aquí se pierde. ¿Seguimos?"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_template_form
+msgid "The module that owns the record publishes a different script now. This one is being used as it stands: nothing was overwritten. Use «Take the module's again» to throw this one away and take theirs."
+msgstr "El módulo dueño del registro publica ahora un guion distinto. Se sigue usando este tal cual: no se ha pisado nada. Use «Volver a coger el del módulo» para tirar este y quedarse con el suyo."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_template_form
+msgid "A seeded script was started off by the module that owns the record. From then on this one is what counts: the module can offer to redo it, never redo it on its own."
+msgstr "Un guion de semilla lo arrancó el módulo dueño del registro. A partir de ahí manda este: el módulo puede ofrecerse a rehacerlo, nunca rehacerlo por su cuenta."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_form
+msgid "Select the operation to perform on scripts:"
+msgstr "Elija la operación sobre los guiones:"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_form
+msgid "Restore: Re-sync scripts from the module that owns each record into the database."
+msgstr "Restaurar: vuelve a sincronizar los guiones desde el módulo dueño de cada registro."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_form
+msgid "Export: Write today's scripts to a file. Nothing here changes."
+msgstr "Exportar: escribe en un fichero los guiones de hoy. Aquí no cambia nada."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_form
+msgid "Import: Import scripts from a previously exported file."
+msgstr "Importar: trae los guiones de un fichero exportado antes."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_form
+msgid "Restore scripts from their modules? Scripts whose key matches will be overwritten only if 'Overwrite matching scripts' is checked."
+msgstr "¿Restaurar los guiones desde sus módulos? Los que coincidan por clave se pisan solo si está marcado «Pisar los guiones que coincidan»."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_form
+msgid "Restore"
+msgstr "Restaurar"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_form
+msgid "Export"
+msgstr "Exportar"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_form
+msgid "Import"
+msgstr "Importar"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_form
+msgid "A script whose kind is not installed here is skipped and said so: it names a table this database does not have."
+msgstr "Un guion cuyo tipo no está instalado aquí se salta y se dice: nombra una tabla que esta base de datos no tiene."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "Secretary scripts — operation result"
+msgstr "Guiones de la secretaria — resultado de la operación"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "Scripts taken again from their module"
+msgstr "Guiones vueltos a coger de su módulo"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "The scripts say what their module says."
+msgstr "Los guiones dicen lo que dice su módulo."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "Done, with something to look at."
+msgstr "Hecho, con algo que mirar."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "The scripts could not be taken again."
+msgstr "No se han podido volver a coger los guiones."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "Scripts added"
+msgstr "Guiones añadidos"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "Scripts redone"
+msgstr "Guiones rehechos"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+msgid "Scripts imported from a file"
+msgstr "Guiones importados de un fichero"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+msgid "The file is in."
+msgstr "El fichero está puesto."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+msgid "Imported, with something to look at."
+msgstr "Importado, con algo que mirar."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+msgid "Nothing could be imported."
+msgstr "No se ha podido importar nada."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+msgid "Scripts overwritten"
+msgstr "Guiones pisados"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+msgid "Scripts left alone"
+msgstr "Guiones dejados como estaban"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "Voice PWA (pns_secretary · inference · code pns_secretary). Product brand below; use Configuration for providers, contexts and skills."
+msgstr "PWA de voz (pns_secretary · inferencia · código pns_secretary). La marca del producto va abajo; para proveedores, contextos y skills use Configuración."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_res_users__secretary_flavour
+msgid "Which side of the walkie this user opens. The AI side is only for users with conversational AI permission; anyone else is on the plain side whatever this says."
+msgstr "Qué lado del walkie abre este usuario. El lado con IA es solo para quienes tienen permiso de IA conversacional; los demás van al lado sencillo diga lo que diga esto."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_ai_mcp_user__secretary_pin_hash
+msgid "Secretary PIN hash"
+msgstr "Hash del PIN de la secretaria"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_ai_mcp_user__secretary_pin_hash
+msgid "One-way hash of the Secretary PWA PIN."
+msgstr "Hash de un solo sentido del PIN de la PWA."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "URL"
+msgstr "URL"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Version"
+msgstr "Versión"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "App"
+msgstr "App"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "%s, say the following:"
+msgstr "%s, di lo siguiente:"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Create"
+msgstr "Crear"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Change"
+msgstr "Modificar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "List"
+msgstr "Listar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Map"
+msgstr "Mapa"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Calendar"
+msgstr "Calendario"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Nothing on the calendar in the next 30 days."
+msgstr "Nada en el calendario en los próximos 30 días."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Calendar is not installed."
+msgstr "El calendario no está instalado."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Event"
+msgstr "Evento"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Reading…"
+msgstr "Leyendo…"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Sending…"
+msgstr "Enviando…"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Did not arrive."
+msgstr "No ha llegado."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Retry"
+msgstr "Reintentar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Select the failed ones and press Retry again."
+msgstr "Marca las que fallaron y pulsa Reintentar otra vez."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Retry the marked tickets?"
+msgstr "¿Reintentar los tickets marcados?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Cancel this send?"
+msgstr "¿Cancelar este envío?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Could not be read."
+msgstr "No se ha podido leer."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Reading cancelled."
+msgstr "Lectura cancelada."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Cancel this reading?"
+msgstr "¿Cancelar esta lectura?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Take a new photo"
+msgstr "Hacer otra foto"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Voice note"
+msgstr "Nota de voz"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Read the marked photos again?"
+msgstr "¿Leer otra vez las fotos marcadas?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Delete the marked photos?"
+msgstr "¿Borrar las fotos marcadas?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Delete this voice note?"
+msgstr "¿Borrar esta nota de voz?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Sent."
+msgstr "Enviado."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Changed in Odoo."
+msgstr "Cambiado en Odoo."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Could not send."
+msgstr "No se ha podido enviar."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Nothing to send."
+msgstr "No hay nada que enviar."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Select photos and press Share again."
+msgstr "Selecciona fotos y vuelve a pulsar Compartir."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Select photos and press Reread again."
+msgstr "Selecciona fotos y vuelve a pulsar Releer."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Select photos and press Delete again."
+msgstr "Selecciona fotos y vuelve a pulsar Borrar."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Select photos and press Clear note again."
+msgstr "Selecciona fotos y vuelve a pulsar Borrar nota."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Delete the marked voice notes?"
+msgstr "¿Borrar las notas de voz marcadas?"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Add photos"
+msgstr "Añadir fotos"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Note"
+msgstr "Nota"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Select at least one photo."
+msgstr "Marca al menos una foto."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "No connection."
+msgstr "Sin conexión."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This needs a connection."
+msgstr "Hace falta conexión."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Waiting for a connection."
+msgstr "Esperando conexión."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "You're up to date."
+msgstr "Estás al día."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "There's a new version."
+msgstr "Hay una versión nueva."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_users__secretary_fab_layout
+msgid "Floating button menu"
+msgstr "Menú del botón"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_res_users__secretary_fab_layout
+msgid "How the button over the dock opens. Fan: the kinds swing out around it, and the one you tap swings its own three out. List: every option at once, in a single column. Empty is the list."
+msgstr "Cómo se abre el botón que hay sobre la barra. Abanico: los tipos se despliegan a su alrededor, y el que pulse despliega sus tres. Lista: todas las opciones a la vez, en una sola columna. Vacío es la lista."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+#: model:ir.model.fields.selection,name:pns_secretary.selection__res_users__secretary_fab_layout__fan
+msgid "Fan"
+msgstr "Abanico"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+#: model:ir.model.fields.selection,name:pns_secretary.selection__res_users__secretary_fab_layout__flat
+msgid "Plain list"
+msgstr "Lista"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_users__secretary_sounds
+msgid "Walkie sounds"
+msgstr "Sonidos del walkie"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_res_users__secretary_sounds
+msgid "Which walkie cues this user keeps on. Empty means all on."
+msgstr "Qué avisos del walkie deja este usuario encendidos. Vacío es todos encendidos."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__default_value
+msgid "Default value"
+msgstr "Valor por defecto"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template_line__default_value
+msgid "What the card already says before anybody talks. Plain text, or one of the brace codes listed on this form."
+msgstr "Lo que la ficha ya dice antes de que nadie hable. Texto tal cual, o uno de los códigos entre llaves de este formulario."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template__starts_as_legend
+msgid "Brace codes"
+msgstr "Códigos entre llaves"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template__starts_as_legend
+msgid "Filled in by the server. A default on a field, or a column of the record on the closing line."
+msgstr "Lo rellena el servidor. Un valor por defecto de un campo, o una columna del registro en la frase de cierre."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__provider
+msgid "Provider"
+msgstr "Lo publica"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template_line__provider
+msgid "The module that published this line. Blank means it was made here. Only what a module published is taken back when that module stops publishing it."
+msgstr "El módulo que publicó esta línea. En blanco significa que se hizo aquí. Solo se retira lo que publicó un módulo, y cuando ese módulo deja de publicarlo."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template__done_line
+msgid "Said when it is over. Name the field the reference is in, in braces: «{sequence_code} created». If the reference does not say what it is, put the word in front: «Notice {sequence_code} created»."
+msgstr "Se dice al terminar. Nombre entre llaves el campo donde está la referencia: «{sequence_code} creado». Si la referencia no dice qué es, ponga la palabra delante: «Aviso {sequence_code} creado»."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/placeholders.py:0
+msgid "whoever is dictating"
+msgstr "quien está dictando"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/placeholders.py:0
+msgid "today's date"
+msgstr "la fecha de hoy"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/placeholders.py:0
+msgid "the company they are in"
+msgstr "la compañía en la que está"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_script_template.py:0
+msgid "record column on the closing line"
+msgstr "columna del registro en la frase de cierre"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_draft_kind.py:0
+#: model:secretary.draft.kind,name:pns_secretary.kind_notice
+msgid "Notice"
+msgstr "Aviso"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_draft_kind.py:0
+#: model:secretary.draft.kind,name:pns_secretary.kind_opportunity
+msgid "Opportunity"
+msgstr "Oportunidad"
+
+#. module: pns_secretary
+#: model:secretary.script.template,heading:pns_secretary.tpl_notice_add
+msgid "New notice"
+msgstr "Crear aviso"
+
+#. module: pns_secretary
+#: model:secretary.script.template,done_line:pns_secretary.tpl_notice_add
+msgid "Notice {sequence_code} created"
+msgstr "{sequence_code} creado con éxito"
+
+#. module: pns_secretary
+#: model:secretary.script.template,heading:pns_secretary.tpl_notice_edit
+msgid "Edit notice"
+msgstr "Modificar aviso"
+
+#. module: pns_secretary
+#: model:secretary.script.template,done_line:pns_secretary.tpl_notice_edit
+#: model:secretary.script.template,heading_search:pns_secretary.tpl_notice_edit
+#: model:secretary.script.template,heading_search:pns_secretary.tpl_opportunity_edit
+msgid "Notice {sequence_code} updated"
+msgstr "{sequence_code} modificado con éxito"
+
+#. module: pns_secretary
+#: model:secretary.script.template,heading:pns_secretary.tpl_notice_list_table
+msgid "Notices"
+msgstr "Avisos"
+
+#. module: pns_secretary
+#: model:secretary.script.template,heading:pns_secretary.tpl_notice_select
+msgid "Notice list. Anything to change?"
+msgstr "Seleccionar avisos"
+
+#. module: pns_secretary
+#: model:secretary.script.template,heading:pns_secretary.tpl_opportunity_add
+msgid "New opportunity"
+msgstr "Crear oportunidad"
+
+#. module: pns_secretary
+#: model:secretary.script.template,done_line:pns_secretary.tpl_opportunity_add
+msgid "Opportunity {sequence_code} created"
+msgstr "{sequence_code} creada con éxito"
+
+#. module: pns_secretary
+#: model:secretary.script.template,heading:pns_secretary.tpl_opportunity_edit
+msgid "Edit opportunity"
+msgstr "Modificar oportunidad"
+
+#. module: pns_secretary
+#: model:secretary.script.template,done_line:pns_secretary.tpl_opportunity_edit
+msgid "Opportunity {sequence_code} updated"
+msgstr "{sequence_code} modificada con éxito"
+
+#. module: pns_secretary
+#: model:secretary.script.template,heading:pns_secretary.tpl_opportunity_list_table
+msgid "Opportunities"
+msgstr "Oportunidades"
+
+#. module: pns_secretary
+#: model:secretary.script.template,heading:pns_secretary.tpl_opportunity_select
+msgid "Opportunity list. Anything to change?"
+msgstr "Seleccionar oportunidades"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_add_user
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_edit_user
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_list_table_user
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_add_user
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_edit_user
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_list_table_user
+msgid "Salesperson"
+msgstr "Comercial"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_add_user
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_edit_user
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_add_user
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_edit_user
+msgid "seller | who is on it"
+msgstr "vendedor | responsable"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_select_from
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_select_from
+msgid "From"
+msgstr "Fecha desde"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_select_to
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_select_to
+msgid "To"
+msgstr "Fecha hasta"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_select_from
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_select_from
+msgid "created from | since"
+msgstr "fecha de creación desde | desde"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_select_to
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_select_to
+msgid "created until | until"
+msgstr "fecha de creación hasta | hasta"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_select_code
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_select_code
+msgid "code | reference"
+msgstr "código | referencia"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_add_name
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_edit_name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_list_table_name
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_add_name
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_edit_name
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_list_table_name
+msgid "Description"
+msgstr "Descripción"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_add_name
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_edit_name
+msgid "breakdown | fault | what happened"
+msgstr "avería | incidencia | qué pasa"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_add_name
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_edit_name
+msgid "what it is about"
+msgstr "de qué va"
+
+#. module: pns_secretary
+msgid "subject | what it is about"
+msgstr "asunto | de qué va"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_add_partner
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_edit_partner
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_list_table_partner
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_add_partner
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_edit_partner
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_list_table_partner
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_add_partner
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_edit_partner
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_add_partner
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_edit_partner
+msgid "company | contact"
+msgstr "empresa | contacto"
+
+#. module: pns_secretary
+msgid "customer | company"
+msgstr "cliente | empresa"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_add_date
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_edit_date
+msgid "day of the visit | when to turn up"
+msgstr "día de la visita | cuándo hay que ir"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_add_date
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_edit_date
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_list_table_date
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_add_date
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_edit_date
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_list_table_date
+msgid "Closing"
+msgstr "Fecha de cierre"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_add_date
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_edit_date
+msgid "date | expected closing"
+msgstr "fecha | cierre esperado"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_add_source
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_edit_source
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_add_source
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_edit_source
+msgid "Source"
+msgstr "Origen"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_add_source
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_edit_source
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_add_source
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_edit_source
+msgid "origin | came from"
+msgstr "fuente | origen"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_add_source_partner
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_edit_source_partner
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_add_source_partner
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_edit_source_partner
+msgid "Source contact"
+msgstr "Contacto del origen"
+
+#. module: pns_secretary
+msgid "referrer | who sent them"
+msgstr "quién lo mandó | quién lo envió"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_add_team
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_edit_team
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_list_table_team
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_select_team
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_add_team
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_edit_team
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_list_table_team
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_select_team
+msgid "Area"
+msgstr "Área"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_add_team
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_edit_team
+#: model:secretary.script.template.line,aka:pns_secretary.line_notice_select_team
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_add_team
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_edit_team
+#: model:secretary.script.template.line,aka:pns_secretary.line_opportunity_select_team
+msgid "business area"
+msgstr "área de negocio"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_add_notes
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_edit_notes
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_add_notes
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_edit_notes
+msgid "Notes"
+msgstr "Notas"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_add_priority
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_edit_priority
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_add_priority
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_edit_priority
+msgid "Priority {Low,Medium,High,Very High}"
+msgstr "Prioridad {Baja,Media,Alta,MuyAlta}"
+
+#. module: pns_secretary
+msgid "Low | Medium | High | Very High"
+msgstr "Baja | Media | Alta | Muy alta"
+
+#. module: pns_secretary
+msgid "Low"
+msgstr "Baja"
+
+#. module: pns_secretary
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_edit_code
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_list_table_code
+#: model:secretary.script.template.line,label:pns_secretary.line_notice_select_code
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_edit_code
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_list_table_code
+#: model:secretary.script.template.line,label:pns_secretary.line_opportunity_select_code
+msgid "Code"
+msgstr "Código"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_session__marked_refs
+msgid "Marked records"
+msgstr "Registros marcados"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_session__marked_refs
+msgid "JSON of {model, id, label} the user tapped on the last table. Narrows the dataset of the next turn and feeds the transcriber the names it is about to hear."
+msgstr "JSON de {model, id, label} con lo que el usuario tocó en la última tabla. Acota los datos del turno siguiente y le dice a la transcripción los nombres que va a oír."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_session__last_record
+msgid "Last record written"
+msgstr "Último registro escrito"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_session__last_record
+msgid "JSON {model, id, label} of the last record this thread created or changed. What «add this» is about when the sentence does not say. Told to the engine, never a filter."
+msgstr "JSON {model, id, label} del último registro que este hilo creó o cambió. De eso habla «añádele esto» cuando la frase no lo dice. Se le cuenta al motor; nunca filtra."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__session_id
+msgid "Session"
+msgstr "Sesión"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__state
+msgid "State"
+msgstr "Estado"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__status_text
+msgid "Status"
+msgstr "Situación"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__prompt
+msgid "Prompt"
+msgstr "Lo dictado"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__answer
+msgid "Reply"
+msgstr "Respuesta"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__speak
+msgid "Spoken reply"
+msgstr "Respuesta hablada"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__started_at
+msgid "Started"
+msgstr "Empezado"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__finished_at
+msgid "Finished"
+msgstr "Terminado"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__cancel_requested
+msgid "Cancel requested"
+msgstr "Cancelación pedida"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__trace
+msgid "Crash trace"
+msgstr "Traza del fallo"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__cards_json
+msgid "Pending cards"
+msgstr "Fichas pendientes"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__pick_json
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_turn_job__script_json
+msgid "Walkie script"
+msgstr "Guion del walkie"
+
+#. module: pns_secretary
+#: model:ir.actions.act_window,name:pns_secretary.action_secretary_phone
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "Phones"
+msgstr "Teléfonos"
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_phone
+msgid "Secretary phone"
+msgstr "Teléfono de la secretaria"
+
+#. module: pns_secretary
+msgid "Device"
+msgstr "Aparato"
+
+#. module: pns_secretary
+msgid "The id the shell reported. From the Android app it is stable for this install. From a browser it is a number that phone invented and kept."
+msgstr "El id que dijo la carcasa. Desde la app de Android es fijo para esta instalación. Desde un navegador es un número que ese teléfono se inventó y guardó."
+
+#. module: pns_secretary
+msgid "From the app"
+msgstr "Desde la app"
+
+#. module: pns_secretary
+msgid "The id came from the Android shell. Off, the browser invented it and it is not the hardware."
+msgstr "El id vino de la carcasa Android. Apagado, lo inventó el navegador y no es el hardware."
+
+#. module: pns_secretary
+msgid "What the shell called itself, such as the maker and the model. A browser leaves this empty."
+msgstr "Cómo se llamó la carcasa, el fabricante y el modelo. Un navegador lo deja vacío."
+
+#. module: pns_secretary
+msgid "The walkie this phone is running: the module version and the asset number, the same token the orange button compares."
+msgstr "El walkie que corre este teléfono: la versión del módulo y el número de la PWA, el mismo que compara el botón naranja."
+
+#. module: pns_secretary
+msgid "Seen"
+msgstr "Visto"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_phone_search
+msgid "Behind"
+msgstr "Atrasado"
+
+#. module: pns_secretary
+msgid "This phone is not on the version the server is publishing now."
+msgstr "Este teléfono no está en la versión que el servidor publica ahora."
+
+#. module: pns_secretary
+msgid "That phone is already listed for this user."
+msgstr "Ese teléfono ya está en la lista de este usuario."
+
+#. module: pns_secretary
+msgid "PWA"
+msgstr "PWA"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "PWA version"
+msgstr "Versión PWA"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "APK version"
+msgstr "Versión APK"
+
+#. module: pns_secretary
+msgid "The page this phone is running: the module version and the asset number, the same token the orange button compares."
+msgstr "La página que corre este teléfono: la versión del módulo y el número de la PWA, el mismo que compara el botón naranja."
+
+#. module: pns_secretary
+msgid "APK"
+msgstr "APK"
+
+#. module: pns_secretary
+msgid "APK code"
+msgstr "Código APK"
+
+#. module: pns_secretary
+msgid "The versionCode of the Android shell. Used to tell which phone is behind. Not what a person reads."
+msgstr "El versionCode de la carcasa Android. Sirve para saber qué teléfono va atrasado. No es lo que se lee."
+
+#. module: pns_secretary
+msgid "The version name on the phone, such as 0.1.24. Empty when it opened in a browser."
+msgstr "El nombre de versión en el teléfono, como 0.1.24. Vacío si se abrió en un navegador."
+
+#. module: pns_secretary
+msgid "The APK or the PWA on this phone is not what the server publishes now."
+msgstr "El APK o la PWA de este teléfono no es lo que el servidor publica ahora."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_link
+msgid "Secretary settings"
+msgstr "Ajustes de la secretaría"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_link
+msgid "The walkie has its own page in Settings."
+msgstr "El walkie tiene su propia página en Ajustes."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_scan_batch.py:0
+msgid "Capture location"
+msgstr "Ubicación de captura"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Unlink"
+msgstr "Desvincular"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "What do you want to do?"
+msgstr "¿Qué quieres hacer?"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_scan_batch_line__scan_no
+msgid "Scan"
+msgstr "Nº de escaneo"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Too many PIN attempts from this network. Try again later."
+msgstr "Demasiados intentos de pin desde esta red. Prueba más tarde."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Could not give the key for this PIN. Try again in a moment."
+msgstr "No se pudo entregar la clave de este PIN. Prueba otra vez en un momento."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This PIN no longer matches the API key. Ask for a new PIN."
+msgstr "Este PIN ya no corresponde a la clave API. Pide un PIN nuevo."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This account has no API key yet."
+msgstr "Esta cuenta todavía no tiene clave API."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "APK name"
+msgstr "Nombre del APK"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Account state"
+msgstr "Estado de la cuenta"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Batch"
+msgstr "Lote"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Change heading"
+msgstr "Título al cambiar"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Client IP"
+msgstr "IP del cliente"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Create heading"
+msgstr "Título al crear"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Created line"
+msgstr "Línea al crear"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Filter heading"
+msgstr "Título del filtro"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Fingerprint"
+msgstr "Huella"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Given by Odoo when the photo first arrives. A new photo of this row, or a note, cites this number. It is not computed from what the photo says."
+msgstr "Lo da Odoo cuando llega la foto. Una foto nueva de esta fila, o una nota, cita este número. No se calcula a partir de lo que dice la foto."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Last sent mark"
+msgstr "Última marca enviada"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Left unlinked"
+msgstr "Desvinculado"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "On a card-terminal slip: the expense line it pays. Empty until the amount, the day and the time single one out, or somebody drags it there."
+msgstr "En un recibo de datáfono: la línea de gasto que paga. Vacío hasta que el importe, el día y la hora señalen una, o alguien la arrastre ahí."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "On the card"
+msgstr "En la ficha"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "PDF name"
+msgstr "Nombre del PDF"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "PWA token"
+msgstr "Token de la PWA"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Payments are waiting to be linked. Drag the card icon onto the expense."
+msgstr "Hay pagos esperando vínculo. Arrastra el icono de tarjeta al gasto."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Pays for"
+msgstr "Paga"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Photo"
+msgstr "Foto"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Photos"
+msgstr "Fotos"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Read token"
+msgstr "Token de lectura"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Send attempt"
+msgstr "Intento de envío"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Said when a new record has been written."
+msgstr "Se dice cuando se ha escrito un registro nuevo."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Said when a record that already existed has been written."
+msgstr "Se dice cuando se ha escrito un registro que ya existía."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Search"
+msgstr "Buscar"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Shown when creating, changing, and in the table. Off, the line is only a search bound."
+msgstr "Se muestra al crear, al cambiar y en la tabla. Apagado, la línea solo acota la búsqueda."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Somebody took the link off. A new reading of this slip may pair it again. The same reading does not put it back."
+msgstr "Alguien quitó el vínculo. Una lectura nueva de este recibo puede emparejarlo otra vez. La misma lectura no lo vuelve a poner."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Source line"
+msgstr "Línea de origen"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Spoken note"
+msgstr "Nota hablada"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Split from"
+msgstr "Sale de"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Another sheet of that photo. Empty on the photo the phone sent."
+msgstr "Otra hoja de esa foto. Vacío en la foto que envió el teléfono."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Summary for billing. There is no purchase ticket; these facts come from the payment slip."
+msgstr "Resumen para facturar. No hay ticket de compra; estos datos vienen del recibo de pago."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "The bank or acquirer printed on the slip. Not looked up in the bank list."
+msgstr "El banco o adquirente impreso en el recibo. No se busca en la lista de bancos."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "The billable row this photo belongs to. Empty until the first send. Later sends update that row."
+msgstr "La fila facturable a la que pertenece esta foto. Vacío hasta el primer envío. Los siguientes actualizan esa fila."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "The card as printed, usually only the last digits."
+msgstr "La tarjeta como se imprime, normalmente solo los últimos dígitos."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "The list filter asks this. A date bound is only this: it is not a column of the record."
+msgstr "El filtro de lista pregunta esto. Un tope de fecha es solo eso: no es una columna del registro."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "The number Odoo gave the photo. A new reading or a note of that photo updates this row. It is not a hash of the text."
+msgstr "El número que Odoo dio a la foto. Una lectura nueva o una nota de esa foto actualiza esta fila. No es un hash del texto."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "The record already has it, so creating one does not ask. It is still on the card and on the table."
+msgstr "El registro ya lo tiene, así que al crear no se pregunta. Sigue en la ficha y en la tabla."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "The terminal number printed as TPV or TVP."
+msgstr "El número de terminal impreso como TPV o TVP."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "The version line the phone shows."
+msgstr "La línea de versión que muestra el teléfono."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "The version name the phone shows, such as 0.1.24."
+msgstr "El nombre de versión que muestra el teléfono, por ejemplo 0.1.24."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Tracking"
+msgstr "Seguimiento"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Updated line"
+msgstr "Línea al actualizar"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "What the card says when a new record is being dictated."
+msgstr "Lo que dice la ficha cuando se dicta un registro nuevo."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "What the card says when a record that already exists is open."
+msgstr "Lo que dice la ficha cuando hay un registro ya existente abierto."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "What the card says when the list is being filtered."
+msgstr "Lo que dice la ficha cuando se filtra la lista."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "What the phone reported for the page. Shown as the same version line the phone itself prints."
+msgstr "Lo que el teléfono informó de la página. Se muestra como la misma línea de versión que imprime el propio teléfono."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "When set, a field name and its value share a line when they fit. Otherwise the name is always on its own line. On for a new user."
+msgstr "Si está marcado, el nombre del campo y su valor comparten línea cuando caben. Si no, el nombre va siempre en su propia línea. Activado para un usuario nuevo."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Who paid. Starts as the person who sent the file."
+msgstr "Quién pagó. Empieza como la persona que envió el archivo."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Tap the microphone again to cancel."
+msgstr "Toca otra vez el micrófono para cancelar."
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Which Android app the phone runs. Each one updates from its own file. Empty when it opened in a browser."
+msgstr "Qué app Android lleva el teléfono. Cada una se actualiza desde su propio archivo. Vacío si se abrió en un navegador."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Turn clockwise"
+msgstr "Girar a la derecha"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Turn counter-clockwise"
+msgstr "Girar a la izquierda"
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/pdf_progress.js:0
+msgid "Reading file %s of %s…"
+msgstr "Leyendo fichero %s de %s…"
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/pdf_progress.js:0
+msgid "You can close this window: each billable appears in the list as soon as its file is read."
+msgstr "Puedes cerrar esta ventana: cada facturable aparece en la lista en cuanto se lee su fichero."
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/pdf_progress.js:0
+msgid "Reading photo %s of %s…"
+msgstr "Leyendo foto %s de %s…"
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/pdf_progress.js:0
+msgid "You can close this window: each billable updates as soon as its photo is read."
+msgstr "Puedes cerrar esta ventana: cada facturable se actualiza en cuanto se lee su foto."
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/pdf_progress.js:0
+msgid "Finished: %s of %s photos were read again."
+msgstr "Terminado: se han vuelto a leer %s de %s fotos."
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/pdf_progress.js:0
+msgid "%s records re-read."
+msgstr "%s registros releídos."
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/pdf_progress.js:0
+msgid "Finished: %s of %s files became billables."
+msgstr "Terminado: %s de %s ficheros se han convertido en facturables."
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_draft
+msgid "Secretary draft"
+msgstr "Borrador de Secretary"
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_push_subscription
+msgid "Secretary Push Subscription"
+msgstr "Suscripción push de Secretary"
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_scan_batch
+msgid "Secretary Scan Batch"
+msgstr "Lote de escaneo de Secretary"
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_scan_batch_line
+msgid "Secretary Scan Batch Line"
+msgstr "Línea de lote de escaneo de Secretary"
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_turn_job
+msgid "Secretary Turn Job"
+msgstr "Trabajo de turno de Secretary"
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/file_drop.js:0
+msgid "Drop PDFs or pictures here"
+msgstr "Suelta aquí PDFs o imágenes"
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/file_drop.js:0
+msgid "or drop its link on this server"
+msgstr "o suelta su enlace en este servidor"
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/file_drop.js:0
+msgid "That is the icon, not the file."
+msgstr "Eso es el icono, no el archivo."
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/file_drop.js:0
+msgid "Drop the file link instead."
+msgstr "Suelta el enlace del archivo."
+
+#. module: pns_secretary
+#. odoo-javascript
+#: code:addons/pns_secretary/static/src/js/file_drop.js:0
+msgid "The file could not be downloaded."
+msgstr "No se ha podido descargar el archivo."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_draft.py:0
+msgid "Only the owner can open this Secretary row."
+msgstr "Solo el dueño puede abrir esta fila de Secretary."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_turn_job.py:0
+msgid "The system writes this turn."
+msgstr "Este turno lo escribe el sistema."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/res_users.py:0
+msgid "Only that user can change their walkie."
+msgstr "Solo ese usuario puede cambiar su walkie."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_draft.py:0
+msgid "Only the system can drop abandoned Secretary drafts."
+msgstr "Solo el sistema puede tirar los dictados abandonados de Secretary."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_ai_log_search_secretary_door
+msgid "From Secretary"
+msgstr "From Secretary"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "Capture kind"
+msgstr "Tipo de captura"
+
+#. module: pns_secretary
+#: code:addons/pns_secretary/models/:0
+msgid "The code of the capture kind this card is. Its model reads, paints and sends the photos."
+msgstr "El código del tipo de captura de esta tarjeta. Su modelo lee, pinta y envía las fotos."
+
+#. module: pns_secretary
+#: model:ir.model,name:pns_secretary.model_secretary_capture_mixin
+msgid "Secretary capture kind"
+msgstr "Tipo de captura de Secretary"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/models/secretary_capture.py:0
+msgid "The captures are ready."
+msgstr "Las capturas están listas."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "Warning"
+msgstr "Aviso"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_scan_batch__state__open
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_scan_batch_line__account_state__open
+msgid "Open"
+msgstr "Abierto"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_scan_batch_line__state__queued
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_turn_job__state__queued
+msgid "Queued"
+msgstr "En cola"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_scan_batch_line__state__running
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_turn_job__state__running
+msgid "Running"
+msgstr "En curso"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_scan_batch_line__account_state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_scan_batch_line__account_state__posted
+msgid "Posted"
+msgstr "Publicado"
+
+#. module: pns_secretary
+#: model:ir.model.fields.selection,name:pns_secretary.selection__secretary_turn_job__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "<i class=\"fa fa-check-circle\" title=\"Success\" role=\"img\" aria-hidden=\"true\"/> <strong>The scripts say what their module says.</strong>"
+msgstr "<i class=\"fa fa-check-circle\" title=\"Correcto\" role=\"img\" aria-hidden=\"true\"/> <strong>Los guiones dicen lo que dice su módulo.</strong>"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "<i class=\"fa fa-exclamation-triangle\" title=\"Warning\" role=\"img\" aria-hidden=\"true\"/> <strong>Done, with something to look at.</strong>"
+msgstr "<i class=\"fa fa-exclamation-triangle\" title=\"Aviso\" role=\"img\" aria-hidden=\"true\"/> <strong>Hecho, con algo que mirar.</strong>"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_tools_result_form
+msgid "<i class=\"fa fa-times-circle\" title=\"Error\" role=\"img\" aria-hidden=\"true\"/> <strong>The scripts could not be taken again.</strong>"
+msgstr "<i class=\"fa fa-times-circle\" title=\"Error\" role=\"img\" aria-hidden=\"true\"/> <strong>No se han podido volver a coger los guiones.</strong>"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+msgid "<i class=\"fa fa-check-circle\" title=\"Success\" role=\"img\" aria-hidden=\"true\"/> <strong>The file is in.</strong>"
+msgstr "<i class=\"fa fa-check-circle\" title=\"Correcto\" role=\"img\" aria-hidden=\"true\"/> <strong>El fichero está puesto.</strong>"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+msgid "<i class=\"fa fa-exclamation-triangle\" title=\"Warning\" role=\"img\" aria-hidden=\"true\"/> <strong>Imported, with something to look at.</strong>"
+msgstr "<i class=\"fa fa-exclamation-triangle\" title=\"Aviso\" role=\"img\" aria-hidden=\"true\"/> <strong>Importado, con algo que mirar.</strong>"
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_script_restore_result_form
+msgid "<i class=\"fa fa-times-circle\" title=\"Error\" role=\"img\" aria-hidden=\"true\"/> <strong>Nothing could be imported.</strong>"
+msgstr "<i class=\"fa fa-times-circle\" title=\"Error\" role=\"img\" aria-hidden=\"true\"/> <strong>No se ha podido importar nada.</strong>"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/controllers/secretary.py:0
+msgid "When"
+msgstr "Cuándo"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_phone__device_model
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Location"
+msgstr "Ubicación"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Approve in Odoo"
+msgstr "Aprobar en Odoo"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Not accredited: tap to see the code"
+msgstr "Sin acreditar: toca para ver el código"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This phone is not accredited yet"
+msgstr "Este teléfono aún no está acreditado"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Until an AI administrator accredits it, it asks the AI, takes notes and photos and prepares cards, but it does not accept changes or send anything to Odoo. Ask for it with this code (Odoo, Approving devices):"
+msgstr "Hasta que un administrador de IA lo acredite, consulta a la IA, toma notas y fotos y prepara fichas, pero no acepta cambios ni envía nada a Odoo. Pídelo con este código (Odoo, Dispositivos que aprueban):"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Check again"
+msgstr "Volver a mirar"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Not accredited yet."
+msgstr "Aún sin acreditar."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "This phone is accredited."
+msgstr "Este teléfono ya está acreditado."
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_ai_mcp_user__secretary_pin_link
+msgid "Opens the walkie with the PIN already typed. The part after # never reaches the server logs."
+msgstr "Abre el walkie con el PIN ya escrito. Lo que va detrás de # nunca llega a los registros del servidor."
