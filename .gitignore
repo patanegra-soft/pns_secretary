@@ -1,0 +1,8 @@
+docs/_oldversions
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.venv/
+.last_odoo_test.log
+commit_msg.tmp

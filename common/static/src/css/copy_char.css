@@ -1,0 +1,32 @@
+.o_field_secretary_copy_char .o_secretary_copy_char {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 100%;
+}
+.o_secretary_copy_char_text {
+    font-size: 12px;
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    max-width: 100%;
+    overflow: visible;
+    white-space: pre-wrap;
+    word-break: break-all;
+    display: inline-block;
+    flex: 1;
+    min-width: 0;
+}
+.o_secretary_copy_char_copy {
+    border: 0;
+    background: transparent;
+    padding: 0 4px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.55;
+    color: inherit;
+    flex-shrink: 0;
+}
+.o_secretary_copy_char_copy:hover {
+    opacity: 1;
+}

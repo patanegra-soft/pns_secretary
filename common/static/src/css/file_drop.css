@@ -1,0 +1,27 @@
+/* Drop zone on Billable tools. The dashed box is the only new piece;
+   the files still land in the attachment list underneath. */
+.o_secretary_drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    padding: 1.25rem 1rem;
+    border: 2px dashed #8f8f8f;
+    border-radius: 6px;
+    background: #f8f9fa;
+    text-align: center;
+}
+.o_secretary_drop_over {
+    border-color: #017e84;
+    background: #e6f4f5;
+}
+.o_secretary_drop .fa {
+    font-size: 1.6rem;
+    margin-bottom: 0.35rem;
+}
+.o_secretary_drop small {
+    display: block;
+    margin-top: 0.2rem;
+    color: #666;
+}

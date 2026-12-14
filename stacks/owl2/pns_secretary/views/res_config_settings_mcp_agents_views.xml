@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_secretary_mcp" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.secretary.mcp.agents</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="priority" eval="50"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Secretary" name="pns_secretary" groups="pns_ai_mcp.group_ai_admin">
+                <block title="Secretary" name="secretary_settings">
+                <setting id="mcp_agent_secretary" string="Secretary"
+                         help="Voice PWA (pns_secretary · inference · code pns_secretary). Product brand below; use Configuration for providers, contexts and skills.">
+                    <div class="content-group">
+                        <field name="secretary_app_shipped" invisible="1"/>
+                        <div attrs="{'invisible': [('secretary_app_shipped', '=', False)]}">
+                            <h3 class="text-muted mt8 mb8 h5">With the app (recommended)</h3>
+                            <div class="row">
+                                <label for="secretary_app_url" class="col-lg-4 o_light_label"/>
+                                <field name="secretary_app_url" class="col-lg-8"
+                                       widget="secretary_copy_char" readonly="1"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="secretary_app_base" class="col-lg-4 o_light_label"/>
+                                <field name="secretary_app_base" class="col-lg-8"
+                                       widget="secretary_copy_char" readonly="1"/>
+                            </div>
+                            <div class="text-muted mt8">
+                                <p>Send the first link to the phone and install it. Then paste the second one on the app's first screen.</p>
+                            </div>
+                        </div>
+                        <h3 class="text-muted mt16 mb8 h5">In a browser (to try it out)</h3>
+                        <div class="row">
+                            <label for="secretary_pwa_url" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_pwa_url" class="col-lg-8"
+                                   widget="secretary_copy_char" readonly="1"/>
+                        </div>
+                        <div class="text-muted mt8">
+                            <p>The same walkie, without the app. A reply that lands with the phone in a pocket says nothing there, and the phone does not read it out loud.</p>
+                        </div>
+                        <h3 class="text-muted mt16 mb8 h5">PWA brand</h3>
+                        <div class="row">
+                            <label for="secretary_pwa_name" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_pwa_name" class="col-lg-8"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="secretary_pwa_icon" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_pwa_icon" class="col-lg-8" widget="image"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="secretary_pwa_asset_version" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_pwa_asset_version" class="col-lg-8"/>
+                        </div>
+                        <h3 class="text-muted mt16 mb8 h5">Chat identity</h3>
+                        <div class="row mt8">
+                            <label for="secretary_identity" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_identity" class="col-lg-8"
+                                   placeholder="Secretary"/>
+                        </div>
+                        <div class="text-muted">
+                            <p>Who the walkie says it is. Not the PWA name on the phone.</p>
+                        </div>
+                        <div class="text-muted mt8">
+                            <p>The phone uses the MCP API key of that user. Icon must be PNG or JPEG, not SVG. Saving name or icon bumps the PWA asset version.</p>
+                        </div>
+                        <h3 class="text-muted mt16 mb8 h5">How many rows</h3>
+                        <div class="text-muted">
+                            <p>How much of a list the phone shows. No limit means the whole set. A new install uses 20, 40, 100 and 30.</p>
+                        </div>
+                        <div class="row mt8">
+                            <label for="secretary_choices_max" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_choices_max" class="col-lg-2"/>
+                            <field name="secretary_choices_unlimited" class="col-lg-4"/>
+                        </div>
+                        <div class="text-muted">
+                            <p>A search by name. "Pepe" can match hundreds of customers. Past this number the phone asks for another word.</p>
+                        </div>
+                        <div class="row mt8">
+                            <label for="secretary_options_max" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_options_max" class="col-lg-2"/>
+                            <field name="secretary_options_unlimited" class="col-lg-4"/>
+                        </div>
+                        <div class="text-muted">
+                            <p>A field's own list: areas, sources, stages. Under this number they are all on screen. Past it, they are looked up by name.</p>
+                        </div>
+                        <div class="row mt8">
+                            <label for="secretary_list_max" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_list_max" class="col-lg-2"/>
+                            <field name="secretary_list_unlimited" class="col-lg-4"/>
+                        </div>
+                        <div class="text-muted">
+                            <p>Rows in a list table. Past this the phone says there are more, instead of hiding them.</p>
+                        </div>
+                        <div class="row mt8">
+                            <label for="secretary_fold_at" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_fold_at" class="col-lg-2"/>
+                            <field name="secretary_fold_unlimited" class="col-lg-4"/>
+                        </div>
+                        <div class="text-muted">
+                            <p>From how many rows a table or a select folds. It stays open; tap the count to close it. No limit means it never folds.</p>
+                        </div>
+                        <div class="row mt8">
+                            <label for="secretary_uppercase_text" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_uppercase_text" class="col-lg-2"/>
+                        </div>
+                        <div class="text-muted">
+                            <p>Voice notes, names, script answers and other free text are stored in capitals. A date is shown in the format of the active language. Off keeps the case that was said or typed.</p>
+                        </div>
+                        <div class="row mt8">
+                            <label for="secretary_warn_delay_seconds" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_warn_delay_seconds" class="col-lg-2"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="secretary_talk_beat_seconds" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_talk_beat_seconds" class="col-lg-2"/>
+                        </div>
+                        <div class="text-muted">
+                            <p>The card shows the notice at once. The voice waits this long, and stays quiet if you keep dictating. Zero says it at once. The same wait covers what is still missing and a card ready to modify or validate.</p>
+                        </div>
+                        <div class="text-muted">
+                            <p>How long one pulse of the talk witness lasts. The stripe and the corner dot share it. Decimals are allowed. Empty uses 0.75.</p>
+                        </div>
+                        <h3 class="text-muted mt16 mb8 h5">Agent Protocol</h3>
+                        <div>
+                            <button name="action_open_module_agent" type="object"
+                                    string="Configuration" class="btn-link" icon="fa-external-link"
+                                    context="{'agent_code': 'pns_secretary'}"/>
+                            <button name="action_open_secretary_mcp_users" type="object"
+                                    string="MCP users" class="btn-link" icon="fa-key"/>
+                            <button name="action_open_secretary_scripts" type="object"
+                                    string="Scripts" class="btn-link" icon="fa-list-ol"/>
+                            <button name="action_open_secretary_phones" type="object"
+                                    string="Phones" class="btn-link" icon="fa-mobile"/>
+                        </div>
+                    </div>
+                </setting>
+                </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form_secretary_link" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.secretary.link</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="pns_ai_mcp.res_config_settings_view_form_mcp"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='mcp_internal_agents']" position="inside">
+                <setting string="Secretary"
+                         help="The walkie has its own page in Settings.">
+                    <button name="action_open_secretary_settings" type="object"
+                            string="Secretary settings" class="btn-link"
+                            icon="fa-external-link"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pns_secretary.CopyCharField" owl="1">
+        <span class="o_field_secretary_copy_char o_secretary_copy_char">
+            <t t-if="value">
+                <code class="o_secretary_copy_char_text" t-esc="value"/>
+                <button type="button" class="o_secretary_copy_char_copy"
+                        title="Copy to clipboard" aria-label="Copy to clipboard"
+                        t-on-click.stop="copyToClipboard">
+                    <i class="fa fa-copy" aria-hidden="true"/>
+                </button>
+            </t>
+            <t t-else="">
+                <span class="text-muted">—</span>
+            </t>
+        </span>
+    </t>
+</templates>

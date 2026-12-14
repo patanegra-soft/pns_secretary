@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pns_secretary.FileDrop" owl="1" t-inherit="web.Many2ManyBinaryField" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_attachments')]" position="before">
+            <div t-if="!props.readonly" class="o_secretary_drop" role="region"
+                 t-att-aria-label="dropTitle"
+                 t-on-dragenter.prevent="onDragEnter"
+                 t-on-dragover.prevent="onDragOver"
+                 t-on-dragleave="onDragLeave"
+                 t-on-drop.prevent="onDrop">
+                <i class="fa fa-download" aria-hidden="true"/>
+                <strong t-esc="dropTitle"/>
+                <small t-esc="dropHint"/>
+            </div>
+        </xpath>
+    </t>
+</templates>
