@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Odoo 20 draws the files through Many2XBinary: nothing of its own to
+         slot into, so the drop zone sits on top and the field is called as is. -->
+    <t t-name="pns_secretary.FileDrop">
+        <div class="o_secretary_file_drop">
+            <div t-if="!this.props.readonly" class="o_secretary_drop" role="region"
+                 t-att-aria-label="this.dropTitle"
+                 t-on-dragenter.prevent="this.onDragEnter"
+                 t-on-dragover.prevent="this.onDragOver"
+                 t-on-dragleave="this.onDragLeave"
+                 t-on-drop.prevent="this.onDrop">
+                <i class="fa fa-download" aria-hidden="true"/>
+                <strong t-out="this.dropTitle"/>
+                <small t-out="this.dropHint"/>
+            </div>
+            <t t-call="web.Many2ManyBinaryField"/>
+        </div>
+    </t>
+</templates>
