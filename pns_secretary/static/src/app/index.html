@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <title id="app-title">{{pwa_name}}</title>
+    <script>
+        window.__secretaryInstall = null;
+        window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault();
+            window.__secretaryInstall = e;
+        });
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/secretary/sw.js?v={{pwa_ver}}', {
+                scope: '/secretary/',
+                updateViaCache: 'none',
+            });
+        }
+    </script>
+    <style>
+        html, body { margin: 0; height: 100%; background: #1a1a2e; color: #f4f1de;
+            font-family: system-ui, sans-serif; }
+        body { display: flex; flex-direction: column; }
+        .drawer { position: fixed; inset: 0 auto 0 0; width: min(88vw, 320px);
+            transform: translateX(-105%); pointer-events: none; z-index: 20;
+            background: #22223b; padding: 14px; }
+        .drawer.is-open { transform: translateX(0); pointer-events: auto; }
+        .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45);
+            z-index: 10; opacity: 0; pointer-events: none; }
+        .backdrop.is-open { opacity: 1; pointer-events: auto; }
+        .install-card, .pin-card { margin: 0 0 16px; padding: 16px;
+            border: 2px solid #c4a35a; border-radius: 12px; background: #22223b; }
+        #btn-install, #btn-accept-key { display: block; width: 100%;
+            padding: 14px; margin: 10px 0 0; border: 0; border-radius: 8px;
+            background: #875A7B; color: #fff; font-weight: 700; }
+        [hidden] { display: none !important; }
+        #storefront { flex: 1; display: flex; flex-direction: column;
+            justify-content: center; padding: 24px 16px; }
+    </style>
+    <link rel="stylesheet" href="/secretary/app.css?v={{pwa_ver}}"/>
+    <link rel="stylesheet" href="/pns_base/static/src/css/pns_image_viewer.css?v={{pwa_ver}}"/>
+    <link rel="manifest" href="/secretary/pwa/manifest?v={{pwa_ver}}"/>
+    <meta name="application-name" content="{{pwa_name}}"/>
+    <meta name="apple-mobile-web-app-title" content="{{pwa_name}}"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="theme-color" content="#875A7B"/>
+    <link rel="apple-touch-icon" id="app-apple-icon" href="/secretary/pwa/icon-192?v={{pwa_ver}}"/>
+</head>
+<body>
+    <div id="storefront">
+        <section id="install-card" class="install-card">
+            <p class="install-title" id="install-title">{{pwa_name}}</p>
+            <button type="button" id="btn-install" class="install" data-ui="install" disabled>Install or reinstall</button>
+            <p id="install-status" class="hint" aria-live="polite"></p>
+            <!-- Came with a link that carries a PIN. Android hands it to the
+                 installed app by itself; an iPhone keeps the app's storage
+                 apart from Safari, so the PIN is shown to paste. -->
+            <div id="link-pin" class="link-pin" hidden>
+                <p class="hint" data-ui="link_pin_hint">Install the app and open it. If it asks for the key, paste this PIN.</p>
+                <p class="link-pin-row"><strong id="link-pin-value"></strong></p>
+            </div>
+        </section>
+        <section id="done-card" class="install-card" hidden>
+            <p class="install-title" data-ui="installed">Installed. Open it from the home screen.</p>
+        </section>
+    </div>
+    <div id="app-shell" hidden>
+    <header class="top">
+        <!-- Drawn, not a glyph: the character came out the size of the
+             letters around it, and this is the one thing found by feel. -->
+        <button type="button" id="btn-menu" class="ghost" aria-label="Menu" data-ui-aria="menu">
+            <svg class="bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="0" y="3.2" width="24" height="2.8" rx="1.4"/>
+                <rect x="0" y="10.6" width="24" height="2.8" rx="1.4"/>
+                <rect x="0" y="18" width="24" height="2.8" rx="1.4"/>
+            </svg>
+        </button>
+        <button type="button" id="btn-flavour" class="ghost flavour" hidden
+                aria-pressed="true" aria-label="With AI" title="With AI">
+            <span class="ai-badge" aria-hidden="true">AI
+                <svg class="mute-slash" viewBox="0 0 24 24" width="22" height="22"
+                     stroke="currentColor" fill="none" stroke-linecap="round"
+                     aria-hidden="true">
+                    <line x1="2" y1="22" x2="22" y2="2"></line>
+                </svg>
+            </span>
+        </button>
+        <button type="button" id="btn-inbox" class="ghost menu-chip"
+                aria-label="Pending authorizations"
+                data-ui-aria="pending_auth" data-ui-title="pending_auth">
+            <span class="menu-chip-label" data-ui="pending_auth_short">Aut</span>
+            <span id="inbox-count" class="inbox-count" hidden>0</span>
+        </button>
+        <button type="button" id="btn-session" class="ghost menu-chip"
+                aria-label="Sessions"
+                data-ui-aria="sessions" data-ui-title="sessions">
+            <span id="session-name" class="session-name">Ses</span>
+        </button>
+        <button type="button" id="btn-clear" class="ghost refresh"
+                aria-label="Clear chat" title="Clear chat"
+                data-ui-aria="clear_chat" data-ui-title="clear_chat">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor"
+                 stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+        </button>
+        <button type="button" id="btn-speak" class="ghost refresh"
+                aria-pressed="true" aria-label="Speak replies" title="Speak replies">
+            <span class="speak-face" aria-hidden="true">
+            <svg class="speak-on" viewBox="0 0 24 24" width="22" height="22"
+                 stroke="currentColor" stroke-width="2" fill="none"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="speak-off" viewBox="0 0 24 24" width="22" height="22"
+                 stroke="currentColor" stroke-width="2" fill="none"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="mute-slash" viewBox="0 0 24 24" width="22" height="22"
+                 stroke="currentColor" fill="none" stroke-linecap="round">
+                <line x1="2" y1="22" x2="22" y2="2"></line>
+            </svg>
+            </span>
+        </button>
+        <button type="button" id="btn-hard-reset" class="ghost refresh"
+                aria-label="Update app" title="Update app"
+                data-ui-aria="update_app" data-ui-title="update_app">
+            <span class="link-face" aria-hidden="true">
+            <svg class="upd-replay" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+                <path fill="currentColor" d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+            </svg>
+            <svg class="cloud-alert" viewBox="0 0 24 24" width="28" height="28"
+                 fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 18h10a4 4 0 0 0 .2-8 5.5 5.5 0 0 0-10.6-1.5A4.2 4.2 0 0 0 7 18z"/>
+                <line x1="12" y1="10" x2="12" y2="14"/>
+                <line x1="12" y1="16.5" x2="12.01" y2="16.5"/>
+            </svg>
+            </span>
+        </button>
+    </header>
+
+    <div id="drawer-edge" class="drawer-edge" aria-hidden="true"></div>
+    <aside id="drawer" class="drawer">
+        <div class="drawer-brand">
+            <div class="drawer-brand-head">
+                <img id="app-icon" alt="" width="40" height="40"/>
+                <h1 id="app-heading">{{pwa_heading}}</h1>
+            </div>
+            <p id="drawer-url" class="drawer-who">
+                <span class="drawer-who-label" data-ui="url">URL</span>
+                <span id="drawer-host" class="drawer-host">{{pwa_host}}</span>
+            </p>
+            <p id="drawer-version" class="drawer-who">
+                <span class="drawer-who-label" data-ui="version">PWA version</span>
+                <span id="drawer-version-value">{{pwa_module_version}}</span>
+            </p>
+            <p id="drawer-app" class="drawer-who" hidden>
+                <span class="drawer-who-label" data-ui="app">APK version</span>
+                <span id="drawer-app-value"></span>
+            </p>
+            <p id="drawer-user" class="drawer-who" hidden>
+                <span class="drawer-who-label" data-ui="user">User</span>
+                <span id="drawer-user-value"></span>
+            </p>
+            <p id="drawer-email" class="drawer-who" hidden>
+                <span class="drawer-who-label" data-ui="email">Email</span>
+                <span id="drawer-email-value"></span>
+            </p>
+        </div>
+        <h2 data-ui="settings">Settings</h2>
+        <button type="button" id="btn-change-pin" data-ui="change_key">Change key</button>
+        <button type="button" id="btn-change-url" data-ui="change_url" hidden>Change URL</button>
+        <button type="button" id="btn-app-update" hidden>You're up to date.</button>
+        <div class="drawer-layout">
+            <label for="icon-px" data-ui="icon_px">Action icons</label>
+            <input type="range" id="icon-px" min="18" max="40" step="1" value="29"/>
+            <span id="icon-px-value" class="icon-px-value">29</span>
+        </div>
+        <div class="drawer-layout">
+            <label for="fab-layout" data-ui="fab_layout">Menu layout</label>
+            <select id="fab-layout" name="fab-layout">
+                <option value="flat" data-ui="fab_layout_list">Plain list</option>
+                <option value="fan" data-ui="fab_layout_fan">Fan</option>
+            </select>
+        </div>
+        <div class="drawer-sounds">
+            <h3 data-ui="sounds">Options</h3>
+            <div class="sound-row">
+                <label class="sound-pick" for="card-compact">
+                    <input type="checkbox" id="card-compact"/>
+                    <span data-ui="card_compact">Compact card</span>
+                </label>
+            </div>
+            <div class="sound-row">
+                <label class="sound-pick">
+                    <input type="checkbox" data-sound="down" checked/>
+                    <span data-ui="sound_down">Start talking sound</span>
+                </label>
+                <button type="button" class="sound-try" data-sound-play="down"
+                        aria-label="Play" title="Play"
+                        data-ui-aria="play" data-ui-title="play">
+                    <svg viewBox="0 0 24 24" width="16" height="16"
+                         fill="currentColor" aria-hidden="true">
+                        <polygon points="7 4 20 12 7 20"></polygon>
+                    </svg>
+                </button>
+            </div>
+            <div class="sound-row">
+                <label class="sound-pick">
+                    <input type="checkbox" data-sound="up" checked/>
+                    <span data-ui="sound_up">Stop talking sound</span>
+                </label>
+                <button type="button" class="sound-try" data-sound-play="up"
+                        aria-label="Play" title="Play"
+                        data-ui-aria="play" data-ui-title="play">
+                    <svg viewBox="0 0 24 24" width="16" height="16"
+                         fill="currentColor" aria-hidden="true">
+                        <polygon points="7 4 20 12 7 20"></polygon>
+                    </svg>
+                </button>
+            </div>
+            <div class="sound-row">
+                <label class="sound-pick">
+                    <input type="checkbox" data-sound="ready" checked/>
+                    <span data-ui="sound_ready">Results sound</span>
+                </label>
+                <button type="button" class="sound-try" data-sound-play="ready"
+                        aria-label="Play" title="Play"
+                        data-ui-aria="play" data-ui-title="play">
+                    <svg viewBox="0 0 24 24" width="16" height="16"
+                         fill="currentColor" aria-hidden="true">
+                        <polygon points="7 4 20 12 7 20"></polygon>
+                    </svg>
+                </button>
+            </div>
+            <!-- Only the Android app raises that notice with a sound of its
+                 own; in a browser the phone decides, so the row stays away. -->
+            <div class="sound-row" data-app-only hidden>
+                <label class="sound-pick">
+                    <input type="checkbox" data-sound="note" checked/>
+                    <span data-ui="sound_note">Notification sound</span>
+                </label>
+                <button type="button" class="sound-try" data-sound-play="note"
+                        aria-label="Play" title="Play"
+                        data-ui-aria="play" data-ui-title="play">
+                    <svg viewBox="0 0 24 24" width="16" height="16"
+                         fill="currentColor" aria-hidden="true">
+                        <polygon points="7 4 20 12 7 20"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Cancel on the left, accept under the thumb: the same gesture the
+             edit card asks for, so the app never means two things at once. -->
+        <div class="drawer-actions">
+            <button type="button" id="btn-cancel-key" class="ghost" data-ui="cancel">Cancel</button>
+            <button type="button" id="btn-accept-drawer" data-ui="accept">Accept</button>
+        </div>
+    </aside>
+    <div id="drawer-backdrop" class="backdrop"></div>
+
+    <main>
+        <div id="thread" class="thread">
+            <ol id="log" class="log" aria-live="polite"></ol>
+        </div>
+    </main>
+    <div id="voice-hud" class="voice-hud" hidden>
+        <p id="live-transcript" class="live" hidden></p>
+        <p id="live-note-hold" class="live-hold" hidden></p>
+        <canvas id="wave" width="320" height="48" aria-hidden="true"></canvas>
+    </div>
+
+    <footer id="dock" class="dock" hidden>
+        <div id="replay" class="replay">
+            <button type="button" id="btn-replay-play" class="ghost refresh"
+                    aria-label="Play" title="Play"
+                    data-ui-aria="play" data-ui-title="play" disabled>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"
+                     aria-hidden="true">
+                    <polygon points="7 4 20 12 7 20"></polygon>
+                </svg>
+            </button>
+            <button type="button" id="btn-replay-pause" class="ghost refresh"
+                    aria-label="Pause" title="Pause"
+                    data-ui-aria="pause" data-ui-title="pause" disabled>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"
+                     aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+            </button>
+            <button type="button" id="btn-replay-stop" class="ghost refresh"
+                    aria-label="Stop" title="Stop"
+                    data-ui-aria="stop" data-ui-title="stop" disabled>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"
+                     aria-hidden="true">
+                    <rect x="6" y="6" width="12" height="12"></rect>
+                </svg>
+            </button>
+        </div>
+        <div class="dock-talk">
+        <!-- Both words live here, one on top of the other, so the pill is
+             as wide as the longest of them and keeps that width whichever
+             is showing. A button that shrinks when the mode changes reads
+             as a different button. -->
+        <button type="button" id="btn-talk" class="talk">
+            <span class="talk-say" data-ui="hold_to_talk">Press to talk</span>
+            <span class="talk-nope" data-ui="talk_off_mode">Not available</span>
+        </button>
+        </div>
+        <!-- Inside the dock and to the side: it rides with it when the marks
+             bar shows up, and leaves the talk pill its whole surface. -->
+        <div id="fab" class="fab">
+            <!-- Filled by the door: what this Odoo can really create. -->
+            <div id="fab-menu" class="fab-menu"></div>
+            <!-- Named by the door, and drawn as the two things the menu
+                 does: a plus for the ones that do not exist yet, a pencil
+                 for the ones that do. A plus on its own promised new
+                 records only, and half of what is in here changes old. -->
+            <button type="button" id="btn-fab" class="fab-main"
+                    aria-expanded="false" aria-controls="fab-menu">
+                <!-- Drawn bigger than the rest of the icons, not thicker:
+                     the same 24 grid blown up, so it fills the circle it
+                     sits in instead of floating in the middle of it.
+                     Sitting on the grid it was up and to the left of the
+                     middle —a plus and a pencil do not fill the corners a
+                     square icon does— so the whole thing is nudged down
+                     and right until what you see is centred. -->
+                <svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor"
+                     stroke-width="2" fill="none" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <line x1="6.1" y1="3.5" x2="6.1" y2="10.5"></line>
+                    <line x1="2.6" y1="7" x2="9.6" y2="7"></line>
+                    <path d="M18.6 7.4a2 2 0 1 1 2.7 2.8L12.1 19.3 8.4 20.4l1-3.8L18.6 7.4z"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Outside the round button's column: with nothing to create the
+             column is hidden, and a dialog still needs its way back. -->
+        <button type="button" id="btn-back" class="nav-back" hidden
+                aria-label="Back" data-ui-aria="back" title="Back" data-ui-title="back">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor"
+                 stroke-width="2.4" fill="none" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 5 8 12 15 19"></polyline>
+            </svg>
+        </button>
+    </footer>
+    </div>
+    <div id="float-layer" class="float-layer" hidden>
+        <div id="float-backdrop" class="float-backdrop"></div>
+        <div id="float-card" class="float-card" role="dialog" aria-modal="true"></div>
+    </div>
+    <div id="pin-layer" class="float-layer pin-layer" hidden>
+        <div id="pin-backdrop" class="float-backdrop"></div>
+        <section id="pin-card" class="pin-card float-card" role="dialog" aria-modal="true">
+            <label for="secretary-pin" data-ui="key_label">API key or temporary PIN</label>
+            <input id="secretary-pin" type="text"
+                   autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                   name="secretary-door" data-form-type="other" data-lpignore="true"
+                   data-1p-ignore="true" readonly
+                   placeholder="API key or PIN" data-ui-placeholder="key_placeholder"/>
+            <p class="hint" data-ui="key_lead">Paste an API key or a temporary PIN.</p>
+            <div class="row">
+                <button type="button" id="btn-cancel-pin" class="no" data-ui="cancel">Cancel</button>
+                <button type="button" id="btn-accept-key" class="yes" data-ui="accept">Accept</button>
+            </div>
+            <p id="key-status" class="hint"></p>
+        </section>
+    </div>
+
+    <script src="/pns_base/static/src/js/pns_image_viewer.js?v={{pwa_ver}}"></script>
+    <script src="/secretary/fab-menu-layout.js?v={{pwa_ver}}"></script>
+    <script src="/secretary/app.js?v={{pwa_ver}}"></script>
+</body>
+</html>
