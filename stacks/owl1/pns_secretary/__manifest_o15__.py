@@ -8,7 +8,7 @@
 
 {
     'name': 'Secretary',
-    'version': '1.0.806',
+    'version': '1.0.807',
     'category': 'Patanegra AI/Agents',
     'summary': 'Voice PWA host for the PNS AI Engine (walkie-talkie).',
     'description': """

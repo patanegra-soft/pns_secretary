@@ -451,6 +451,11 @@ def test_folding_the_jobs_does_not_stop_on_an_empty_model():
     line_init = _TPL.split("_name = 'secretary.script.template.line'")[1]
     line_init = line_init.split('def init(self)')[1].split('\n    template_id')[0]
     assert 'fold_kind_scripts()' in line_init
+    # A fresh install builds this table before the kinds' one: the search
+    # stopped the install on every series.
+    guard = line_init.split('fold_kind_scripts()')[0]
+    assert 'information_schema.tables' in guard
+    assert "env['secretary.draft.kind']._table" in guard
 
 
 @needs_pack
