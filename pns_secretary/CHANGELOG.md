@@ -2,6 +2,11 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-1.0.809_owl2-1.0.809_owl3-1.0.809 (2026-12-26)
+
+- Every Odoo version: the Tools button of the scripts list is drawn by pns_base, in the same place as in the other modules.
+- Odoo 16 and later: the copy button of text fields uses pns_base's. Same words as before.
+
 ## owl1-1.0.807_owl2-1.0.807_owl3-1.0.807 (2026-12-14)
 
 - Installing Secretary on a new database works again: the install stopped while setting up the scripts (every Odoo version).
