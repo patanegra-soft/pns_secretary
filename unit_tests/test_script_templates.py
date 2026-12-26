@@ -340,15 +340,14 @@ def test_tools_open_from_the_list_like_every_other_artefact():
         _ROOT / 'stacks' / 'owl2' / 'pns_secretary' / 'static' / 'src'
         / 'js' / 'secretary_script_action_buttons.js'
     ).read_text(encoding='utf-8')
-    assert "'secretary.script.template': {" in owl1
+    # pns_base draws Tools (pns_base.tools / addTools); the module says where.
+    assert "model: 'secretary.script.template'" in owl1
     assert "action: 'pns_secretary.action_secretary_script_tools'" in owl1
-    assert 'self.do_action(tools.action)' in owl1
-    assert '_t("Tools")' in owl1
     assert 'web.ListRenderer' in owl1
     assert '_onSortColumn' in owl1
     assert "'secretary.script.template.line'" in owl1
     assert "'secretary.script.picker.line'" in owl1
-    assert 'cogMenu' in owl2
+    assert 'addTools("secretary_script_tools"' in owl2
     assert 'secretary.script.template' in owl2
     assert 'pns_secretary.action_secretary_script_tools' in owl2
     assert 'onClickSortColumn' in owl2

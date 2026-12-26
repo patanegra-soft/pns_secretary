@@ -49,9 +49,11 @@ def test_owl3_screen_is_native_owl3():
         assert 't-esc' not in src, path.name
         assert 'owl="1"' not in src, path.name
         assert not re.search(r'\bthis\.el\b', src), path.name
-    for name in ('copy_char_widget.js', 'pdf_progress.js'):
-        src = (_OWL3 / 'static' / 'src' / 'js' / name).read_text(encoding='utf-8')
-        assert 'props = useProps(standardFieldProps);' in src, name
+    src = (_OWL3 / 'static' / 'src' / 'js' / 'pdf_progress.js').read_text(encoding='utf-8')
+    assert 'props = useProps(standardFieldProps);' in src
+    # The copy field takes its props from pns_base's PnsCopyField (owl3 copy).
+    src = (_OWL3 / 'static' / 'src' / 'js' / 'copy_char_widget.js').read_text(encoding='utf-8')
+    assert 'extends PnsCopyField' in src
     drop = (_OWL3 / 'static' / 'src' / 'xml' / 'file_drop.xml').read_text(encoding='utf-8')
     # Odoo 20's Many2ManyBinaryField has no o_attachments div to slot into.
     assert 'o_attachments' not in drop
