@@ -1,5 +1,6 @@
 /**
- * Tools button for the Secretary scripts list (Odoo 14).
+ * Secretary scripts list (Odoo 14-15): Tools (drawn by pns_base) and the
+ * script grids that keep the handle order.
  *
  * Same door as skills: the list, not Settings.
  *
@@ -13,8 +14,8 @@
 odoo.define('pns_secretary.secretary_script_tree', function (require) {
     "use strict";
 
-    const ListController = require('web.ListController');
     const ListRenderer = require('web.ListRenderer');
+    const tools = require('pns_base.tools');
     const { _t } = require('web.core');
 
     const SCRIPT_GRIDS = {
@@ -23,11 +24,11 @@ odoo.define('pns_secretary.secretary_script_tree', function (require) {
         'secretary.script.picker.line': true,
     };
 
-    const TOOLS = {
-        'secretary.script.template': {
-            title: "Script Tools", action: 'pns_secretary.action_secretary_script_tools',
-        },
-    };
+    tools.add('pns_secretary.secretary_script_tree', {
+        model: 'secretary.script.template',
+        action: 'pns_secretary.action_secretary_script_tools',
+        title: function () { return _t("Script Tools"); },
+    });
 
     function isScriptGrid(renderer) {
         const model = renderer.state && renderer.state.model;
@@ -47,36 +48,6 @@ odoo.define('pns_secretary.secretary_script_tree', function (require) {
                 return;
             }
             return this._super.apply(this, arguments);
-        },
-    });
-
-    ListController.include({
-        renderButtons: function () {
-            this._super.apply(this, arguments);
-
-            const tools = TOOLS[this.modelName];
-            if (!tools) {
-                return;
-            }
-
-            if (!this.$buttons || typeof this.$buttons !== 'object' || !this.$buttons.length) {
-                return;
-            }
-
-            const self = this;
-
-            const $toolsBtn = $('<button>', {
-                type: 'button',
-                class: 'btn btn-secondary o_mcp_btn_sm',
-                html: "<i class='fa fa-cog'></i> " + _t("Tools"),
-                title: _t(tools.title),
-                style: 'margin-left: 4px;',
-                click: function () {
-                    self.do_action(tools.action);
-                },
-            });
-
-            self.$buttons.append($toolsBtn);
         },
     });
 });
