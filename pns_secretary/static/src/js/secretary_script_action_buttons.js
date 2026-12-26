@@ -14,12 +14,9 @@
  * SPDX-License-Identifier: Apache-2.0
  * Copyright (C) 2026 Patanegra Soft <https://patanegra.com>
  */
-import { registry } from "@web/core/registry";
 import { patch } from "@web/core/utils/patch";
 import { ListRenderer } from "@web/views/list/list_renderer";
-import { Component, xml } from "@odoo/owl";
-import { DropdownItem } from "@web/core/dropdown/dropdown_item";
-import { _t } from "@web/core/l10n/translation";
+import { addTools } from "@pns_base/js/pns_tools";
 
 const SCRIPT_GRIDS = new Set([
     "secretary.script.template",
@@ -59,24 +56,4 @@ const gridPatch = {
 };
 patch(ListRenderer.prototype, gridPatch);
 
-class ScriptToolsCogItem extends Component {
-    static template = xml`<DropdownItem onSelected.bind="this.openWizard"><i class="fa fa-cog me-2"></i> <t t-out="this.toolsLabel"/></DropdownItem>`;
-    static components = { DropdownItem };
-
-    get toolsLabel() {
-        return _t("Tools");
-    }
-
-    openWizard() {
-        this.env.services.action.doAction("pns_secretary.action_secretary_script_tools");
-    }
-}
-
-registry.category("cogMenu").add("secretary_script_tools", {
-    Component: ScriptToolsCogItem,
-    groupNumber: 20,
-    isDisplayed: (env) => (
-        env.config.viewType === "list"
-        && env.searchModel?.resModel === "secretary.script.template"
-    ),
-});
+addTools("secretary_script_tools", { model: "secretary.script.template", action: "pns_secretary.action_secretary_script_tools" });
