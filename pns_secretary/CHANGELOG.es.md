@@ -2,6 +2,11 @@
 
 Qué cambia para quien usa este módulo, una sección por versión publicada, la más reciente primero. El encabezado es la etiqueta de git. Traducción de `CHANGELOG.md`; si difieren, manda el inglés.
 
+## owl1-1.0.809_owl2-1.0.809_owl3-1.0.809 (2026-12-26)
+
+- Todas las versiones de Odoo: el botón Herramientas de la lista de guiones lo pinta pns_base, en el mismo sitio que en los demás módulos.
+- Odoo 16 y posteriores: el botón de copiar de los campos de texto usa el de pns_base. Dice lo mismo que antes.
+
 ## owl1-1.0.807_owl2-1.0.807_owl3-1.0.807 (2026-12-14)
 
 - Instalar Secretary en una base nueva vuelve a funcionar: la instalación se paraba al preparar los guiones (en todas las versiones de Odoo).
