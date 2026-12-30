@@ -448,7 +448,7 @@ def test_pwa_saves_pin_and_does_not_copy_on_talk():
     assert "location.hostname" not in js
     assert 'function paintWhoLine' in js
     assert 'paintWhoLine(els.urlRow, els.host, branding.host)' in js
-    assert 'onlyText(branding.module_version)' in js
+    assert 'onlyText(shownPwa(branding))' in js
     assert 'paintWhoLine(els.verRow, els.verValue, moduleVer)' in js
     assert 'function readAppVersion' in js
     assert 'paintWhoLine(els.appRow, els.appValue, readAppVersion())' in js

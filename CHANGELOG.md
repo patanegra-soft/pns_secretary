@@ -2,6 +2,10 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-1.0.820_owl2-1.0.820_owl3-1.0.820 (2026-12-30)
+
+- The PWA version in the menu is the one of the open page. Before, an old page showed the version installed in Odoo.
+
 ## owl1-1.0.819_owl2-1.0.819_owl3-1.0.819 (2026-12-30)
 
 - The reload button turns orange whenever the page left open is older than the one in Odoo. Before, the browser could renew its stored copy behind the open page and the button stayed off. Opening the app still brings the new version by itself.

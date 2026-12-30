@@ -42,6 +42,8 @@ def test_the_version_route_reads_the_apk():
     stale = js.split('function pageIsStale')[1].split('function paintLinkButton')[0]
     assert 'window.__secretaryShell' in stale
     assert 'caches' not in stale
+    assert 'onlyText(shownPwa(branding))' in js
+    assert 'onlyText(branding.module_version)' not in js
     html = (
         _ROOT / 'common' / 'static' / 'src' / 'app' / 'index.html'
     ).read_text(encoding='utf-8')
