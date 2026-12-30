@@ -353,7 +353,8 @@ def test_a_new_notice_asks_what_the_form_asks():
         if line['values']['field_name'] not in ('sequence_code', '__from__', '__to__')
     ]
     assert fields == [
-        'name', 'partner_id', 'date_deadline', 'team_id', 'user_id',
+        'name', 'partner_id', 'partner_shipping_id', 'date_deadline',
+        'team_id', 'user_id',
         'source_id', 'source_partner_id', 'priority', 'stage_id', 'description',
     ]
     labels = {
@@ -434,7 +435,8 @@ def test_a_new_notice_asks_what_the_form_asks():
         for line in lines_of(data, 'opportunity')
         if line['values']['field_name'] not in ('sequence_code', '__from__', '__to__')
     ] == [
-        'name', 'partner_id', 'date_deadline', 'team_id', 'user_id',
+        'name', 'partner_id', 'partner_shipping_id', 'date_deadline',
+        'team_id', 'user_id',
         'source_id', 'source_partner_id', 'priority', 'stage_id', 'description',
     ]
 
@@ -463,7 +465,8 @@ def test_an_edit_is_the_add_with_the_code_first():
     """The one script keeps the code first. Create skips that line."""
     data = read_seed(_SEED_PATH)
     add_fields = [
-        'name', 'partner_id', 'date_deadline', 'team_id', 'user_id',
+        'name', 'partner_id', 'partner_shipping_id', 'date_deadline',
+        'team_id', 'user_id',
         'source_id', 'source_partner_id', 'priority', 'stage_id', 'description',
     ]
     for key in ('notice', 'opportunity'):

@@ -81,6 +81,11 @@ def options_of(env, model, field, spec=None):
     if not comodel or comodel not in env:
         return []
     spec = spec or {}
+    from odoo.addons.pns_secretary.utils.named_row import hangs_on
+
+    if hangs_on(spec.get('domain')):
+        # The list of a customer nobody has named yet.
+        return []
     try:
         cap = _cap(env, 'options')
         rows = _listed(
@@ -126,7 +131,7 @@ def _reads_as(row, column):
     return row.display_name
 
 
-def script_for(env, kind, record=None, job=None):
+def script_for(env, kind, record=None, job=None, on_card=None):
     """``{model, label, fields}``: what this kind of record asks for.
 
     A new one asks for everything it is born needing. One that already
@@ -141,7 +146,12 @@ def script_for(env, kind, record=None, job=None):
     existing one are two scripts, and only the kind holds them. Looking
     for which one to change is the select script with nothing filled in:
     the same card the list uses, empty, not a second smaller one.
+
+    ``on_card`` is what the draft already holds: a list that hangs from
+    another field is that field's list, and there is none without it.
     """
+    from odoo.addons.pns_secretary.utils.named_row import hangs_on
+
     model = kind.model_name
     one = kind.script() if callable(getattr(kind, 'script', None)) else None
     if one and one.is_unified():
@@ -158,6 +168,7 @@ def script_for(env, kind, record=None, job=None):
     for field in asked:
         spec = field.pop('__list__', {})
         rows = options_of(env, model, field, spec)
+        hangs = hangs_on(spec.get('domain'))
         # The names go in the sentence that is read; the rows go on the
         # screen. Same list, asked of it in the two ways it gets answered.
         field = dict(
@@ -168,8 +179,10 @@ def script_for(env, kind, record=None, job=None):
             # Kept even when the list was too long to show: which rows
             # belong on this field is true of the search too, and past
             # forty rows the search is all there is.
-            rows_from=spec.get('domain') or [],
+            rows_from=[] if hangs else spec.get('domain') or [],
         )
+        if hangs:
+            field.update(hangs_on=hangs, hangs_domain=spec['domain'])
         out.append(field)
     script = {
         'key': kind.key,
@@ -191,7 +204,72 @@ def script_for(env, kind, record=None, job=None):
         script['values'], script['labels'] = _as_opened(env, out, model)
     for field in out:
         field.pop('starts_as', None)
+        if field.get('hangs_on'):
+            _hang(env, script, field, on_card or script['values'])
     return script
+
+
+def _hang(env, script, field, values):
+    """This field's list for what is on the card. False while there is none."""
+    from odoo.addons.pns_secretary.utils import named_row
+
+    domain = named_row.filled_domain(field['hangs_domain'], values)
+    field.update(rows_from=domain or [], choices=[], options=[])
+    if domain is None:
+        return False
+    rows = options_of(env, script.get('model') or '', field, {
+        'domain': domain, 'reads': field.get('read_as') or '',
+    })
+    field['choices'] = named_row.dressed(
+        env, field.get('relation'), rows, model=script.get('model') or '',
+        field=field['name'], label=script.get('label') or '',
+    )
+    field['options'] = [row['name'] for row in field['choices']]
+    return True
+
+
+def _belongs(env, field, value):
+    """Whether what is on the card is still one of this field's rows."""
+    try:
+        return bool(env[field['relation']].search_count(
+            list(field.get('rows_from') or []) + [('id', '=', value)],
+        ))
+    except Exception:
+        return True
+
+
+def _keep_hanging(env, script, kept, labels, choices):
+    """Bring every hanging field in line with the field it hangs from.
+
+    The address of the customer that was there before goes. The only
+    address there is needs nobody to say it. Returns the ones not to ask
+    about: on a record that already exists and whose customer did not
+    change, an empty address is how it was left, not something owed.
+    """
+    quiet = set()
+    asked = {choice['field'] for choice in choices}
+    was = script.get('values') or {}
+    for field in script.get('fields') or []:
+        above = field.get('hangs_on') or []
+        if not above:
+            continue
+        name = field['name']
+        if not _hang(env, script, field, kept):
+            kept.pop(name, None)
+            labels.pop(name, None)
+            continue
+        if script.get('record') and all(
+                was.get(one) == kept.get(one) for one in above):
+            quiet.add(name)
+            continue
+        if kept.get(name) and not _belongs(env, field, kept[name]):
+            kept.pop(name, None)
+            labels.pop(name, None)
+        if not kept.get(name) and name not in asked \
+                and len(field['choices']) == 1:
+            kept[name] = field['choices'][0]['id']
+            labels[name] = field['choices'][0]['name']
+    return quiet
 
 
 def _as_opened(env, asked, model=None):
@@ -309,6 +387,11 @@ def _asked_of(env, model, template, mode=None):
             # it is belongs to that template's sentence.
             'locked': name in locked,
             'listable': bool(line.listable),
+            'propose_from': (
+                line.propose_from
+                if line.propose_from in Model._fields else ''
+            ) or '',
+            'guide_context': line.guide_context or '',
             '__list__': {
                 'domain': line.rows_domain(),
                 'reads': line.reads or '',
@@ -382,27 +465,35 @@ def _text_fields(env, model):
             continue
         if getattr(field, 'related', None) or getattr(field, 'compute', None):
             continue
+        if getattr(field, 'groups', None):
+            continue  # not everybody may read it, so nobody finds by it
         out.append(name)
     return sorted(out)
 
 
-def candidates_for(env, field, said):
+def candidates_for(env, field, said, model='', label=''):
     """Rows the spoken words could mean, and whether the list was cut.
 
     A field with a list of its own never comes back empty-handed. If what
     was said matches none of the business areas, the answer is still one of
     the business areas, and showing them is the whole point of there being
     few enough to show.
+
+    ``model`` is the one being dictated: what this person has used most on
+    its records comes first. ``label`` is what that count is called.
     """
+    from odoo.addons.pns_secretary.utils import named_row
+
     catalogue = field.get('choices') or []
-    if catalogue:
+    hanging = bool(field.get('hangs_on'))
+    if catalogue and not hanging:
         # The list is the whole answer, so it is also the whole search. And
         # a row does not always read as its name: looking «Equipos de
         # Iluminación» up in a table whose name column says «Sales» finds
         # nobody while the row is right there on the list.
         return _from_catalogue(catalogue, said), False
-    model = field.get('relation')
-    if not model or model not in env:
+    relation = field.get('relation')
+    if not relation or relation not in env:
         return catalogue, False
     from odoo.addons.pns_ai_mcp.utils.name_affinity import search_by_affinity
 
@@ -411,35 +502,60 @@ def candidates_for(env, field, said):
     # the short lists and quietly lapsed on the long ones, which are the
     # ones nobody can check by eye.
     rows_from = field.get('rows_from') or None
-    rows = []
+    if named_row.hangs_on(rows_from):
+        # A filter has no card for the braces to read: every row it is.
+        rows_from = None
+    cap = _cap(env, 'choices')
     try:
-        cap = _cap(env, 'choices')
-        rows = search_by_affinity(
-            env, model, [said], domain=rows_from,
+        named = search_by_affinity(
+            env, relation, [said], domain=rows_from,
             limit=(cap + 1) if cap else None,
         ) or []
-        # It was given the list and answered from it: that is the one, and
-        # asking again which of the near misses it meant is noise.
-        wanted = (said or '').strip().casefold()
-        exact = [r for r in rows if (r.get('name') or '').strip().casefold() == wanted]
-        if len(exact) == 1:
-            return [{'id': exact[0]['id'], 'name': exact[0]['name']}], False
-        if not rows:
-            # Not their name, then. It can still be something the record
-            # carries, and a list to pick from beats being told nothing.
-            rows = search_by_affinity(
-                env, model, [said], fields=_text_fields(env, model),
-                domain=rows_from, limit=(cap + 1) if cap else None,
-            ) or []
     except Exception:
         return catalogue, False
+    # It was given the list and answered from it: that is the one, and
+    # asking again which of the near misses it meant is noise.
+    wanted = (said or '').strip().casefold()
+    exact = [r for r in named if (r.get('name') or '').strip().casefold() == wanted]
+    if len(exact) == 1:
+        return [{'id': exact[0]['id'], 'name': exact[0]['name']}], False
+    # The name is one of the things a row carries. The town, the street and
+    # the other name are said in the same breath, and count together.
+    held, useful = {}, 0
+    try:
+        held, useful, _strong = named_row.coverage(
+            env[relation], said, _text_fields(env, relation),
+            domain=rows_from, below=not hanging,
+        )
+    except Exception:
+        held, useful = {}, 0
+    # Few enough to be somebody's own list, one word tells them apart.
+    one = named_row.the_one(held, useful, enough=1 if hanging else 2)
+    if one:
+        return [{'id': one, 'name': _named(env[relation].browse(one))}], False
+    names = {row['id']: row['name'] for row in named}
+    most = max([count for count, _strong in held.values()] or [0])
+    rows = [
+        {'id': row_id, 'name': name,
+         'rank': 2 * held.get(row_id, (0, 0))[0] + 1}
+        for row_id, name in names.items()
+    ]
+    for row_id, (count, _strong) in held.items():
+        # Two words landing together make one word alone a coincidence.
+        if row_id in names or (most > 1 and count < 2):
+            continue
+        rows.append({
+            'id': row_id, 'name': _named(env[relation].browse(row_id)),
+            'rank': 2 * count,
+        })
     if not rows:
         return catalogue, False
+    rows = named_row.dressed(
+        env, relation, rows, model=model, field=field.get('name') or '',
+        label=label,
+    )
     more = cap is not None and len(rows) > cap
-    shown = rows[:cap] if cap else rows
-    return [
-        {'id': row['id'], 'name': row['name']} for row in shown
-    ], more
+    return (rows[:cap] if cap else rows), more
 
 
 def _from_catalogue(rows, said):
@@ -474,10 +590,23 @@ def resolve(env, script, values, spoken):
     labels = dict((kept.get('__labels__') or {}))
     kept.pop('__labels__', None)
     choices = []
-    for name, said in (spoken or {}).items():
+    model, label = script.get('model') or '', script.get('label') or ''
+
+    def _hangs(name):
+        return bool((_field_by_name(fields, name) or {}).get('hangs_on'))
+
+    # What a field hangs from is settled before the field is.
+    for name in sorted(spoken or {}, key=_hangs):
+        said = spoken[name]
         field = _field_by_name(fields, name)
         if field is None:
             continue
+        if field.get('hangs_on') and not _hang(env, script, field, kept):
+            _said_of_the_owner(
+                env, script, field, spoken, kept, labels, choices,
+            )
+            if not _hang(env, script, field, kept):
+                continue
         if field['type'] == 'selection':
             value = _selection_value(env, script, field, said)
             if value is None:
@@ -488,7 +617,7 @@ def resolve(env, script, values, spoken):
         if field['type'] not in _RELATIONS:
             kept[name], labels[name] = _store_open(env, field['type'], said)
             continue
-        rows, more = candidates_for(env, field, said)
+        rows, more = candidates_for(env, field, said, model=model, label=label)
         if len(rows) == 1:
             kept[name] = rows[0]['id']
             labels[name] = rows[0]['name']
@@ -502,10 +631,43 @@ def resolve(env, script, values, spoken):
             'rows': rows,
             'more': more,
         })
-    return kept, labels, choices + _lists_owed(script, kept, choices)
+    quiet = _keep_hanging(env, script, kept, labels, choices)
+    return kept, labels, choices + _lists_owed(script, kept, choices, quiet)
 
 
-def _lists_owed(script, values, choices):
+def _said_of_the_owner(env, script, field, spoken, kept, labels, choices):
+    """«Acme» is three customers; «the one in Exampleton» says which.
+
+    The words were said for the address, and there is no address without a
+    customer. Added to what was said for the customer, they find both.
+    """
+    for above in field['hangs_on']:
+        owner = _field_by_name(script.get('fields') or [], above)
+        if owner is None or owner['type'] not in _RELATIONS or kept.get(above):
+            continue
+        said = ' '.join(
+            part for part in (spoken.get(above), spoken[field['name']]) if part
+        )
+        rows, more = candidates_for(
+            env, owner, said, model=script.get('model') or '',
+            label=script.get('label') or '',
+        )
+        before = [one for one in choices if one['field'] == above]
+        if not rows and before:
+            continue
+        for one in before:
+            choices.remove(one)
+        if len(rows) == 1:
+            kept[above] = rows[0]['id']
+            labels[above] = rows[0]['name']
+            continue
+        choices.append({
+            'field': above, 'label': owner['label'], 'said': said,
+            'rows': rows, 'more': more,
+        })
+
+
+def _lists_owed(script, values, choices, quiet=()):
     """Fields still owed whose whole answer fits on the screen.
 
     Saying a field is missing is only useful when the speaker knows what
@@ -516,7 +678,7 @@ def _lists_owed(script, values, choices):
     out = []
     for field in script.get('fields') or []:
         name = field['name']
-        if name in asked or name in values:
+        if name in asked or name in values or name in quiet:
             continue
         rows = field.get('choices') or []
         if not rows:
@@ -587,9 +749,14 @@ def _find_fields(env, kind):
         asked = _asked_of(env, kind.model_name, template)
     except Exception:
         return []
+    from odoo.addons.pns_secretary.utils.named_row import hangs_on
+
     for field in asked:
         spec = field.pop('__list__', {}) or {}
-        field['rows_from'] = spec.get('domain') or []
+        # Looking a record up, an address is looked up like anything else.
+        field['rows_from'] = (
+            [] if hangs_on(spec.get('domain')) else spec.get('domain') or []
+        )
         field['read_as'] = spec.get('reads') or ''
     return asked
 

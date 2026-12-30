@@ -1419,6 +1419,8 @@ class SecretaryScriptTemplate(models.Model):
                 'reads': line.reads or '',
                 'is_link': line.is_link,
                 'provider': line.provider or '',
+                'propose_from': line.propose_from or '',
+                'guide_context': line.guide_context or '',
             })
             spoken = backup_langs(line)
             if spoken:
@@ -1822,6 +1824,18 @@ class SecretaryScriptTemplateLine(models.Model):
     listable = fields.Boolean(
         string='Pick list', sortable=False,
         help='The loupe on this line opens the values it can take.',
+    )
+    propose_from = fields.Char(
+        string='Propose from', sortable=False,
+        help='Technical column of another line, such as partner_id. Left '
+             'unsaid, this line is proposed from what was dictated and from '
+             'the last records with the same value there. In doubt, the list '
+             'comes out. Empty = never proposed.',
+    )
+    guide_context = fields.Char(
+        string='Explained by', sortable=False,
+        help='Code of the AI context that says what goes in each value of '
+             'this line. The AI reads it before proposing one.',
     )
 
     @api.constrains('domain')

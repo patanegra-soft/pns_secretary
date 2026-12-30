@@ -13,6 +13,7 @@ from utils.walkie_scripts import (  # noqa: E402
     offered_jobs,
     take_ask,
     take_open,
+    with_what_was_said,
 )
 
 from _android import android, kotlin
@@ -186,6 +187,30 @@ def test_the_phone_opens_add_and_edit_not_the_list_card():
     assert 'showPick' in _JS.split('function applyTurnResult')[1].split('async function settleWaitBubble')[0]
     applied = _JS.split('function applyTurnResult')[1].split('async function settleWaitBubble')[0]
     assert 'openWalkieScript(data.script)' in applied
+
+
+def test_the_sentence_that_opens_a_card_goes_with_it():
+    """Opened without it, the card asked again for what was just said."""
+    said = 'Un aviso para ACME, el polipasto se atasca, pasado mañana'
+    add = with_what_was_said({'key': 'notice', 'job': 'add'}, said)
+    assert add == {'key': 'notice', 'job': 'add', 'said': said}
+    # A change looks the record up first.
+    edit = with_what_was_said({'key': 'notice', 'job': 'edit'}, said)
+    assert edit == {'key': 'notice', 'job': 'edit'}
+    assert with_what_was_said(None, said) is None
+    assert with_what_was_said({'key': 'notice', 'job': 'list'}, said) is None
+    # Through the turn, the stored job and the stream.
+    assert 'with_what_was_said(script, heard)' in _CTRL
+    assert "raw.get('said')" in _CTRL.split('def _copy_script')[1].split('\ndef ')[0]
+    assert 'with_what_was_said(raw' in _JOB
+    opened = _JS.split('async function openWalkieScript')[1].split('\n    function ')[0]
+    assert 'said: spec.said }, true)' in opened
+    assert 'draft.touched' in opened
+
+
+def test_an_app_left_open_asks_for_a_new_version_when_it_comes_back():
+    back = _JS.split("on(document, 'visibilitychange'")[1].split("on(window, 'pagehide'")[0]
+    assert 'checkAppUpdate();' in back
 
 
 @android

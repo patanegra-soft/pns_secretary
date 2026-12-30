@@ -141,6 +141,27 @@ def take_ask(text, rows):
     return said, {'key': key, 'job': job}
 
 
+#: A sentence, not a document. Past this it is not a card being dictated.
+_SAID_CAP = 2000
+
+
+def with_what_was_said(script, said):
+    """A new card opens on the sentence that asked for it.
+
+    «A notice for Acme, the hoist is stuck» already says the customer and
+    the fault. Opened without it, the card asks for both again. A change
+    starts by looking the record up, so it carries no sentence.
+    """
+    if not isinstance(script, dict) or not script.get('key') \
+            or script.get('job') not in _OPEN_JOBS:
+        return None
+    out = {'key': script['key'], 'job': script['job']}
+    said = said.strip() if isinstance(said, str) else ''
+    if said and out['job'] == 'add':
+        out['said'] = said[:_SAID_CAP]
+    return out
+
+
 def take_open(text, allowed):
     """First add/edit marker whose key is already offered. The rest is stripped.
 

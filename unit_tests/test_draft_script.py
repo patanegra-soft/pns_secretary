@@ -56,6 +56,10 @@ def _draft_script():
     lists = _load(
         'list_script', _ROOT / 'common' / 'utils' / 'list_script.py',
     )
+    named = _load(
+        'named_row', _ROOT / 'common' / 'utils' / 'named_row.py',
+    )
+    sec_utils.named_row = named
     sec_utils.placeholders = marks
     sec_utils.list_script = lists
     secretary.utils = sec_utils
@@ -69,6 +73,7 @@ def _draft_script():
         ('odoo.addons.pns_secretary.utils', sec_utils),
         ('odoo.addons.pns_secretary.utils.placeholders', marks),
         ('odoo.addons.pns_secretary.utils.list_script', lists),
+        ('odoo.addons.pns_secretary.utils.named_row', named),
     ):
         sys.modules[name] = mod
     return _load(
@@ -87,7 +92,8 @@ class _Line(object):
     """One row of a template, as much of it as the script asks for."""
 
     def __init__(self, name, label='', aka=(), required=True,
-                 domain=(), reads='', default_value='', listable=False):
+                 domain=(), reads='', default_value='', listable=False,
+                 propose_from='', guide_context=''):
         self.field_name = name
         self.label = label
         self.required = required
@@ -95,6 +101,8 @@ class _Line(object):
         self.reads = reads
         self.default_value = default_value
         self.listable = bool(listable)
+        self.propose_from = propose_from
+        self.guide_context = guide_context
         self._aka = list(aka)
         self._domain = list(domain)
 
@@ -693,7 +701,7 @@ def test_one_match_is_settled_and_several_are_asked():
     ]}
     rows = {'acme': [{'id': 7, 'name': 'ACME'}],
             'lopez': [{'id': 1, 'name': 'Lopez A'}, {'id': 2, 'name': 'Lopez B'}]}
-    mod.candidates_for = lambda env, field, said: (rows[said], False)
+    mod.candidates_for = lambda env, field, said, **kw: (rows[said], False)
 
     values, labels, choices = mod.resolve(
         None, script, {}, {'partner_id': 'acme', 'name': 'Broken lift'},
@@ -1236,3 +1244,10 @@ def test_a_field_change_rewrites_the_same_plan():
     assert 'showDraft(data, true)' in _JS
     done = _JS.split('function draftDone(')[1].split('\n    }')[0]
     assert '(draft.missing || []).length' in done
+
+
+def test_a_database_not_updated_yet_still_opens():
+    """Code copied, columns not there: the failed read stays in its savepoint."""
+    hook = _KIND.split('def _register_hook')[1].split('\n    @api.model')[0]
+    assert hook.index('try:') < hook.index('self.env.cr.savepoint()')
+    assert hook.index('self.env.cr.savepoint()') < hook.index('self._refresh')

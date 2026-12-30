@@ -79,6 +79,16 @@ def test_a_batch_is_not_the_chat_turn():
     assert 'input.capture' not in retry
     assert "setAttribute('capture'" not in retry
     assert 'input.multiple' not in retry
+    # An Android browser opens its photo picker, without a camera, unless
+    # the page asks for the camera. Every way in goes through the question.
+    ask = js.split('function askPhoto(')[1].split('function scanInput()')[0]
+    assert "setAttribute('capture', 'environment')" in ask
+    assert "removeAttribute('capture')" in ask
+    assert ask.index('shellApp()') < ask.index('input.click()')
+    assert js.count('askPhoto(scanInput());') == 2
+    assert js.count('askPhoto(reshootInput());') == 1
+    assert 'scanInput().click()' not in js
+    assert 'reshootInput().click()' not in js
     assert "setAttribute('multiple'" not in retry
     assert 'function paintTicketFace' not in js
     face = js.split('function paintRowFace')[1].split('\n    function ')[0]

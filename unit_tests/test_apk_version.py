@@ -38,13 +38,21 @@ def test_the_version_route_reads_the_apk():
     ).read_text(encoding='utf-8')
     assert 'function pageToken' in js
     assert 'function pageIsStale' in js
-    assert "prefix = 'secretary-shell-v'" in js
+    # The cache is renewed behind an open page. The page itself is asked.
+    stale = js.split('function pageIsStale')[1].split('function paintLinkButton')[0]
+    assert 'window.__secretaryShell' in stale
+    assert 'caches' not in stale
+    html = (
+        _ROOT / 'common' / 'static' / 'src' / 'app' / 'index.html'
+    ).read_text(encoding='utf-8')
+    assert "window.__secretaryShell = '{{pwa_ver}}'" in html
     token = js.split('function pageToken')[1].split('function pageIsStale')[0]
     assert 'brand.shell' in token
     assert 'module_version' not in token
     check = js.split('function checkAppUpdate')[1].split('function offerAppUpdate')[0]
     assert 'remoteApk > mine' in check
     assert 'pageIsStale' in check
+    assert 'caches' not in check
     update = js.split('async function updateApp')[1].split('function takeInstallEvent')[0]
     assert 'unregister' not in update
     assert 'caches.delete' in update
