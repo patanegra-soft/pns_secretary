@@ -1865,6 +1865,20 @@ html.is-card-compact .draft-value {
     text-align: start;
     cursor: pointer;
 }
+.draft-row-detail {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+.draft-proposed {
+    flex: 0 0 auto;
+    padding: 1px 6px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    color: var(--accent);
+    font-size: 0.75rem;
+}
 .draft-rows button.is-picked {
     border-color: var(--accent);
     background: rgba(196, 163, 90, 0.18);

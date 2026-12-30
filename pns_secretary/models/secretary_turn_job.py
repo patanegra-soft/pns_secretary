@@ -159,6 +159,8 @@ class SecretaryTurnJob(models.Model):
 
     def done_payload(self):
         self.ensure_one()
+        from ..utils.walkie_scripts import with_what_was_said
+
         pending = []
         pick = []
         script = None
@@ -174,8 +176,7 @@ class SecretaryTurnJob(models.Model):
             raw = json.loads(self.script_json) if self.script_json else None
         except (ValueError, TypeError):
             raw = None
-        if isinstance(raw, dict) and raw.get('key') and raw.get('job'):
-            script = {'key': raw['key'], 'job': raw['job']}
+        script = with_what_was_said(raw, (raw or {}).get('said'))
         if self.state == 'cancelled':
             return {
                 'event': 'cancelled',

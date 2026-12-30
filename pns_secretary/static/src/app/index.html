@@ -6,6 +6,8 @@
     <title id="app-title">{{pwa_name}}</title>
     <script>
         window.__secretaryInstall = null;
+        window.__secretaryShell = '{{pwa_ver}}';
+        window.__secretaryModule = '{{pwa_module_version}}';
         window.addEventListener('beforeinstallprompt', function (e) {
             e.preventDefault();
             window.__secretaryInstall = e;
