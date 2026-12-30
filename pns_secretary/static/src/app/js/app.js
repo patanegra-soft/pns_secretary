@@ -10012,7 +10012,7 @@
         }).catch(function () { /* the next look asks again */ });
     }
 
-    /** The module version this page shows, for the list of phones. */
+    /** The module version of the open page: the drawer and the list of phones. */
     function shownPwa(brand) {
         const module = String((brand && brand.module_version) || '').trim();
         if (!pageIsStale(pageToken(brand))) return module;
@@ -10100,7 +10100,7 @@
         els.title.textContent = oneLine;
         els.heading.textContent = branding.name;
         paintWhoLine(els.urlRow, els.host, branding.host);
-        const moduleVer = onlyText(branding.module_version)
+        const moduleVer = onlyText(shownPwa(branding))
             || (els.verValue ? onlyText(els.verValue.textContent) : '');
         paintWhoLine(els.verRow, els.verValue, moduleVer);
         paintWhoLine(els.appRow, els.appValue, readAppVersion());
