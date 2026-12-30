@@ -395,9 +395,14 @@ class SecretaryDraftKind(models.Model):
         modules in: this one does not depend on whoever owns the records, so
         it loads first and nobody has published anything yet. Here every
         module is in, whatever the update was, and the answer is the same.
+
+        New code copied over a database not updated yet reads columns that
+        are not there. The savepoint keeps that error here: without it the
+        whole transaction is lost and Odoo does not open the database.
         """
         try:
-            self._refresh_from_models()
+            with self.env.cr.savepoint():
+                self._refresh_from_models()
         except Exception:  # pragma: no cover - never worth a failed boot
             _logger.warning(
                 'Secretary: could not refresh quick creates', exc_info=True,

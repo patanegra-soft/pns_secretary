@@ -30,7 +30,7 @@ from ..utils.screen_html import screen_html, stored_html
 from ..utils.secretary_identity import SECRETARY_AGENT_CODE, SECRETARY_DOOR
 from ..utils.speakable import speakable_text
 from ..utils.walkie_scripts import (
-    catalog_block, offered_jobs, take_ask, take_open,
+    catalog_block, offered_jobs, take_ask, take_open, with_what_was_said,
 )
 from ..utils.stt import (
     MAX_AUDIO_BYTES,
@@ -102,7 +102,7 @@ def _copy_script(raw):
     key, job = key.strip(), job.strip()
     if not key or job not in ('add', 'edit'):
         return None
-    return {'key': key, 'job': job}
+    return with_what_was_said({'key': key, 'job': job}, raw.get('said'))
 
 
 def _status_text(evt):
@@ -734,6 +734,8 @@ def _captures_for(env):
 
 def _iter_turn(env, message, history, session=None):
     """Yield engine status lines, then one drain dict (answer / cards / failed)."""
+    # The user's own words, before the host adds anything to them.
+    heard = message
     acc = ''
     error = ''
     cards = []
@@ -868,6 +870,7 @@ def _iter_turn(env, message, history, session=None):
             said, script = take_ask(ask, offered)
             if said:
                 acc = said
+        script = with_what_was_said(script, heard)
     if session is not None and not failed:
         try:
             session.remember_engine_reuse(
@@ -1249,7 +1252,9 @@ def _list_lookup(env, spec, kind):
         field = asked.get(field_name or who)
         if not field:
             return []
-        rows, more = candidates_for(env, field, said)
+        rows, more = candidates_for(
+            env, field, said, model=kind.model_name, label=kind.name,
+        )
         return rows, more
 
     return lookup
@@ -2678,6 +2683,7 @@ class SecretaryController(http.Controller):
         if not state:
             return _json({'status': 'error', 'error': 'unknown_kind'})
         from ..utils.draft_script import resolve
+        from ..utils.proposals import propose
         from odoo.addons.pns_ai_mcp.utils.spoken_fields import split_sentence
 
         script = state['script']
@@ -2706,10 +2712,20 @@ class SecretaryController(http.Controller):
         if chose.get('field'):
             # The list it came off is answered and does not belong on the
             # card any more; the others are still waiting.
+            fresh = {one['field'] for one in choices} | {chose['field']}
             choices = [
-                one for one in (state['choices'] + choices)
-                if one.get('field') != chose['field']
-            ]
+                one for one in state['choices']
+                if one.get('field') not in fresh
+                and not values.get(one.get('field'))
+            ] + [one for one in choices if one['field'] != chose['field']]
+        # Still empty and the script says it can be proposed: the AI does,
+        # and the list only comes out when it is not sure.
+        values, labels, choices, proposed = propose(
+            env, script, state['values'], (values, labels, choices),
+            draft.proposed(), SECRETARY_AGENT_CODE,
+            spoken=spoken, said=said, chose=chose.get('field') or '',
+            fixed=draft.kind_id.fixed_values(),
+        )
         # The plan goes first, and in its own transaction. This request
         # then locks the draft. The other way round deadlocks with confirm.
         code = (draft.verification_id or '').strip()
@@ -2718,7 +2734,7 @@ class SecretaryController(http.Controller):
             draft.delete_pending_row(code)
         draft.keep(
             values=values, labels=labels, choices=choices, touched=True,
-            verification_id=False if drop else None,
+            verification_id=False if drop else None, proposed=proposed,
         )
         # The card as it stands now, in the one shape it has everywhere:
         # what the sentence did is read the same by the phone answering the
