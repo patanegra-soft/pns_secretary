@@ -4164,6 +4164,52 @@
         return jobs;
     }
 
+    /**
+     * Camera or gallery. A browser on Android answers a file input with
+     * the system photo picker, and that one has no camera: the camera only
+     * opens when the input asks for it. The shell and the iPhone already
+     * offer both on their own sheet.
+     */
+    function askPhoto(input) {
+        if (shellApp() || !/Android/i.test(navigator.userAgent || '')) {
+            input.click();
+            return;
+        }
+        const card = document.createElement('div');
+        const h = document.createElement('h2');
+        h.textContent = t('photo_from', 'Add a photo');
+        card.appendChild(h);
+        const list = document.createElement('div');
+        list.className = 'row-choices';
+        [
+            ['photo_camera', 'Camera', true],
+            ['photo_gallery', 'Gallery', false],
+        ].forEach(function (way) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = t(way[0], way[1]);
+            btn.addEventListener('click', function () {
+                if (way[2]) input.setAttribute('capture', 'environment');
+                else input.removeAttribute('capture');
+                // Inside the tap: the browser opens nothing after it.
+                input.click();
+                dismissFloat();
+            });
+            list.appendChild(btn);
+        });
+        card.appendChild(list);
+        const row = document.createElement('div');
+        row.className = 'row';
+        const no = document.createElement('button');
+        no.type = 'button';
+        no.className = 'no';
+        no.textContent = t('cancel', 'Cancel');
+        no.addEventListener('click', dismissFloat);
+        row.appendChild(no);
+        card.appendChild(row);
+        showFloat(card, 'photo');
+    }
+
     function scanInput() {
         let input = document.getElementById('ticket-scan');
         if (input) return input;
@@ -4200,7 +4246,9 @@
     /** A new card of this kind. */
     function scanCapture(code) {
         scanKind = code || '';
-        scanInput().click();
+        // «Add photos» given up halfway must not take this one.
+        scanPile = '';
+        askPhoto(scanInput());
     }
 
     function reshootInput() {
@@ -4269,7 +4317,7 @@
 
     function reshootTicket(li, tr) {
         reshootJob = { li: li, tr: tr };
-        reshootInput().click();
+        askPhoto(reshootInput());
     }
 
     const batchWatch = {};
@@ -5530,7 +5578,7 @@
         bar.appendChild(main);
         bar.appendChild(batchAct('add', PLUS_ICON, 'batch_add', 'Add photos', function () {
             scanPile = li.dataset.batch || '';
-            scanInput().click();
+            askPhoto(scanInput());
         }));
         details.appendChild(bar);
         const detail = document.createElement('div');
@@ -8635,7 +8683,7 @@
     function draftMark(d) {
         if (!d) return '';
         return JSON.stringify([
-            d.id, d.values, d.labels, d.choices, d.missing,
+            d.id, d.values, d.labels, d.choices, d.missing, d.proposed,
             !!d.touched, !!d.waiting, d.card || 0,
             !!d.picking,
         ]);
@@ -8654,6 +8702,7 @@
             labels: state.labels || {},
             choices: state.choices || [],
             missing: state.missing || [],
+            proposed: state.proposed || [],
             busy: false,
             note: '',
             attention: state.note || '',
@@ -8790,7 +8839,7 @@
      * stands now. Nothing here has to survive the trip —the phone can be
      * put away mid-sentence and the answer is waiting on the way back.
      */
-    async function draftSends(body) {
+    async function draftSends(body, opening) {
         const id = draft && draft.id;
         let data = null;
         try {
@@ -8819,6 +8868,15 @@
         draft.labels = data.labels || {};
         draft.choices = data.choices || [];
         draft.missing = data.missing || [];
+        draft.proposed = data.proposed || [];
+        if (opening && !(data.heard || []).length) {
+            // «Create a notice» opens the card and says nothing for it.
+            draft.busy = false;
+            draft.note = '';
+            paintDraft();
+            paintTalk();
+            return;
+        }
         if (!(data.heard || []).length) {
             // Said so rather than left still: from this side a sentence
             // that fits nowhere and a provider that is down look the same,
@@ -8969,6 +9027,13 @@
         value.className = 'draft-value';
         value.textContent = card.labels[field.name] || '';
         tail.appendChild(value);
+        if (said && (card.proposed || []).indexOf(field.name) !== -1) {
+            // Nobody said it: the AI filled it in, and it can be changed.
+            const guess = document.createElement('small');
+            guess.className = 'draft-proposed';
+            guess.textContent = t('draft_proposed', 'proposed');
+            tail.appendChild(guess);
+        }
         if (said && !locked && (card === draft || card === listDraft)) {
             const clear = document.createElement('button');
             clear.type = 'button';
@@ -9060,6 +9125,14 @@
             const pick = document.createElement('button');
             pick.type = 'button';
             pick.textContent = row.name;
+            if (row.detail) {
+                // Three rows with the same name: where each one is, and how
+                // often it has been used, is what tells them apart.
+                const where = document.createElement('small');
+                where.className = 'draft-row-detail';
+                where.textContent = row.detail;
+                pick.appendChild(where);
+            }
             on(pick, 'click', function () {
                 if (listing) {
                     listSay('', {
@@ -9365,6 +9438,12 @@
         }
         if (kind.make === false) return;
         await openDraft(kind.key);
+        // The sentence that opened it is the first one said to it. A card
+        // that was already being filled in keeps what it has.
+        if (!spec.said || !draft || draft.key !== kind.key) return;
+        if (draft.record || draft.touched || draft.readonly) return;
+        draftSays('draft_placing', 'Placing what you said…');
+        await draftSends({ draft_id: draft.id, said: spec.said }, true);
     }
 
     function applyTurnResult(pending, data, resp) {
@@ -9862,16 +9941,14 @@
         return String(brand.version || 1);
     }
 
-    function pageIsStale(names, remote) {
-        if (!remote) return false;
-        const prefix = 'secretary-shell-v';
-        const mine = (names || []).filter(function (name) {
-            return String(name).indexOf(prefix) === 0;
-        }).map(function (name) {
-            return String(name).slice(prefix.length);
-        });
-        if (!mine.length) return false;
-        return mine.indexOf(remote) < 0;
+    /**
+     * The page knows which walkie files it was served with. The phone's
+     * cache does not tell: the browser renews it behind an open page, and
+     * the old page would then pass for the new one.
+     */
+    function pageIsStale(remote) {
+        const mine = String(window.__secretaryShell || '');
+        return !!(mine && remote && mine !== remote);
     }
 
     function paintLinkButton() {
@@ -9912,14 +9989,11 @@
         const brand = fetch('/secretary/pwa/branding', { cache: 'no-store' })
             .then(function (resp) { return resp.json(); })
             .catch(function () { return null; });
-        const names = (typeof caches !== 'undefined' && caches.keys)
-            ? caches.keys().catch(function () { return []; })
-            : Promise.resolve([]);
-        Promise.all([version, brand, names]).then(function (parts) {
+        Promise.all([version, brand]).then(function (parts) {
             const remoteApk = Number(parts[0] && parts[0].versionCode) || 0;
             const token = pageToken(parts[1]);
             const apkNewer = !!(mine && remoteApk > mine && shellUpdatesItself());
-            const pageNewer = pageIsStale(parts[2], token);
+            const pageNewer = pageIsStale(token);
             const newer = apkNewer || pageNewer;
             if (els.appUpdate) {
                 els.appUpdate.dataset.apk = apkNewer ? '1' : '';
@@ -9931,36 +10005,18 @@
                 applyTalkBeat();
             }
             notePhone(
-                shownPwa(parts[1], parts[2]),
+                shownPwa(parts[1]),
                 mine,
                 shellVersionName(),
             );
         }).catch(function () { /* the next look asks again */ });
     }
 
-    function shownPwa(brand, names) {
+    /** The module version this page shows, for the list of phones. */
+    function shownPwa(brand) {
         const module = String((brand && brand.module_version) || '').trim();
-        const token = pageToken(brand);
-        const running = shellRunning(names, token);
-        if (!running || running === token) return module;
-        const cut = running.lastIndexOf('.');
-        const head = cut > 0 ? running.slice(0, cut) : '';
-        if (head && /^\d+$/.test(running.slice(cut + 1)) && head.split('.').length >= 5) {
-            return head;
-        }
-        return module || running;
-    }
-
-    function shellRunning(names, remote) {
-        const prefix = 'secretary-shell-v';
-        const mine = (names || []).filter(function (name) {
-            return String(name).indexOf(prefix) === 0;
-        }).map(function (name) {
-            return String(name).slice(prefix.length);
-        });
-        if (remote && mine.indexOf(remote) >= 0) return remote;
-        if (mine.length) return mine[0];
-        return remote || '';
+        if (!pageIsStale(pageToken(brand))) return module;
+        return String(window.__secretaryModule || '').trim() || module;
     }
 
     function deviceNow() {
@@ -10635,6 +10691,8 @@
         refreshBatches();
         resendWaiting();
         loadBranding();
+        // An app left open is not loaded again: it asks here, or never.
+        checkAppUpdate();
         // Approved in Odoo meanwhile: the card leaves the tray.
         loadPending();
         // Accredited in Odoo meanwhile: the padlock goes.

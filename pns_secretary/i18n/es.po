@@ -2188,6 +2188,24 @@ msgstr "¿Cancelar esta lectura?"
 #. module: pns_secretary
 #. odoo-python
 #: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Add a photo"
+msgstr "Añadir una foto"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Camera"
+msgstr "Cámara"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "Gallery"
+msgstr "Galería"
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
 msgid "Take a new photo"
 msgstr "Hacer otra foto"
 
@@ -3474,3 +3492,29 @@ msgstr "Este teléfono ya está acreditado."
 #: model:ir.model.fields,help:pns_secretary.field_ai_mcp_user__secretary_pin_link
 msgid "Opens the walkie with the PIN already typed. The part after # never reaches the server logs."
 msgstr "Abre el walkie con el PIN ya escrito. Lo que va detrás de # nunca llega a los registros del servidor."
+
+#. module: pns_secretary
+#. odoo-python
+#: code:addons/pns_secretary/utils/pwa_ui.py:0
+msgid "proposed"
+msgstr "propuesta"
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__propose_from
+msgid "Propose from"
+msgstr "Proponer según"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template_line__propose_from
+msgid "Technical column of another line, such as partner_id. Left unsaid, this line is proposed from what was dictated and from the last records with the same value there. In doubt, the list comes out. Empty = never proposed."
+msgstr "Columna técnica de otra línea, como partner_id. Si no se dice, esta línea se propone a partir de lo dictado y de los últimos registros con ese mismo valor. Con dudas, sale la lista. Vacío = no se propone nunca."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_secretary_script_template_line__guide_context
+msgid "Explained by"
+msgstr "Lo explica"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_secretary_script_template_line__guide_context
+msgid "Code of the AI context that says what goes in each value of this line. The AI reads it before proposing one."
+msgstr "Código del contexto de IA que dice qué va en cada valor de esta línea. La IA lo lee antes de proponer uno."

@@ -2,6 +2,47 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-1.0.819_owl2-1.0.819_owl3-1.0.819 (2026-12-30)
+
+- The reload button turns orange whenever the page left open is older than the one in Odoo. Before, the browser could renew its stored copy behind the open page and the button stayed off. Opening the app still brings the new version by itself.
+
+## owl1-1.0.818_owl2-1.0.818_owl3-1.0.818 (2026-12-30)
+
+- On Android, the phone app opened in the browser or installed from it asks «Camera» or «Gallery» when you add or retake a photo. Before, only the gallery came out. The camera takes one photo each time. The Android app (APK) does not change.
+
+## owl1-1.0.817_owl2-1.0.817_owl3-1.0.817 (2026-12-29)
+
+- A line is proposed when one value is at least twice as likely as any other for the Decision provider, instead of asking for its fixed minimum confidence, which is too much on a long list. The AI log shows the three likeliest. If the provider gives no odds, its minimum counts.
+
+## owl1-1.0.815_owl2-1.0.815_owl3-1.0.815 (2026-12-29)
+
+- A script line can name the AI context that says what goes in each of its values ("Explained by"). The AI reads those rules before proposing, and they weigh more than earlier records.
+- More examples of each value are shown to the AI, and a repeated title counts once.
+
+## owl1-1.0.814_owl2-1.0.814_owl3-1.0.814 (2026-12-29)
+
+- A proposed line no longer waits for the customer: what the job is can be enough. Before, with several customers of that name, the list of that line came out too. Once the customer is picked, their history is weighed in.
+- Each proposal is on the AI log (`field_proposal`), with what was answered and how sure it was.
+
+## owl1-1.0.813_owl2-1.0.813_owl3-1.0.813 (2026-12-29)
+
+- Odoo opens the database even when the new code is on disk and the module has not been updated yet. Before, it could refuse to start until the update.
+
+## owl1-1.0.812_owl2-1.0.812_owl3-1.0.812 (2026-12-29)
+
+- A script line can be proposed by the AI when nobody says it: "Propose from" names the line whose earlier records count, such as the customer. The AI weighs what was dictated and the last records of that customer. If it is sure, the line is filled in and marked "proposed"; if not, the list comes out with the likeliest first. It can always be changed, and a line you empty stays empty. Needs a provider with the Decision role; without one, the list comes out as before.
+
+## owl1-1.0.811_owl2-1.0.811_owl3-1.0.811 (2026-12-29)
+
+- With the AI on, «a notice for Acme, the hoist is stuck, for Thursday» opens the card already filled in. Before, the card opened and the sentence was lost.
+- The phone app looks for a new version every time you come back to it, not only when it is loaded.
+
+## owl1-1.0.810_owl2-1.0.810_owl3-1.0.810 (2026-12-29)
+
+- Naming a customer by name and town, street or alias at once now finds it: «Acme, the one in Exampleton». Before, only the name counted and a town alone was thrown away. The towns and streets of the customer's own addresses count too.
+- When several rows could be meant, the list shows the address of each one and how many records use it. What you use most comes first.
+- A script line can list only what belongs to another line: `[('id', 'child_of', '{partner_id}')]` in "Which rows" offers the addresses of the customer on the card. If there is only one, it is filled in; if the customer changes, the old one goes.
+
 ## owl1-1.0.809_owl2-1.0.809_owl3-1.0.809 (2026-12-26)
 
 - Every Odoo version: the Tools button of the scripts list is drawn by pns_base, in the same place as in the other modules.

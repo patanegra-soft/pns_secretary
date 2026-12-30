@@ -113,6 +113,8 @@ def line_values(line):
         'reads': line.get('reads') or False,
         'is_link': _bool(line.get('is_link'), False),
         'provider': line.get('provider') or False,
+        'propose_from': line.get('propose_from') or False,
+        'guide_context': line.get('guide_context') or False,
     }
 
 

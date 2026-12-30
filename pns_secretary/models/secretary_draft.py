@@ -57,6 +57,9 @@ class SecretaryDraft(models.Model):
     #: answer: coming back to a card that was asking which customer, and
     #: finding it asking nothing, reads as the question having been settled.
     choices_json = fields.Text()
+    #: What the AI proposed on this card, by field: the value while nobody
+    #: has touched it, false once a person has. An emptied one stays empty.
+    proposed_json = fields.Text()
     #: Whether anything has been said to it yet. On a record that already
     #: exists this is what closes the card —there is nothing owed to begin
     #: with— and it cannot be read off the values, which start out holding
@@ -95,6 +98,10 @@ class SecretaryDraft(models.Model):
     def choices(self):
         self.ensure_one()
         return self._as_list(self.choices_json)
+
+    def proposed(self):
+        self.ensure_one()
+        return self._as_dict(self.proposed_json)
 
     @api.model
     def open_for(self, user):
@@ -214,7 +221,7 @@ class SecretaryDraft(models.Model):
         return True
 
     def keep(self, values=None, labels=None, choices=None,
-             verification_id=None, touched=None):
+             verification_id=None, touched=None, proposed=None):
         """Write down where the dictation stands. The only writer there is."""
         self.ensure_one()
         self._require_owner()
@@ -225,6 +232,8 @@ class SecretaryDraft(models.Model):
             vals['labels_json'] = json.dumps(labels or {})
         if choices is not None:
             vals['choices_json'] = json.dumps(choices or [])
+        if proposed is not None:
+            vals['proposed_json'] = json.dumps(proposed or {})
         if verification_id is not None:
             code = verification_id
             if code in (0, '0', False, None, ''):
@@ -405,6 +414,8 @@ class SecretaryDraft(models.Model):
         self.keep(
             values=values, labels=labels, choices=[], touched=True,
             verification_id=False if drop else None,
+            # Emptied by hand: nobody proposes it again on this card.
+            proposed=dict(self.proposed(), **{name: False}),
         )
         if self.is_listing:
             return self._listing_payload()
@@ -419,6 +430,7 @@ class SecretaryDraft(models.Model):
         """
         self.ensure_one()
         from ..utils.draft_script import script_for, still_missing
+        from ..utils.proposals import still_proposed
 
         kind = self.kind_id
         if not kind or not kind.is_usable():
@@ -457,7 +469,7 @@ class SecretaryDraft(models.Model):
             if got or said:
                 self.keep(values=got, labels=said)
         values = self.values()
-        script = script_for(self.env, kind, record=record)
+        script = script_for(self.env, kind, record=record, on_card=values)
         missing = still_missing(script, values)
         choices = self.choices()
         return {
@@ -466,6 +478,7 @@ class SecretaryDraft(models.Model):
             'script': script,
             'values': values,
             'labels': self.labels(),
+            'proposed': still_proposed(self.proposed(), values),
             'choices': choices,
             'missing': missing,
             'owed': self._owed_labels(script, missing, choices),
