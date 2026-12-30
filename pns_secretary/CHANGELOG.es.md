@@ -2,6 +2,10 @@
 
 Qué cambia para quien usa este módulo, una sección por versión publicada, la más reciente primero. El encabezado es la etiqueta de git. Traducción de `CHANGELOG.md`; si difieren, manda el inglés.
 
+## owl1-1.0.820_owl2-1.0.820_owl3-1.0.820 (2026-12-30)
+
+- La versión de la PWA en el menú es la de la página abierta. Antes, una página antigua enseñaba la versión instalada en Odoo.
+
 ## owl1-1.0.819_owl2-1.0.819_owl3-1.0.819 (2026-12-30)
 
 - El botón de recargar se pone naranja siempre que la página que quedó abierta es más antigua que la de Odoo. Antes, el navegador podía renovar su copia guardada por detrás de la página abierta y el botón seguía apagado. Al abrir la app, la versión nueva sigue entrando sola.
