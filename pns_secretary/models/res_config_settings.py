@@ -20,7 +20,7 @@ from ..utils.branding import (
     looks_like_svg,
     read_branding,
 )
-from ..utils.base_host import app_install_url, origin_from_base_url
+from ..utils.base_host import PLAY_URL, origin_from_base_url
 from ..utils.warn_delay import (
     DEFAULT_WARN_DELAY, ICP_OWED_PAUSE, ICP_WARN_DELAY, warn_delay_seconds,
 )
@@ -61,10 +61,10 @@ class ResConfigSettings(models.TransientModel):
         readonly=True,
     )
     secretary_app_url = fields.Char(
-        string='App download',
+        string='Secretary on Google Play',
         readonly=True,
-        help='Copy this link and send it to the phone. It downloads the '
-             'Android app and nothing else.',
+        help='The generic app, the same for every Odoo. It asks for the '
+             'address on its first screen. IT uses it on test databases.',
     )
     secretary_app_base = fields.Char(
         string='Odoo address',
@@ -73,10 +73,15 @@ class ResConfigSettings(models.TransientModel):
              'The whole address, https:// included.',
     )
     secretary_pwa_url = fields.Char(
-        string='PWA URL',
+        string='Link to install the PWA',
         readonly=True,
-        help='The same walkie in a browser, to try it out. Copy it and send '
-             'it to the phone. Do not open it in Odoo.',
+        help='Send it to the phone and open it in its browser, which '
+             'installs it. Do not open it in Odoo.',
+    )
+    secretary_pwa_web_url = fields.Char(
+        string='Use it without installing',
+        readonly=True,
+        help='The PWA in a tab of the browser, on the phone or the computer.',
     )
     secretary_identity = fields.Char(
         string='Chat identity',
@@ -129,9 +134,6 @@ class ResConfigSettings(models.TransientModel):
             return '%s/secretary/' % base
         return '/secretary/'
 
-    def _secretary_app_url(self):
-        return app_install_url(self._secretary_base_url())
-
     def _secretary_app_shipped(self):
         """An APK this server would hand out is on disk. The PWA alone ships none."""
         apks = self.env['secretary.phone']._secretary_apks()
@@ -145,9 +147,10 @@ class ResConfigSettings(models.TransientModel):
             'secretary_pwa_icon': brand.get('icon_b64') or False,
             'secretary_pwa_asset_version': brand['version'],
             'secretary_app_shipped': self._secretary_app_shipped(),
-            'secretary_app_url': self._secretary_app_url(),
+            'secretary_app_url': PLAY_URL,
             'secretary_app_base': self._secretary_app_base(),
             'secretary_pwa_url': self._secretary_pwa_url(),
+            'secretary_pwa_web_url': self._secretary_pwa_url(),
             'secretary_identity': read_identity_name(self.env),
         })
         caps = read_limits(self.env)
