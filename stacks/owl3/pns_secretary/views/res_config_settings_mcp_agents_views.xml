@@ -12,9 +12,26 @@
                 <setting id="mcp_agent_secretary" string="Secretary"
                          help="Voice PWA (pns_secretary · inference · code pns_secretary). Product brand below; use Configuration for providers, contexts and skills.">
                     <div class="content-group">
+                        <h3 class="text-muted mt8 mb8 h5">PWA (for everyone)</h3>
+                        <div class="row">
+                            <label for="secretary_pwa_url" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_pwa_url" class="col-lg-8"
+                                   widget="secretary_copy_char" readonly="1"/>
+                        </div>
+                        <div class="text-muted mt8">
+                            <p>Send this link to everyone. On Android, open it in Chrome and tap Install; on iPhone, open it in Safari and add it to the home screen. Then enter the PIN. It updates by itself.</p>
+                        </div>
+                        <div class="row mt8">
+                            <label for="secretary_pwa_web_url" class="col-lg-4 o_light_label"/>
+                            <field name="secretary_pwa_web_url" class="col-lg-8"
+                                   widget="secretary_copy_char" readonly="1"/>
+                        </div>
+                        <div class="text-muted mt8">
+                            <p>It is the same address. Any other Odoo with Secretary has its own PWA: type its address by hand, https://YOUR-ODOO/secretary/</p>
+                        </div>
                         <field name="secretary_app_shipped" invisible="1"/>
                         <div attrs="{'invisible': [('secretary_app_shipped', '=', False)]}">
-                            <h3 class="text-muted mt8 mb8 h5">With the app (recommended)</h3>
+                            <h3 class="text-muted mt16 mb8 h5">Android app (installed by IT)</h3>
                             <div class="row">
                                 <label for="secretary_app_url" class="col-lg-4 o_light_label"/>
                                 <field name="secretary_app_url" class="col-lg-8"
@@ -26,17 +43,8 @@
                                        widget="secretary_copy_char" readonly="1"/>
                             </div>
                             <div class="text-muted mt8">
-                                <p>Send the first link to the phone and install it. Then paste the second one on the app's first screen.</p>
+                                <p>For whoever needs notices and replies read out loud with the phone in the pocket. Secretary on Google Play opens any Odoo: on its first screen, enter the Odoo address and then the PIN. An app with the company's own name, if there is one here, has the address inside and only needs the PIN.</p>
                             </div>
-                        </div>
-                        <h3 class="text-muted mt16 mb8 h5">In a browser (to try it out)</h3>
-                        <div class="row">
-                            <label for="secretary_pwa_url" class="col-lg-4 o_light_label"/>
-                            <field name="secretary_pwa_url" class="col-lg-8"
-                                   widget="secretary_copy_char" readonly="1"/>
-                        </div>
-                        <div class="text-muted mt8">
-                            <p>The same walkie, without the app. A reply that lands with the phone in a pocket says nothing there, and the phone does not read it out loud.</p>
                         </div>
                         <h3 class="text-muted mt16 mb8 h5">PWA brand</h3>
                         <div class="row">

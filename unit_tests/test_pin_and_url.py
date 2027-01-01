@@ -55,8 +55,10 @@ def test_app_url_is_the_file():
         encoding='utf-8',
     )
     assert 'secretary_app_url' in src
-    assert 'app_install_url' in src
-    assert 'It downloads the ' in src
+    # Settings links to the store. The file stays for the phones that have it.
+    assert "'secretary_app_url': PLAY_URL" in src
+    from utils.base_host import PLAY_URL
+    assert PLAY_URL.endswith('?id=com.patanegra.pns_secretary_app')
     page = (_ROOT / 'common' / 'controllers' / 'secretary.py').read_text(
         encoding='utf-8',
     )
@@ -74,8 +76,8 @@ def test_app_url_is_the_file():
         po = (
             _ROOT / 'stacks' / stack / 'pns_secretary' / 'i18n' / name
         ).read_text(encoding='utf-8')
-        assert 'msgid "App download"' in po
-        assert 'msgstr "Descarga de la app"' in po
+        assert 'msgid "Secretary on Google Play"' in po
+        assert 'msgstr "Secretary en Google Play"' in po
         assert 'already carries' not in po
 
 
@@ -100,24 +102,32 @@ def test_settings_exposes_copyable_pwa_url():
         # half width the labels came out as a stack of syllables.
         assert 'col-lg-6 o_setting_box' not in view
         assert 'col-lg-3 o_light_label' not in view
-        # Installing with the app comes first, and the two links that go
-        # together are together. The browser is the afterthought.
-        assert view.index('With the app (recommended)') < view.index(
+        # The PWA is for everyone and comes first. The app is for the phones
+        # IT sets up, with the address it asks for right under its link.
+        assert view.index('PWA (for everyone)') < view.index('secretary_pwa_url')
+        assert view.index('secretary_pwa_url') < view.index(
+            'secretary_pwa_web_url',
+        ) < view.index(
+            'Android app (installed by IT)',
+        )
+        assert view.index('Android app (installed by IT)') < view.index(
             'secretary_app_url',
         )
         assert view.index('secretary_app_url') < view.index('secretary_app_base')
-        assert view.index('secretary_app_base') < view.index(
-            'In a browser (to try it out)',
-        )
-        assert view.index('In a browser (to try it out)') < view.index(
-            'secretary_pwa_url',
-        )
         assert 'secretary_base_host' not in view
         po = (
             _ROOT / 'stacks' / stack / 'pns_secretary' / 'i18n' / name
         ).read_text(encoding='utf-8')
-        assert 'msgid "With the app (recommended)"' in po
-        assert 'msgid "In a browser (to try it out)"' in po
+        assert 'msgid "Android app (installed by IT)"' in po
+        assert 'msgid "PWA (for everyone)"' in po
+        # Without its reference Odoo leaves the label in English.
+        for name_ in (
+            'secretary_pwa_url', 'secretary_pwa_web_url', 'secretary_app_url',
+        ):
+            assert (
+                'field_description:pns_secretary.'
+                'field_res_config_settings__%s\n' % name_
+            ) in po
         assert 'msgid "Odoo address"' in po
         assert 'msgstr "Dirección de Odoo"' in po
     owl1 = (

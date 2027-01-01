@@ -2,6 +2,19 @@
 
 Qué cambia para quien usa este módulo, una sección por versión publicada, la más reciente primero. El encabezado es la etiqueta de git. Traducción de `CHANGELOG.md`; si difieren, manda el inglés.
 
+## owl1-1.0.823_owl2-1.0.823_owl3-1.0.823 (2027-01-01)
+
+- Quién lo ha hecho: los años llegan hasta el actual, en vez de pararse en 2026.
+
+## owl1-1.0.822_owl2-1.0.822_owl3-1.0.822 (2026-12-30)
+
+- Ajustes enseña también la dirección para usar la PWA en el navegador sin instalarla, y cómo escribir la de cualquier otro Odoo.
+
+## owl1-1.0.821_owl2-1.0.821_owl3-1.0.821 (2026-12-30)
+
+- Ajustes pone primero la PWA, que es la de todos, con el enlace para instalarla. La app de Android va después, para los teléfonos que prepara IT. Los textos dicen a quién se manda cada enlace.
+- Los rótulos de los dos enlaces salen en español.
+
 ## owl1-1.0.820_owl2-1.0.820_owl3-1.0.820 (2026-12-30)
 
 - La versión de la PWA en el menú es la de la página abierta. Antes, una página antigua enseñaba la versión instalada en Odoo.

@@ -53,7 +53,7 @@ def test_settings_offer_the_app_only_when_its_apk_is_here():
             / 'res_config_settings_mcp_agents_views.xml'
         ).read_text(encoding='utf-8')
         block = view.split("attrs=\"{'invisible': [('secretary_app_shipped', '=', False)]}\"")[1]
-        block = block.split('In a browser')[0]
+        block = block.split('PWA brand')[0]
         assert 'name="secretary_app_url"' in block
         assert 'name="secretary_app_base"' in block
 
