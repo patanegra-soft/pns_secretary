@@ -2,6 +2,19 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-1.0.823_owl2-1.0.823_owl3-1.0.823 (2027-01-01)
+
+- Who made it: the years reach the current one, instead of stopping at 2026.
+
+## owl1-1.0.822_owl2-1.0.822_owl3-1.0.822 (2026-12-30)
+
+- Settings also shows the address to use the PWA in the browser without installing it, and how to write the one of any other Odoo.
+
+## owl1-1.0.821_owl2-1.0.821_owl3-1.0.821 (2026-12-30)
+
+- Settings puts the PWA first, as the way in for everyone, with the link to install it. The Android app comes after, for the phones IT sets up. The texts say which link goes to whom.
+- The labels of the two links are translated into Spanish.
+
 ## owl1-1.0.820_owl2-1.0.820_owl3-1.0.820 (2026-12-30)
 
 - The PWA version in the menu is the one of the open page. Before, an old page showed the version installed in Odoo.

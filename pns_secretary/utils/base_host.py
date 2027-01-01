@@ -12,6 +12,12 @@ from urllib.parse import quote, urlsplit
 
 APK_PATH = '/secretary/android/app.apk'
 
+#: The generic app. It carries no address: its first screen asks for the Odoo.
+PLAY_URL = (
+    'https://play.google.com/store/apps/details'
+    '?id=com.patanegra.pns_secretary_app'
+)
+
 
 def host_from_base_url(raw):
     """Host only. Empty in, empty out. Does not invent a hostname."""
@@ -38,7 +44,11 @@ def origin_from_base_url(raw):
 
 
 def app_install_url(base, key=''):
-    """Link to copy. The app file, and nothing else. No key is the generic app."""
+    """Link to the APK this Odoo keeps for the phones that already have it.
+
+    Settings links to Google Play. An addon with its own build may still
+    call this one.
+    """
     origin = origin_from_base_url(base)
     path = APK_PATH
     key = (key or '').strip()
