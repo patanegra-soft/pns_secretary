@@ -2,6 +2,10 @@
 
 Qué cambia para quien usa este módulo, una sección por versión publicada, la más reciente primero. El encabezado es la etiqueta de git. Traducción de `CHANGELOG.md`; si difieren, manda el inglés.
 
+## owl1-1.0.824_owl2-1.0.824_owl3-1.0.824 (2027-01-01)
+
+- Importar guiones dice lo que deja fuera: los campos del fichero que aquí no se conocen, también en las traducciones, y las filas que no pueden existir. El resto entra, como antes.
+
 ## owl1-1.0.823_owl2-1.0.823_owl3-1.0.823 (2027-01-01)
 
 - Quién lo ha hecho: los años llegan hasta el actual, en vez de pararse en 2026.
