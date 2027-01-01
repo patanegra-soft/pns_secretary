@@ -1480,7 +1480,7 @@ class SecretaryScriptTemplate(models.Model):
         """Put a backup back. Counts and reasons, never a traceback.
 
         One bad line does not throw the rest of the file away. A field this
-        model has never heard of is left on the floor. A kind the file
+        model has never heard of is left out and said. A kind the file
         names is created if it is missing, so export → wipe → import
         brings the work back.
         """
@@ -1488,9 +1488,22 @@ class SecretaryScriptTemplate(models.Model):
         from ..utils.script_backup import (
             kinds_from_payload,
             scripts_from_payload,
+            unheard,
         )
 
-        stats = {'created': 0, 'updated': 0, 'skipped': 0, 'errors': []}
+        stats = {
+            'created': 0, 'updated': 0, 'skipped': 0,
+            'errors': [], 'warnings': [],
+        }
+        strange, broken = unheard(payload)
+        for (section, field), times in sorted(strange.items()):
+            stats['warnings'].append(_(
+                '%(section)s: the field «%(field)s» is not known here, it was left out (%(times)s).'
+            ) % {'section': section, 'field': field, 'times': times})
+        for section, times in sorted(broken.items()):
+            stats['warnings'].append(_(
+                '%(section)s: %(times)s without what a row needs to exist, left out.'
+            ) % {'section': section, 'times': times})
         incoming = self.with_context(lang=False, secretary_import=True)
         for row in kinds_from_payload(payload):
             incoming._put_kind(row, replace_existing, stats)
@@ -1619,6 +1632,10 @@ class SecretaryScriptTemplate(models.Model):
             if code not in installed:
                 stats['errors'].append('%s: %s is not installed' % (key, code))
                 continue
+            for name in sorted(set(values) - names):
+                stats['warnings'].append(_(
+                    '%(section)s: the field «%(field)s» is not known here, it was left out (%(times)s).'
+                ) % {'section': key, 'field': '%s, %s' % (name, code), 'times': 1})
             painted = {
                 name: text for name, text in values.items()
                 if name in names

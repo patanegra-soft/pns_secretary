@@ -17,6 +17,7 @@ from utils.script_backup import (  # noqa: E402
     script_head,
     scripts_from_payload,
     spoken_map,
+    unheard,
 )
 
 
@@ -39,6 +40,52 @@ def test_unknown_keys_are_left_on_the_floor():
     kept = lines_of(row)
     assert [line['field_name'] for line in kept] == ['name']
     assert 'invented' not in kept[0]
+
+
+def test_what_is_left_out_is_said():
+    line = {'field_name': 'name', 'invented': True, 'langs': {}}
+    script = {
+        'key': 'notice-add', 'job': 'add', 'kind_key': 'notice',
+        'encabezado': 'x', 'langs': {},
+        'lines': [line, dict(line), {'label': 'no field'}, 'not a dict'],
+    }
+    kind = {'key': 'notice', 'model_name': 'crm.lead', 'colour': 'blue'}
+    payload = {
+        'what': 'secretary.script.template', 'version': 2, 'extra': 1,
+        'kinds': [kind, {'key': 'no-model'}],
+        'scripts': [script, {'heading': 'no key'}, {'key': 'no-job', 'odd': 1}],
+    }
+    strange, broken = unheard(payload)
+    assert strange == {
+        ('file', 'extra'): 1,
+        ('kinds', 'colour'): 1,
+        ('scripts', 'encabezado'): 1,
+        ('scripts', 'odd'): 1,
+        ('lines', 'invented'): 2,
+    }
+    assert broken == {'kinds': 1, 'scripts': 1, 'lines': 2}
+    # A list, and one script alone, are read the same way.
+    for shape in ([script], script):
+        strange, broken = unheard(shape)
+        assert strange == {('scripts', 'encabezado'): 1, ('lines', 'invented'): 2}
+        assert broken == {'lines': 2}
+
+
+def test_every_field_the_export_writes_is_known():
+    """A backup of today says nothing when it comes back."""
+    import re
+
+    def keys(path, start, end):
+        source = (_ROOT / 'common' / 'models' / path).read_text(encoding='utf-8')
+        return set(re.findall(r"^\s+'(\w+)': ", source.split(start)[1].split(end)[0], re.M))
+
+    models = 'secretary_script_template.py'
+    line = dict.fromkeys(keys(models, 'one = compact({', '})'), 'x')
+    script = dict(dict.fromkeys(keys(models, 'out = compact({', '})'), 'x'), lines=[line])
+    kind = dict.fromkeys(keys('secretary_draft_kind.py', 'out = compact({', '})'), 'x')
+    assert line and kind and len(script) > 1
+    payload = {'what': 'secretary.script.template', 'kinds': [kind], 'scripts': [script]}
+    assert unheard(payload) == ({}, {})
 
 
 def test_a_missing_optional_field_is_empty_not_an_error():
