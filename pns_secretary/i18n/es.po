@@ -361,12 +361,14 @@ msgid "Paste this into the app on the phone, on its first screen. The whole addr
 msgstr "Péguela en la app del teléfono, en su primera pantalla. La dirección entera, con https:// incluido."
 
 #. module: pns_secretary
-msgid "PWA URL"
-msgstr "URL de la PWA"
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_pwa_url
+msgid "Link to install the PWA"
+msgstr "Enlace para instalar la PWA"
 
 #. module: pns_secretary
-msgid "The same walkie in a browser, to try it out. Copy it and send it to the phone. Do not open it in Odoo."
-msgstr "El mismo walkie en un navegador, para probarlo. Cópiela y mándela al teléfono. No la abra en Odoo."
+#: model:ir.model.fields,help:pns_secretary.field_res_config_settings__secretary_pwa_url
+msgid "Send it to the phone and open it in its browser, which installs it. Do not open it in Odoo."
+msgstr "Mándelo al teléfono y ábralo en su navegador, que la instala. No lo abra en Odoo."
 
 #. module: pns_secretary
 #: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_app_shipped
@@ -374,12 +376,14 @@ msgid "Android app on this server"
 msgstr "App de Android en este servidor"
 
 #. module: pns_secretary
-msgid "App download"
-msgstr "Descarga de la app"
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_app_url
+msgid "Secretary on Google Play"
+msgstr "Secretary en Google Play"
 
 #. module: pns_secretary
-msgid "Copy this link and send it to the phone. It downloads the Android app and nothing else."
-msgstr "Copie este enlace y mándelo al teléfono. Descarga la app de Android y nada más."
+#: model:ir.model.fields,help:pns_secretary.field_res_config_settings__secretary_app_url
+msgid "The generic app, the same for every Odoo. It asks for the address on its first screen. IT uses it on test databases."
+msgstr "La app genérica, la misma para cualquier Odoo. Pide la dirección en su primera pantalla. IT la usa en las instancias de pruebas."
 
 #. module: pns_secretary
 #: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
@@ -431,23 +435,38 @@ msgstr "El teléfono usa la clave API MCP de ese usuario. El icono debe ser PNG 
 
 #. module: pns_secretary
 #: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
-msgid "With the app (recommended)"
-msgstr "Con la app (recomendado)"
+msgid "Android app (installed by IT)"
+msgstr "App de Android (la instala IT)"
 
 #. module: pns_secretary
 #: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
-msgid "Send the first link to the phone and install it. Then paste the second one on the app's first screen."
-msgstr "Mande el primer enlace al teléfono e instálelo. Después pegue el segundo en la primera pantalla de la app."
+msgid "For whoever needs notices and replies read out loud with the phone in the pocket. Secretary on Google Play opens any Odoo: on its first screen, enter the Odoo address and then the PIN. An app with the company's own name, if there is one here, has the address inside and only needs the PIN."
+msgstr "Para quien necesite avisos y respuestas en voz alta con el teléfono en el bolsillo. Secretary en Google Play abre cualquier Odoo: en su primera pantalla se pone la dirección de Odoo y después el PIN. Una app con el nombre de la empresa, si aquí la hay, lleva la dirección dentro y solo necesita el PIN."
 
 #. module: pns_secretary
 #: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
-msgid "In a browser (to try it out)"
-msgstr "En un navegador (para probar)"
+msgid "PWA (for everyone)"
+msgstr "PWA (para todos)"
 
 #. module: pns_secretary
 #: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
-msgid "The same walkie, without the app. A reply that lands with the phone in a pocket says nothing there, and the phone does not read it out loud."
-msgstr "El mismo walkie, sin la app. Una respuesta que llega con el teléfono en el bolsillo no avisa, y el teléfono no la lee en voz alta."
+msgid "Send this link to everyone. On Android, open it in Chrome and tap Install; on iPhone, open it in Safari and add it to the home screen. Then enter the PIN. It updates by itself."
+msgstr "Mande este enlace a todo el mundo. En Android se abre en Chrome y se pulsa Instalar; en iPhone se abre en Safari y se añade a la pantalla de inicio. Después se pone el PIN. Se actualiza sola."
+
+#. module: pns_secretary
+#: model:ir.model.fields,field_description:pns_secretary.field_res_config_settings__secretary_pwa_web_url
+msgid "Use it without installing"
+msgstr "Usarla sin instalar"
+
+#. module: pns_secretary
+#: model:ir.model.fields,help:pns_secretary.field_res_config_settings__secretary_pwa_web_url
+msgid "The PWA in a tab of the browser, on the phone or the computer."
+msgstr "La PWA en una pestaña del navegador, en el teléfono o en el ordenador."
+
+#. module: pns_secretary
+#: model_terms:ir.ui.view,arch_db:pns_secretary.res_config_settings_view_form_secretary_mcp
+msgid "It is the same address. Any other Odoo with Secretary has its own PWA: type its address by hand, https://YOUR-ODOO/secretary/"
+msgstr "Es la misma dirección. Cualquier otro Odoo con Secretary tiene su propia PWA: escriba su dirección a mano, https://SU-ODOO/secretary/"
 
 #. module: pns_secretary
 #: model_terms:ir.ui.view,arch_db:pns_secretary.view_secretary_pin_wizard_form
