@@ -7,8 +7,8 @@ Export writes the rows. Import puts them back. A process does not keep a
 list of verbs, roles or jobs and throw the rest away: that is how a
 backup loses company data for no reason.
 
-A key this instance has never heard of is not an error: it is left on the
-floor and the rest of the file still goes in. A line without a field name
+A key this instance has never heard of is not an error: it is left out,
+``unheard`` says so, and the rest of the file still goes in. A line without a field name
 is not a line — the column cannot exist. Recovering what can be recovered
 beats stopping at the first hole.
 """
@@ -35,6 +35,52 @@ def scripts_from_payload(payload):
         elif payload.get('key'):
             rows = [payload]
     return [row for row in rows if isinstance(row, dict) and row.get('key')]
+
+
+def unheard(payload):
+    """What the file brings and the import does not take.
+
+    ``(fields, rows)``: ``{(section, field): times}`` and ``{section: times}``,
+    the second for what is not a row that can exist. What is known is what the
+    readers below give back, so there is no list of fields to keep. A version
+    an old file carries is nobody's data: it is ignored.
+    """
+    fields, rows = {}, {}
+
+    def look(section, row, read):
+        for name in row:
+            if name not in read and 'version' not in str(name):
+                fields[section, str(name)] = fields.get((section, str(name)), 0) + 1
+
+    def each(section, found, reader, beside):
+        if found is None:
+            return
+        for row in found if isinstance(found, list) else [found]:
+            read = reader(row)
+            if read is None:
+                rows[section] = rows.get(section, 0) + 1
+                continue
+            look(section, row, set(read) | beside)
+            if section == 'scripts':
+                each('lines', row.get('lines'), line_values, {'langs'})
+
+    def script(row):
+        # One with a key and no job is said by its key when it is put in.
+        if isinstance(row, dict) and row.get('key'):
+            return script_head(dict(row, job=row.get('job') or '?'))
+        return None
+
+    if isinstance(payload, dict) and not isinstance(payload.get('scripts'), list) and payload.get('key'):
+        # One script alone: the document is the row.
+        each('scripts', [payload], script, {'langs', 'lines', 'what', 'kinds'})
+        each('kinds', payload.get('kinds'), kind_values, {'langs'})
+    elif isinstance(payload, dict):
+        look('file', payload, {'what', 'kinds', 'scripts'})
+        each('kinds', payload.get('kinds'), kind_values, {'langs'})
+        each('scripts', payload.get('scripts'), script, {'langs', 'lines'})
+    else:
+        each('scripts', payload, script, {'langs', 'lines'})
+    return fields, rows
 
 
 def kind_values(row):
