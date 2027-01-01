@@ -2,6 +2,10 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-1.0.824_owl2-1.0.824_owl3-1.0.824 (2027-01-01)
+
+- Importing scripts says what it leaves out: the fields of the file that are not known here, also in the translations, and the rows that cannot exist. The rest goes in, as before.
+
 ## owl1-1.0.823_owl2-1.0.823_owl3-1.0.823 (2027-01-01)
 
 - Who made it: the years reach the current one, instead of stopping at 2026.

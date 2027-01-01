@@ -120,6 +120,6 @@ class SecretaryScriptRestoreWizard(models.TransientModel):
             updated=stats['updated'],
             skipped=stats['skipped'],
             errors=stats['errors'],
-            warnings=list(warnings or []),
+            warnings=list(warnings or []) + stats['warnings'],
             title=_('Secretary scripts'),
         )
