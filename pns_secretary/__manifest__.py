@@ -4,7 +4,7 @@
 # Odoo reads this file with ast.literal_eval — no module docstring before `{`.
 {
     'name': 'Secretary',
-    'version': '16.0.1.0.823',
+    'version': '16.0.1.0.824',
     'images': ['static/description/banner_store.png'],
     'category': 'Patanegra AI/Agents',
     'summary': 'Voice PWA host for the PNS AI Engine (walkie-talkie).',
