@@ -7,6 +7,8 @@ Chat identity is who the walkie says it is. It is not the PWA name on
 the phone. Empty = module name (``Secretary``). Greeting voice lives
 in ``self_secretary``, not here.
 """
+from datetime import date
+
 SECRETARY_AGENT_CODE = 'pns_secretary'
 SECRETARY_DOOR = 'secretary'
 ICP_IDENTITY = 'pns_secretary.identity'
@@ -14,7 +16,7 @@ MODULE_NAME = 'Secretary'
 
 VENDOR_NAME = 'PATANEGRA Soft'
 VENDOR_PLACE = 'Seville (Spain)'
-VENDOR_YEARS = '1996–2026'
+VENDOR_SINCE = 1996
 VENDOR_URL = 'https://www.patanegra.com'
 
 
@@ -41,7 +43,7 @@ def secretary_host_identity_registry(env=None):
             'product_name': display_product_name(env),
             'vendor': VENDOR_NAME,
             'vendor_place': VENDOR_PLACE,
-            'vendor_years': VENDOR_YEARS,
+            'vendor_years': '%s–%s' % (VENDOR_SINCE, date.today().year),
             'vendor_url': VENDOR_URL,
         },
     }
